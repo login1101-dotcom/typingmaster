@@ -134,6 +134,19 @@ window.highlightNextKey = function (char) {
 };
 
 /* =========================
+   フィンガーグループ定義（キー→担当指の対応表）
+   キーボードガイド表示と、成長分析ボードの指別集計の両方で共有利用する。
+========================= */
+const FINGER_MAP = {
+  index: ["4", "R", "F", "V", "5", "T", "G", "B", "6", "Y", "H", "N", "7", "U", "J", "M"],
+  middle: ["3", "E", "D", "C", "8", "I", "K", ","],
+  ring: ["2", "W", "S", "9", "O", "L", "."],
+  pinky: ["1", "Q", "A", "Z", "0", "P", ";", "/", "-", "^", "¥", "@", "[", ":", "]", "_", "Tab", "Shift", "Enter", "Ctrl", "X"],
+  thumb: []
+};
+window.FINGER_MAP = FINGER_MAP;
+
+/* =========================
    レベルごとのガイド表示
 ========================= */
 function applyLevelGuide(level) {
@@ -143,13 +156,7 @@ function applyLevelGuide(level) {
   });
 
   // フィンガーグループ定義（未来キーボードの構成に完全一致させる）
-  const fingers = {
-    index: ["4", "R", "F", "V", "5", "T", "G", "B", "6", "Y", "H", "N", "7", "U", "J", "M"],
-    middle: ["3", "E", "D", "C", "8", "I", "K", ","],
-    ring: ["2", "W", "S", "9", "O", "L", "."],
-    pinky: ["1", "Q", "A", "Z", "0", "P", ";", "/", "-", "^", "¥", "@", "[", ":", "]", "_", "Tab", "Shift", "Enter", "Ctrl", "X"],
-    thumb: []
-  };
+  const fingers = FINGER_MAP;
 
   let targetGroups = [];
 

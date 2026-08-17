@@ -619,6 +619,22 @@
                     </div>
                 </details>
 
+                <details class="accordion-box">
+                    <summary class="accordion-summary">🖐️ 指別 得意・苦手判定</summary>
+                    <div class="accordion-content">
+                        <div id="fingerSection" style="text-align:center;">
+                            <div style="margin-bottom:15px; color:#666;">指ごとのミス率をグラフにしました。値が高いほど、その指が苦手な傾向があります</div>
+                            <div class="center-card keyboard-card" style="max-width:520px; margin:0 auto;">
+                                <div style="height:260px;">
+                                    <canvas id="chartFinger"></canvas>
+                                </div>
+                            </div>
+                            <div id="fingerDiagnosis"
+                                style="margin-top:20px; font-size:15px; color:#334155; line-height:1.8;"></div>
+                        </div>
+                    </div>
+                </details>
+
                 <!-- ★ Amazonアソシエイト商品紹介エリア ★ -->
                 <div class="product-rec-box">
                     <div class="product-rec-title">
@@ -814,6 +830,7 @@
             renderCharts(stats);
             renderCalendar(stats);
             renderWeakKeyTable(keyStats);
+            renderFingerChart(keyStats);
 
             if (window.createKeyboard) {
                 createKeyboard();
@@ -925,6 +942,85 @@
                     <td style="color:${rate > 20 ? '#ef4444' : '#334155'}"><b>${rate}%</b></td><td>${d.miss}回</td><td>${d.total}回</td>`;
                 tbody.appendChild(tr);
             });
+        }
+
+        /* =========================
+           指別 得意・苦手判定
+           （キー単位のミス記録を、担当指ごとに集計する。
+            対応表は keyboard.js の window.FINGER_MAP を共有利用）
+        ========================= */
+        function renderFingerChart(keyStats) {
+            const el = document.getElementById('fingerSection');
+            const diagEl = document.getElementById('fingerDiagnosis');
+            if (!el || !diagEl) return;
+
+            const map = window.FINGER_MAP;
+            if (!map) { el.style.display = 'none'; return; }
+
+            // 集計対象は人差し指・中指・薬指・小指の4本
+            // （親指はスペースキー担当で、文字ミス判定の対象外のため集計しない）
+            const groupOrder = ['index', 'middle', 'ring', 'pinky'];
+            const groupLabel = { index: '人差し指', middle: '中指', ring: '薬指', pinky: '小指' };
+
+            const summary = groupOrder.map(g => {
+                let total = 0, miss = 0;
+                (map[g] || []).forEach(k => {
+                    const d = keyStats[k];
+                    if (d) { total += d.total; miss += d.miss; }
+                });
+                const rate = total > 0 ? (miss / total) * 100 : 0;
+                return { group: g, label: groupLabel[g], total, miss, rate };
+            });
+
+            // 一定量のデータがある指のみ判定対象にする
+            const MIN_TOTAL = 20;
+            const reliable = summary.filter(s => s.total >= MIN_TOTAL);
+
+            // グラフ描画
+            const canvas = document.getElementById('chartFinger');
+            if (Chart.getChart(canvas)) Chart.getChart(canvas).destroy();
+
+            const barColors = summary.map(s => {
+                if (s.total === 0) return '#e2e8f0';
+                if (s.rate >= 40) return '#ef4444';
+                if (s.rate >= 20) return '#f59e0b';
+                return '#10b981';
+            });
+
+            new Chart(canvas, {
+                type: 'bar',
+                data: {
+                    labels: summary.map(s => s.label),
+                    datasets: [{
+                        label: 'ミス率(%)',
+                        data: summary.map(s => Number(s.rate.toFixed(1))),
+                        backgroundColor: barColors
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, suggestedMax: 50, title: { display: true, text: 'ミス率(%)' } } }
+                }
+            });
+
+            // 診断テキスト
+            if (reliable.length === 0) {
+                diagEl.innerHTML = 'まだ判定に十分なデータがありません。タイピングテストを何回か受けると、指ごとの得意・苦手が表示されます。';
+                return;
+            }
+
+            const worst = reliable.reduce((a, b) => (b.rate > a.rate ? b : a));
+            let html = `現在のデータでは、あなたが一番苦手なのは <b style="color:#ef4444;">【${worst.label}】</b> です（ミス率 ${worst.rate.toFixed(1)}%）。`;
+
+            if (reliable.length > 1) {
+                const best = reliable.reduce((a, b) => (b.rate < a.rate ? b : a));
+                if (best.group !== worst.group) {
+                    html += `<br>逆に得意なのは <b style="color:#10b981;">【${best.label}】</b> です（ミス率 ${best.rate.toFixed(1)}%）。`;
+                }
+            }
+            html += `<br>苦手な指を意識して練習してみましょう。`;
+            diagEl.innerHTML = html;
         }
 
         window.onload = loadData;
