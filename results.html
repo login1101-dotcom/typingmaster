@@ -955,7 +955,10 @@
             if (!el || !diagEl) return;
 
             const map = window.FINGER_MAP;
-            if (!map) { el.style.display = 'none'; return; }
+            if (!map) {
+                diagEl.textContent = '指の判定機能を読み込めませんでした。ページを再読み込みしてお試しください。';
+                return;
+            }
 
             // 集計対象は人差し指・中指・薬指・小指の4本
             // （親指はスペースキー担当で、文字ミス判定の対象外のため集計しない）
@@ -1025,7 +1028,7 @@
 
         window.onload = loadData;
     </script>
-    <script src="keyboard.js?v=35"></script>
+    <script src="keyboard.js?v=36"></script>
     <script src="start.js?v=35"></script>
 </body>
 
