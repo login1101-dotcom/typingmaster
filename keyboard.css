@@ -76,7 +76,7 @@
 
 #keyboardBox .key[data-key="F"],
 #keyboardBox .key[data-key="J"] {
-  border: 2px solid #222;
+  border: 1px solid #222;
 }
 
 #keyboardBox .key[data-key="4"],
@@ -85,7 +85,7 @@
 #keyboardBox .key[data-key="7"],
 #keyboardBox .key[data-key="U"],
 #keyboardBox .key[data-key="M"] {
-  border: 2px solid #222;
+  border: 1px solid #222;
 }
 
 /* =========================
