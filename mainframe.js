@@ -478,9 +478,28 @@ async function init() {
   setUI("idle");
 
   const hiraEl = document.getElementById("questionHira");
-  if (hiraEl) hiraEl.textContent = "ここに問題が表示されます";
   const romaEl = document.getElementById("questionRoma");
-  if (romaEl) romaEl.textContent = "";
+  // 始める前は、レベルごとの指の案内を出す（スペースで始めると問題に置きかわる）
+  const FG = {
+    syokyu:  ["人差し指だけで打ちます", "左手は <b>F</b>、右手は <b>J</b> に置いて、スペースキーでスタート"],
+    syokyu2: ["人差し指と中指で打ちます", "左手は <b>D・F</b>、右手は <b>J・K</b> に置いて、スペースキーでスタート"],
+    cyukyu1: ["人差し指・中指・薬指で打ちます", "左手は <b>A S D F</b>、右手は <b>J K L ;</b> に置いて、スペースキーでスタート"],
+    jyokyu1: ["すべての指で打ちます", "左手は <b>A S D F</b>、右手は <b>J K L ;</b>、親指はスペースキーに"]
+  };
+  const fg = FG[level];
+  if (hiraEl) {
+    if (fg) hiraEl.innerHTML = `<span style="font-size:26px">${fg[0]}</span>`;
+    else hiraEl.textContent = "ここに問題が表示されます";
+  }
+  if (romaEl) {
+    if (fg) {
+      const c = (col, name) => `<span style="white-space:nowrap"><i style="display:inline-block;width:12px;height:12px;background:${col};border:1px solid #bbb;border-radius:2px;vertical-align:-1px;margin-right:3px"></i>${name}</span>`;
+      romaEl.innerHTML = `<div style="font-size:16px;color:#333;margin-top:6px">${fg[1]}</div>` +
+        `<div style="font-size:13px;color:#555;margin-top:8px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">` +
+        c("#fce4ec","人差し指") + c("#fff3e0","中指") + c("#e8f5e9","薬指") + c("#e3f2fd","小指") + c("#ede7f6","親指") +
+        `<span style="color:#c62828;white-space:nowrap">赤い線の左＝左手／右＝右手</span></div>`;
+    } else romaEl.textContent = "";
+  }
 
   try {
     if (typeof applyLevelGuide === "function") {
