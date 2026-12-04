@@ -28,34 +28,31 @@ function renderTopBar(state) {
 
   if (state === "idle") {
     center.innerHTML = `
-      <div style="display: flex; align-items: center; gap: 15px;">
-        <div style="font-size: 18px; font-weight: 900; color: #1e293b;">時間選択</div>
-        <select id="timeSelect" style="height: 36px; padding: 0 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 18px;"></select>
-        <div class="flash-border" style="display: inline-flex; align-items: center; height: 36px; font-weight: 900; font-size: 18px; color: #1e293b; background: #ffffff; padding: 0 20px; border-radius: 8px; border: 1px solid #e2e8f0;">スペースキーを押すとテストが開始されます</div>
+      <div style="display: flex; align-items: center; gap: 10px; white-space: nowrap;">
+        <div style="font-size: 18px; font-weight: 900; color: #1e293b; white-space: nowrap;">時間選択</div>
+        <select id="minSelect" style="height: 36px; padding: 0 6px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 18px;"></select><span style="font-size:18px;font-weight:900;color:#1e293b;margin-left:-6px">分</span>
+        <select id="secSelect" style="height: 36px; padding: 0 6px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 18px;"></select><span style="font-size:18px;font-weight:900;color:#1e293b;margin-left:-6px">秒</span>
+        <div class="flash-border" style="display: inline-flex; align-items: center; height: 36px; font-weight: 900; font-size: 16px; color: #1e293b; background: #ffffff; padding: 0 14px; white-space: nowrap; border-radius: 8px; border: 1px solid #e2e8f0;">スペースキーを押すとテストが開始されます</div>
       </div>
     `;
 
-    const select = document.getElementById("timeSelect");
-
-    // 1-9秒を削除
-    select.appendChild(new Option("00:10", 10));
-
-    // 20, 40, 50を削除し、30と60(1分)のみ追加
-    select.appendChild(new Option("00:30", 30));
-    select.appendChild(new Option("01:00", 60));
-    for (let m = 2; m <= 10; m++) {
-      select.appendChild(new Option(`${String(m).padStart(2, "0")}:00`, m * 60));
+    // 分（0〜59）と秒（0〜59）を別々に選ぶ
+    const minSel = document.getElementById("minSelect");
+    const secSel = document.getElementById("secSelect");
+    for (let i = 0; i <= 59; i++) {
+      minSel.appendChild(new Option(String(i).padStart(2, "0"), i));
+      secSel.appendChild(new Option(String(i).padStart(2, "0"), i));
     }
-    for (let m = 15; m <= 30; m += 5) {
-      select.appendChild(new Option(`${String(m).padStart(2, "0")}:00`, m * 60));
-    }
-
-    select.value = String(timeLimit);
-    timeLimit = Number(select.value);
-    select.onchange = () => {
-      timeLimit = Number(select.value);
-      select.blur(); // 選択後にフォーカスを外してスペースキーの誤発動を防ぐ
+    minSel.value = String(Math.floor(timeLimit / 60));
+    secSel.value = String(timeLimit % 60);
+    const updateTime = (el) => {
+      let t = Number(minSel.value) * 60 + Number(secSel.value);
+      if (t < 1) { t = 1; secSel.value = "1"; } // 0分0秒にはしない
+      timeLimit = t;
+      el.blur(); // 選択後にフォーカスを外してスペースキーの誤発動を防ぐ
     };
+    minSel.onchange = () => updateTime(minSel);
+    secSel.onchange = () => updateTime(secSel);
   }
 
   if (state === "playing") {
