@@ -131,6 +131,12 @@
     .lr .kw-flag { margin-left: auto; width: 72px; height: 36px; }
     @media (max-width: 560px) { .lr { grid-template-columns: 1fr; } }
     .mkb-row span .ring { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 2px solid #222; border-radius: 50%; font-weight: bold; color: #222; }
+    /* 左右の箱の高さをそろえる */
+    .lr { grid-auto-flow: row dense; align-items: stretch; row-gap: 0; }
+    .lr-col { display: contents; }
+    .lr-L > * { grid-column: 1; } .lr-R > * { grid-column: 2; }
+    .lr .hook { box-sizing: border-box; }
+    @media (max-width: 560px) { .lr-col { display: block; } .lr-L > *, .lr-R > * { grid-column: auto; } }
   </style>
 
 
