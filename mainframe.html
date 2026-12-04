@@ -32,13 +32,6 @@
     }
   </style>
   <link rel="canonical" href="https://typingmasterneo.com/mainframe">
-  <style>
-    .finger-guide { box-sizing:border-box; width:662px; max-width:100%; background:#fff; border:1px solid #e0e0e0; border-radius:10px; padding:10px 14px; margin:10px auto; font-size:14px; color:#333; }
-    .fg-level { margin-bottom:6px; line-height:1.6; }
-    .fg-legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; color:#555; align-items:center; }
-    .fg-legend i { display:inline-block; width:14px; height:14px; border:1px solid #bbb; border-radius:3px; vertical-align:-2px; margin-right:4px; }
-    .fg-hand { color:#c62828; }
-  </style>
 </head>
 
 <body>
@@ -147,32 +140,6 @@
       <div class="center-card keyboard-card">
         <div id="keyboardBox"></div>
       </div>
-
-      <!-- 指の案内（2026-12 追加） -->
-      <div id="fingerGuide" class="finger-guide">
-        <div id="fingerGuideLevel" class="fg-level"></div>
-        <div class="fg-legend">
-          <span><i style="background:#fce4ec"></i>人差し指</span>
-          <span><i style="background:#fff3e0"></i>中指</span>
-          <span><i style="background:#e8f5e9"></i>薬指</span>
-          <span><i style="background:#e3f2fd"></i>小指</span>
-          <span><i style="background:#ede7f6"></i>親指</span>
-          <span class="fg-hand">赤い線の左＝左手／右＝右手</span>
-        </div>
-      </div>
-      <script>
-      (function(){
-        var lv=new URLSearchParams(location.search).get("level")||"syokyu";
-        var msg={
-          syokyu:"初級1：<b>人差し指だけ</b>で打ちます。左手の人差し指は <b>F</b>、右手の人差し指は <b>J</b> に置いて始めましょう（F と J には小さな出っぱりがあります）。",
-          syokyu2:"初級2：<b>人差し指と中指</b>で打ちます。左手は <b>D・F</b>、右手は <b>J・K</b> に指を置いて始めましょう。",
-          cyukyu1:"中級：<b>人差し指・中指・薬指</b>（小指も少し）で打ちます。左手は <b>A S D F</b>、右手は <b>J K L ;</b> に指を置きます。",
-          jyokyu1:"上級：<b>すべての指</b>を使います。左手は <b>A S D F</b>、右手は <b>J K L ;</b>、親指はスペースキーに置きます。"
-        };
-        var el=document.getElementById("fingerGuideLevel");
-        if(msg[lv]) el.innerHTML=msg[lv]; else el.style.display="none";
-      })();
-      </script>
 
       <!-- キーボードカード②（未来） -->
       <div class="center-card keyboard-card">
