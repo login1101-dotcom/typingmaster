@@ -32,6 +32,10 @@
     }
   </style>
   <link rel="canonical" href="https://typingmasterneo.com/mainframe">
+  <style>
+    .kb-toggle { margin-left:8px; font-size:12px; padding:2px 10px; border-radius:12px; border:1px solid #00796b; background:#00796b; color:#fff; cursor:pointer; vertical-align:1px; }
+    .kb-toggle.off { background:#fff; color:#00796b; }
+  </style>
 </head>
 
 <body>
@@ -73,7 +77,7 @@
         </div>
 
         <div class="panel-section">
-          <div class="section-head">下のキーボード</div>
+          <div class="section-head">下のキーボード <button type="button" id="btmToggle" class="kb-toggle">非表示</button></div>
           <label><input type="checkbox" id="chk-btm-press"> 押したキーを光らせる</label>
           <label><input type="checkbox" id="chk-btm-guide" checked> 次に押すべきキーを光らせる</label>
           <label><input type="checkbox" id="chk-btm-heat"> 正誤率を表示する</label>
@@ -142,7 +146,7 @@
       </div>
 
       <!-- キーボードカード②（未来） -->
-      <div class="center-card keyboard-card">
+      <div class="center-card keyboard-card" id="futureKeyboardCard">
         <div id="futureKeyboardBox"></div>
       </div>
 
@@ -180,6 +184,24 @@
   <script src="futurekeyboard.js?v=35"></script>
   <script src="mainframe.js?v=41"></script>
   <script src="start.js?v=35"></script>
+<script>
+/* 下のキーボードの表示・非表示（2026-12） */
+(function(){
+  var btn=document.getElementById("btmToggle"), card=document.getElementById("futureKeyboardCard");
+  if(!btn||!card) return;
+  function apply(hidden){
+    card.style.display = hidden ? "none" : "";
+    btn.textContent = hidden ? "表示" : "非表示";
+    btn.classList.toggle("off", hidden);
+  }
+  var hidden = localStorage.getItem("btmKeyboardHidden")==="1";
+  apply(hidden);
+  btn.addEventListener("click", function(){
+    hidden=!hidden; localStorage.setItem("btmKeyboardHidden", hidden?"1":"0"); apply(hidden);
+    btn.blur(); // スペースキーで誤って押されないように
+  });
+})();
+</script>
 </body>
 
 </html>
