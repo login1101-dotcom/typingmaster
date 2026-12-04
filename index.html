@@ -100,6 +100,16 @@
       background: #d97706;
       text-decoration: none;
     }
+    /* 2026-12 トップ改善 */
+    .tm-sub { font-size: 1.15rem; font-weight: bold; color: #00796b; margin-top: 2px; }
+    .tm-note { font-size: 0.9rem; color: #666; margin-top: 4px; }
+    .tm-desc { font-size: 0.85rem; color: #666; margin: -6px 0 10px; text-align: center; }
+    .btn.tm-start { border: 2px solid #d32f2f !important; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tm-here { font-size: 0.75rem; font-weight: bold; color: #fff; background: #d32f2f; border-radius: 10px; padding: 2px 8px; white-space: nowrap; }
+    details.tm-fold > summary { cursor: pointer; list-style: none; font-size: 1.3rem; font-weight: bold; color: #00796b; padding: 10px 0; border-bottom: 2px solid #00796b; text-align: center; }
+    details.tm-fold > summary::-webkit-details-marker { display: none; }
+    details.tm-fold > summary::before { content: "▶"; display: inline-block; font-size: 0.8em; margin-right: 8px; transition: transform .15s; }
+    details.tm-fold[open] > summary::before { transform: rotate(90deg); }
   </style>
   <!-- index専用CSS -->
   <link rel="stylesheet" href="start.css">
@@ -164,7 +174,8 @@
 
         <!-- タイトル -->
         <div class="center-card title-card">
-          <div class="card-title">タイピングマスター</div>
+          <div class="card-title">ブラインドタッチ練習サイト</div>
+          <div class="tm-note">登録不要・完全無料</div>
         </div>
 
         <!-- トレーニング＋テスト -->
@@ -173,8 +184,9 @@
           <!-- トレーニング -->
           <div class="center-card">
             <div class="card-title">トレーニング</div>
+            <div class="tm-desc">指ごとに、ゆっくり練習</div>
             <div class="button-group">
-              <a class="btn" href="mainframe.html?level=syokyu">初級1 人差指のみ</a>
+              <a class="btn tm-start" href="mainframe.html?level=syokyu">初級1 人差指のみ<span class="tm-here">まずはここから</span></a>
               <a class="btn" href="mainframe.html?level=syokyu2">初級2 人差指と中指のみ</a>
               <a class="btn" href="mainframe.html?level=cyukyu1">中級 人差指 中指 薬指 小指少</a>
               <a class="btn" href="mainframe.html?level=jyokyu1">上級 全ての指</a>
@@ -185,6 +197,7 @@
           <!-- テスト -->
           <div class="center-card">
             <div class="card-title">テスト</div>
+            <div class="tm-desc">時間をはかって実力チェック</div>
             <div class="button-group">
               <a class="btn" href="mainframe.html?level=syokyu&mode=test">初級1 人差指のみ</a>
               <a class="btn" href="mainframe.html?level=syokyu2&mode=test">初級2 人差指と中指のみ</a>
@@ -226,7 +239,8 @@
 
     <!-- ★ 下部文章（全文・省略なし） -->
     <div class="content-card">
-      <h2>ブラインドタッチの重要性とその習得がもたらす効果</h2>
+      <details class="tm-fold">
+        <summary>ブラインドタッチの重要性とその習得がもたらす効果</summary>
 
       <section>
         <h3>現代社会におけるブラインドタッチの必要性</h3>
@@ -263,6 +277,8 @@
         <p>
           今日から数分ずつの継続が、将来のあなたに大きな時間という資産をもたらします。楽しみながら、一歩ずつ進んでいきましょう！
         </p>
+      </section>
+      </details>
 
         <!-- ★ Amazonアソシエイト商品紹介エリア ★ -->
         <div class="product-rec-box">
@@ -306,7 +322,7 @@
           </p>
         </div>
 
-      </section>
+
 
       <div class="back-to-top">
         <a href="#top">TOPに戻る</a>
