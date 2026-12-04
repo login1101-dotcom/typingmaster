@@ -88,6 +88,20 @@
   border: 1px solid #222;
 }
 
+/* ホームの段 A〜; は2px（2026-12） */
+#keyboardBox .key[data-key="A"],
+#keyboardBox .key[data-key="S"],
+#keyboardBox .key[data-key="D"],
+#keyboardBox .key[data-key="F"],
+#keyboardBox .key[data-key="G"],
+#keyboardBox .key[data-key="H"],
+#keyboardBox .key[data-key="J"],
+#keyboardBox .key[data-key="K"],
+#keyboardBox .key[data-key="L"],
+#keyboardBox .key[data-key=";"] {
+  border: 2px solid #222;
+}
+
 /* =========================
    サイズ調整
 ========================= */
