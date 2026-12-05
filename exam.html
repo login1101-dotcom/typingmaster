@@ -163,10 +163,13 @@
   </div>
 
   <script src="keyboard.js"></script>
+  <script src="romaji.js?v=2"></script>
   <script>
     let problems = [];
     let currentIndex = 0;
     let currentRoma = "";
+    let romaMatcher = null;
+    let prevMatcher = null;
     let displayRoma = "";
     let isGameStarted = false;
     let correctCount = 0;
@@ -327,7 +330,9 @@
 
     function showProblem() {
       const p = problems[Math.floor(Math.random() * problems.length)];
-      currentRoma = p.roma.replace(/\s+/g, "");
+      prevMatcher = romaMatcher;
+      romaMatcher = new RomaMatcher(p.roma);
+      currentRoma = romaMatcher.isDone() ? "" : romaMatcher.nextKey();
       displayRoma = p.roma;
       document.getElementById("questionHira").textContent = p.hira;
       document.getElementById("questionRoma").textContent = displayRoma;
@@ -347,11 +352,14 @@
       const key = e.key.toLowerCase();
       if (key === "shift" || key === "control" || key === "alt") return;
       attemptedCount++;
-      if (key === currentRoma[0]) {
-        currentRoma = currentRoma.slice(1);
-        displayRoma = displayRoma.replace(/^\s*/, "").slice(1);
+      if (RomaMatcher.isExtraN(prevMatcher, romaMatcher, key)) { prevMatcher = null; return; }
+      if (e.key.length === 1) prevMatcher = null;
+      if (e.key.length === 1 && romaMatcher && romaMatcher.press(key)) {
+        // 別の打ち方（hu・tu・jyo など）でも進む。表示はお題の書き方のまま
+        currentRoma = romaMatcher.isDone() ? "" : romaMatcher.nextKey();
+        displayRoma = romaMatcher.display();
         document.getElementById("questionRoma").textContent = displayRoma;
-        if (currentRoma.length === 0) {
+        if (romaMatcher.isDone()) {
           correctCount++;
           showProblem();
         }

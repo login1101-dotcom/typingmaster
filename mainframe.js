@@ -2,6 +2,8 @@ let problems = [];
 let currentIndex = 0;
 let currentHira = "";
 let currentRoma = "";
+let romaMatcher = null;
+let prevMatcher = null;
 let displayRoma = "";
 
 let isGameStarted = false;
@@ -269,8 +271,10 @@ function saveResult() {
 function showProblem() {
   const p = problems[currentIndex];
   currentHira = p.hira;
+  prevMatcher = romaMatcher;
+  romaMatcher = new RomaMatcher(p.roma);
   displayRoma = p.roma;
-  currentRoma = p.roma.replace(/\s+/g, "");
+  currentRoma = romaMatcher.isDone() ? "" : romaMatcher.nextKey();
   hasStartedTyping = false;
 
   document.getElementById("questionHira").textContent = currentHira;
@@ -301,6 +305,8 @@ document.addEventListener("keydown", e => {
 
   if (!isGameStarted) return;
   const key = e.key.toLowerCase();
+  if (RomaMatcher.isExtraN(prevMatcher, romaMatcher, key)) { prevMatcher = null; return; }
+  if (e.key.length === 1) prevMatcher = null;
 
   // 入力があった時点で総打鍵数をカウント
   if (e.key.length === 1) {
@@ -314,12 +320,14 @@ document.addEventListener("keydown", e => {
     hasStartedTyping = true;
   }
 
-  if (key === currentRoma[0]) {
-    recordKeyResult(currentRoma[0], false); // Success for this key
+  const targetKey = romaMatcher.nextKey();
+  if (e.key.length === 1 && romaMatcher.press(key)) {
+    recordKeyResult(key, false); // Success for this key
     correctCount++; // ★キー正解数をカウント（ここに変更！）
 
-    currentRoma = currentRoma.slice(1);
-    displayRoma = displayRoma.replace(/^\s*/, "").slice(1);
+    // 別の打ち方（hu・tu・jyo など）でも進む。表示はお題の書き方のまま
+    currentRoma = romaMatcher.isDone() ? "" : romaMatcher.nextKey();
+    displayRoma = romaMatcher.display();
     document.getElementById("questionRoma").textContent = displayRoma;
 
     // 次のキーをハイライト
@@ -341,7 +349,7 @@ document.addEventListener("keydown", e => {
   } else {
     // Miss
     if (e.key.length === 1) {
-      recordKeyResult(currentRoma[0], true); // Miss for this target key
+      recordKeyResult(targetKey, true); // Miss for this target key
     }
   }
 });
