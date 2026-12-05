@@ -1,5 +1,5 @@
 ざっし,za sshi
-しんぶん,shi n bun
+しんぶん,shi n bu n
 けいざい,ke i za i
 せいじ,se i ji
 かいしゃ,ka i sha
@@ -23,8 +23,8 @@
 ぎんこう,gi n ko u
 ゆうびん,yu u bi n
 でんわ,de n wa
-ぱそこん,pa so ko n
-すまほ,su ma ho
-あぷり,a pu ri
-めーる,me - ru
-あどれす,a do re su
+パソコン,pa so ko n
+スマホ,su ma ho
+アプリ,a pu ri
+メール,me - ru
+アドレス,a do re su
