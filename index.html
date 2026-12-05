@@ -114,9 +114,12 @@
     details.tm-fold[open] > summary::before { transform: rotate(90deg); }
     /* テストの枠の下に、枠なしで2つのボタン */
     .cards-row { align-items: flex-start; }
-    .tm-test-extra { margin-top: 12px; }
+    .tm-test-extra { margin-top: 6px; }
     /* タイトルの上のすき間を 25px → 約1/3（8px）に */
     .center-area .center-card.title-card { padding-top: 0 !important; margin-top: -2px !important; }
+    /* 各ボックスの上のすき間を半分に（トレーニング・テスト 19→10px、下の枠 12→6px） */
+    .center-area .center-card.title-card { padding-bottom: 6px !important; }
+    .index-layout .content-card { margin-top: 4px !important; }
   </style>
   <!-- index専用CSS -->
   <link rel="stylesheet" href="start.css">
