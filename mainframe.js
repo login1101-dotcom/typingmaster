@@ -402,7 +402,29 @@ function recordKeyResult(char, isMiss) {
 ========================= */
 async function startWeaknessTest() {
   const stats = JSON.parse(localStorage.getItem("neotyping_stats") || "{}");
-  let keys = Object.keys(stats).filter(k => stats[k].total >= 5);
+  // 今の段階のお題で使うキーだけにしぼる（初級1なら人差指のキーだけ、など）
+  const level = new URLSearchParams(location.search).get("level") || "syokyu";
+  const romaKeys = r => r.replace(/\s+/g, "").toUpperCase().split("");
+  let levelKeys = null;
+  try {
+    const res = await fetch(`${level}.txt`);
+    if (res.ok) {
+      levelKeys = new Set();
+      (await res.text()).trim().split("\n").forEach(line => {
+        const r = line.split(",")[1];
+        if (r) romaKeys(r).forEach(k => levelKeys.add(k));
+      });
+    }
+  } catch (e) { console.error(e); }
+  // 初級1・初級2は、指のルールで使ってよいキーを決めておく（お題の中のまちがいにつられないように）
+  const FINGER_KEYS = {
+    syokyu: "RTFGVBYUHJNM",          // 人差指
+    syokyu2: "RTFGVBYUHJNMEDCIK,"    // 人差指＋中指
+  };
+  if (FINGER_KEYS[level]) levelKeys = new Set(FINGER_KEYS[level].split(""));
+  const inLevel = k => !levelKeys || levelKeys.has(k);
+
+  let keys = Object.keys(stats).filter(k => stats[k].total >= 5 && inLevel(k));
 
   if (keys.length === 0) {
     alert("まだ十分なデータがありません。通常モードで練習してください。");
@@ -415,7 +437,7 @@ async function startWeaknessTest() {
     return rateB - rateA;
   });
 
-  const weakKeys = keys.slice(0, 5);
+  const weakKeys = keys.filter(k => stats[k].miss > 0).slice(0, 5); // ミスのないキーは苦手に入れない
 
   if (weakKeys.length === 0 || stats[weakKeys[0]].miss === 0) {
     alert("苦手なキーが見つかりません（正解率が高いです）。");
@@ -441,9 +463,13 @@ async function startWeaknessTest() {
     } catch (e) { console.error(e); }
   }
 
+  const seen = new Set();
   const targetProblems = allProblems.filter(p => {
-    const romaUpper = p.roma.toUpperCase();
-    return weakKeys.some(wk => romaUpper.includes(wk));
+    const ks = romaKeys(p.roma);
+    if (!ks.every(inLevel)) return false;          // ほかの指のキーを使う言葉は出さない
+    if (seen.has(p.hira)) return false;            // 同じ言葉は1回だけ
+    seen.add(p.hira);
+    return weakKeys.some(wk => ks.includes(wk));
   });
 
   if (targetProblems.length === 0) {
