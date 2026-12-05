@@ -131,6 +131,14 @@
     .lr .kw-flag { margin-left: auto; width: 72px; height: 36px; }
     @media (max-width: 560px) { .lr { grid-template-columns: 1fr; } }
     .mkb-row span .ring { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 2px solid #222; border-radius: 50%; font-weight: bold; color: #222; }
+    /* 左右を分ける赤い階段線（5|6・T|Y・G|H・B|N） */
+    .mkb-row span { position: relative; }
+    .mkb-row span:nth-child(5)::after { content: ""; position: absolute; top: -3px; right: -4px; width: 5px; height: calc(100% + 6px); background: red; pointer-events: none; z-index: 1; }
+    .mkb-row span:nth-child(5)::before { content: ""; position: absolute; left: calc(100% - 1px); bottom: -4px; height: 5px; background: red; pointer-events: none; z-index: 1; }
+    .mkb-row:nth-child(1) span:nth-child(5)::before { width: 27px; }
+    .mkb-row:nth-child(2) span:nth-child(5)::before { width: 15px; }
+    .mkb-row:nth-child(3) span:nth-child(5)::before { width: 21px; }
+    .mkb-row:nth-child(4) span:nth-child(5)::before { display: none; }
     /* 左右の箱の高さをそろえる */
     .lr { grid-auto-flow: row dense; align-items: stretch; row-gap: 0; }
     .lr-col { display: contents; }
