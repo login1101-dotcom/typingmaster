@@ -246,3 +246,17 @@
   pointer-events: none;
   color: inherit;
 }
+/* ホームポジションの目印（F・Jの下の小さな丸） */
+#futureKeyboardBox .key[data-key="F"]::before,
+#futureKeyboardBox .key[data-key="J"]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: #555;
+  pointer-events: none;
+}

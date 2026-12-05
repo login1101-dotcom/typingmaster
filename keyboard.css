@@ -244,3 +244,17 @@
   font-weight: bold;
   pointer-events: none;
 }
+/* ホームポジションの目印（F・Jの下の小さな丸） */
+#keyboardBox .key[data-key="F"]::before,
+#keyboardBox .key[data-key="J"]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: #555;
+  pointer-events: none;
+}
