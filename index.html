@@ -140,6 +140,13 @@
       .tm-test-col > .center-card:first-child { grid-column: 1; grid-row: 3; }
       .tm-test-extra { grid-column: 1; grid-row: 4; }
     }
+    /* 新着情報 */
+    .tm-train-extra { text-align: left !important; padding-bottom: 10px !important; height: 151px; box-sizing: border-box; display: flex; flex-direction: column; }
+    .tm-train-extra .tm-news { flex: 1; min-height: 0; overflow-y: auto; }
+    .tm-news { list-style: none; margin: 6px 0 0; padding: 0; font-size: 0.78rem; line-height: 1.45; color: #333; }
+    .tm-news li { padding: 3px 0; border-bottom: 1px dashed #ddd; }
+    .tm-news li:last-child { border-bottom: none; }
+    .tm-news span { color: #00796b; font-weight: bold; margin-right: 6px; }
   </style>
   <!-- index専用CSS -->
   <link rel="stylesheet" href="start.css">
@@ -243,7 +250,16 @@
           </div>
 
           <!-- トレーニングの下の箱（大きさは認定試験の箱と同じ） -->
-          <div class="center-card tm-train-extra"></div>
+          <div class="center-card tm-train-extra">
+            <div class="card-title">新着情報</div>
+            <ul class="tm-news">
+              <li><span>2026.12.05</span>ローマ字の別の打ち方（fu／hu、tsu／tu、jo／jyo など）でも正解になりました</li>
+              <li><span>2026.12.05</span>苦手キー特訓で、そのレベルの指だけで打てる言葉が出るようにしました</li>
+              <li><span>2026.12.05</span>キーボードのF・Jに、ホームポジションの丸い目印をつけました</li>
+              <li><span>2026.12.05</span>初級1のお題を見直しました</li>
+              <li><span>2026.12.05</span>「ブラインドタッチのコツ」ページに、覚え方を追加しました</li>
+            </ul>
+          </div>
 
         </div>
       </div>
