@@ -139,6 +139,8 @@
     .mkb-row:nth-child(2) span:nth-child(5)::before { width: 15px; }
     .mkb-row:nth-child(3) span:nth-child(5)::before { width: 21px; }
     .mkb-row:nth-child(4) span:nth-child(5)::before { display: none; }
+    /* このページだけ見出しの上のすき間を小さく（共通は45px） */
+    .content-card h3 { margin-top: 20px; }
     /* 左右の箱の高さをそろえる */
     .lr { grid-auto-flow: row dense; align-items: stretch; row-gap: 0; }
     .lr-col { display: contents; }
