@@ -445,7 +445,11 @@
             background: #d97706;
             text-decoration: none;
         }
-    </style>
+            .auto-comment { background:#fff; border:1px solid #e2e8f0; border-left:5px solid #00796b; border-radius:12px; padding:14px 20px; margin:0 0 20px; text-align:left; color:#334155; line-height:1.7; }
+        .auto-comment h3 { margin:0 0 6px; font-size:1.1rem; color:#00796b; }
+        .auto-comment .ac-sec { margin-top:8px; }
+        .auto-comment ul, .auto-comment ol { margin:2px 0 0; padding-left:1.4em; }
+</style>
     <link rel="canonical" href="https://typingmasterneo.com/results">
 </head>
 
@@ -542,6 +546,9 @@
                         <div class="stat-sub">速さと正確さのバランス</div>
                     </div>
                 </div>
+
+                <!-- 記録から自動で作る解説 -->
+                <div id="autoComment" class="auto-comment" style="display:none;"></div>
 
                 <details class="accordion-box" open>
                     <summary class="accordion-summary">📅 継続状況 (日々の積み上げ)</summary>
@@ -835,6 +842,7 @@
             renderCalendar(stats);
             renderWeakKeyTable(keyStats);
             renderFingerChart(keyStats);
+            renderAutoComment(stats, keyStats);
 
             if (window.createKeyboard) {
                 createKeyboard();
@@ -1028,6 +1036,92 @@
             }
             html += `<br>苦手な指を意識して練習してみましょう。`;
             diagEl.innerHTML = html;
+        }
+
+        /* =========================
+           記録から自動で作る解説（全体・苦手キー・指ごと・次にやること）
+        ========================= */
+        function renderAutoComment(stats, keyStats) {
+            const box = document.getElementById('autoComment');
+            if (!box) return;
+            const count = stats.length;
+            const days = new Set(stats.map(s => {
+                const d = new Date(s.date);
+                return isNaN(d.getTime()) ? null : (d.getMonth() + 1) + '/' + d.getDate();
+            }).filter(Boolean));
+            const dayList = [...days];
+            const totalSec = stats.reduce((sum, s) => sum + s.limit, 0);
+            const totalMin = Math.floor(totalSec / 60);
+            const acc = stats.reduce((s, v) => s + v.acc, 0) / count;
+            const speed = stats.reduce((s, v) => s + v.speed, 0) / count;
+            const last = stats[count - 1];
+
+            let rank = "D（新人）";
+            if (last.score >= 400) rank = "S（達人）";
+            else if (last.score >= 300) rank = "A（プロ級）";
+            else if (last.score >= 200) rank = "B（上級）";
+            else if (last.score >= 100) rank = "C（普通）";
+
+            // 全体
+            let html = '<h3>📝 あなたの記録の解説</h3><div class="ac-sec"><b>全体</b><ul>';
+            const dayText = dayList.length <= 3 ? `（${dayList.join('・')}）` : '';
+            html += `<li>練習したのは <b>${dayList.length}日${dayText}</b>、全部で <b>${count}回・${totalMin}分</b> です。</li>`;
+            const missPct = 100 - acc;
+            let accText = `正確さは <b>${acc.toFixed(1)}%</b> です。`;
+            if (missPct >= 1) accText += `打ったキーの <b>${Math.max(2, Math.round(100 / missPct))}回に1回くらい</b>がミスです。`;
+            else accText += 'ほとんどミスがありません。';
+            html += `<li>${accText}</li>`;
+            html += `<li>速さは <b>1秒に${speed.toFixed(1)}キー</b> です。</li>`;
+            html += `<li>実力評価は <b>${rank}</b>、スコア${last.score} です。</li></ul></div>`;
+
+            // 苦手キー
+            const keys = Object.keys(keyStats).filter(k => keyStats[k].total >= 5 && keyStats[k].miss > 0);
+            keys.sort((a, b) => (keyStats[b].miss / keyStats[b].total) - (keyStats[a].miss / keyStats[a].total));
+            if (keys.length) {
+                html += '<div class="ac-sec"><b>苦手なキー（ミスの多い順）</b><ol>';
+                keys.slice(0, 5).forEach(k => {
+                    html += `<li><b>${k.toUpperCase()}</b> ${(keyStats[k].miss / keyStats[k].total * 100).toFixed(0)}%</li>`;
+                });
+                html += '</ol></div>';
+            }
+
+            // 指ごと
+            const map = window.FINGER_MAP;
+            let worst = null;
+            if (map) {
+                const label = { index: '人差指', middle: '中指', ring: '薬指', pinky: '小指' };
+                const sum = ['index', 'middle', 'ring', 'pinky'].map(g => {
+                    let t = 0, m = 0;
+                    (map[g] || []).forEach(k => { const d = keyStats[k]; if (d) { t += d.total; m += d.miss; } });
+                    return { g, label: label[g], t, rate: t ? m / t * 100 : 0, keys: (map[g] || []) };
+                });
+                const rel = sum.filter(x => x.t >= 20);
+                if (rel.length) {
+                    worst = rel.reduce((a, b) => b.rate > a.rate ? b : a);
+                    const best = rel.reduce((a, b) => b.rate < a.rate ? b : a);
+                    const wk = keys.filter(k => worst.keys.includes(k) || worst.keys.includes(k.toUpperCase())).slice(0, 6).map(k => k.toUpperCase());
+                    html += '<div class="ac-sec"><b>指ごと</b><ul>';
+                    html += `<li>一番苦手なのは <b style="color:#ef4444;">${worst.label}（ミス率${worst.rate.toFixed(1)}%）</b> です。${wk.length ? wk.join('・') + ' など、' + worst.label + 'のキーにミスが集まっています。' : ''}</li>`;
+                    if (best.g !== worst.g) html += `<li>一番得意なのは <b style="color:#10b981;">${best.label}（${best.rate.toFixed(1)}%）</b> です。</li>`;
+                    const none = sum.filter(x => x.t === 0).map(x => x.label);
+                    if (none.length) html += `<li>${none.join('・')}はまだ記録がありません。</li>`;
+                    html += '</ul></div>';
+                }
+            }
+
+            // 次にやること
+            const tips = [];
+            if (totalMin < 10) tips.push(`練習時間がまだ${totalMin}分と短いので、数字がぶれやすい状態です。何回か練習すると、もっと正しい結果になります。`);
+            if (worst) {
+                const lv = { index: '初級1（人差指のみ）', middle: '初級2（人差指と中指）', ring: '中級', pinky: '上級' }[worst.g];
+                tips.push(`${worst.label}が苦手と出ているので、<b>${lv}</b> の練習と「苦手キー特訓」がおすすめです。`);
+            }
+            if (acc < 90) tips.push('今は速さより <b>正確さ</b> を大事に。ゆっくりでいいので、キーボードを見ずに正しく打つ練習をしましょう。');
+            else if (speed < 3) tips.push('正確さは十分です。次は少しずつ <b>速さ</b> を上げていきましょう。');
+            if (tips.length) html += '<div class="ac-sec"><b>次にやること</b><ul>' + tips.map(t => `<li>${t}</li>`).join('') + '</ul></div>';
+
+            box.innerHTML = html;
+            box.style.display = 'block';
         }
 
         window.onload = loadData;
