@@ -125,6 +125,21 @@
     .center-area .cards-row .center-card.tm-test-extra { padding-top: 0 !important; }
     /* 箱の中の下のすき間も10pxに（最後のボタンの下の余白10pxだけにする） */
     .center-area .cards-row .center-card { padding-bottom: 0 !important; }
+    /* 4つの箱を2列×2段に並べる（下の段の2つは同じ大きさ） */
+    .center-area .cards-row { display: grid !important; grid-template-columns: 320px 320px; column-gap: 12px; row-gap: 6px; justify-content: center; align-items: stretch; }
+    .tm-test-col { display: contents; }
+    .tm-test-extra { margin-top: 0 !important; }
+    .cards-row > .center-card:first-child { grid-column: 1; grid-row: 1; }
+    .tm-test-col > .center-card:first-child { grid-column: 2; grid-row: 1; }
+    .tm-test-extra { grid-column: 2; grid-row: 2; }
+    .tm-train-extra { grid-column: 1; grid-row: 2; }
+    @media (max-width: 768px) {
+      .center-area .cards-row { grid-template-columns: 100%; }
+      .cards-row > .center-card:first-child { grid-column: 1; grid-row: 1; }
+      .tm-train-extra { grid-column: 1; grid-row: 2; }
+      .tm-test-col > .center-card:first-child { grid-column: 1; grid-row: 3; }
+      .tm-test-extra { grid-column: 1; grid-row: 4; }
+    }
   </style>
   <!-- index専用CSS -->
   <link rel="stylesheet" href="start.css">
@@ -226,6 +241,9 @@
               <a class="btn primary" href="results.html">テストデータ集計確認</a>
           </div></div>
           </div>
+
+          <!-- トレーニングの下の箱（大きさは認定試験の箱と同じ） -->
+          <div class="center-card tm-train-extra"></div>
 
         </div>
       </div>
