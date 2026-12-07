@@ -232,6 +232,11 @@
     return m > 0 ? `${m}分${sec}秒` : `${sec}秒`;
   }
 
+  // 途中でページを離れたときも、それまでの分を1回として記録する
+  window.addEventListener("pagehide", () => {
+    if (state === "play" || state === "show") { state = "end"; saveRecord(false); }
+  });
+
   function endGame(clear) {
     state = "end";
     cancelAnimationFrame(raf);
