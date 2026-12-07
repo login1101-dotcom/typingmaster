@@ -140,7 +140,7 @@
   <script src="keyboard.js?v=36"></script>
   <script>
   (function () {
-    const LEVELS = [["syokyu", "初級1", "人差し指のみ"], ["syokyu2", "初級2", "人差し指と中指のみ"], ["cyukyu1", "中級", "人差し指 中指 薬指 小指少"], ["jyokyu1", "上級", "すべての指"]];
+    const LEVELS = [["syokyu", "初級1", "人差し指のみ"], ["syokyu2", "初級2", "人差し指と中指のみ"], ["cyukyu1", "中級", "すべての指（小指は少）"], ["jyokyu1", "上級", "すべての指"]];
     const all = JSON.parse(localStorage.getItem("neoRecords") || "{}");
     const $ = id => document.getElementById(id);
     let level = new URLSearchParams(location.search).get("level") || "";
