@@ -23,6 +23,10 @@
     .card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 18px; margin-bottom:12px; }
 
     /* レベルのタブ */
+    .topbar { display:flex; align-items:center; justify-content:center; gap:14px; }
+    .tried { text-align:center; font-weight:700; color:#334155; font-size:15px; white-space:nowrap; }
+    .tried .lbl { font-size:13px; }
+    .tried b { font-size:30px; font-weight:900; color:#111; margin-right:2px; }
     .levels { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
     .levels button { font-size:15px; font-weight:700; padding:8px 14px; border-radius:8px; border:2px solid #94a3b8; background:#fff; cursor:pointer; }
     .levels button.on { border-color:#111; background:#111; color:#fff; }
@@ -89,7 +93,8 @@
   <div class="wrap">
     <h1>あなたの成長の記録</h1>
 
-    <div class="card" style="padding-top:5px;padding-bottom:5px">
+    <div class="card topbar" style="padding-top:5px;padding-bottom:5px">
+      <div class="tried"><div class="lbl">挑戦した回数</div><div><b id="triedNum">0</b>回</div></div>
       <div class="levels" id="levels"></div>
     </div>
 
@@ -111,7 +116,6 @@
     </div>
 
     <div class="card" id="secCount">
-      <h2>何回挑戦したか</h2>
       <div id="countBody"></div>
       <div class="quote" id="quote"></div>
     </div>
@@ -168,9 +172,9 @@
       const today = L.filter(r => sameDay(new Date(r.date), now)).length;
       const days = new Set(L.map(r => new Date(r.date).toDateString())).size;
       const lv = LEVELS.find(l => l[0] === level), name = lv[1] + " " + lv[2];
+      $("triedNum").textContent = total;   // 左上：全レベル合計
       $("countBody").innerHTML =
-        `<div class="big">${L.length}<small>回</small></div>` +
-        `<div class="sub">「${name}」で　今日 ${today}回 ／ 遊んだ日 ${days}日 ／ 全レベル合計 ${total}回</div>`;
+        `<div class="sub">「${name}」で　今日 ${today}回 ／ 遊んだ日 ${days}日</div>`;
     }
 
     // 何ができないか：最近5回でまちがいが多いキー
