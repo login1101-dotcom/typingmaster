@@ -137,14 +137,14 @@
     /* 左：レベル選択、その下にデータ確認の箱。右：新着情報 */
     .cards-row > .center-card:first-child { grid-column: 1; grid-row: 1; }
     .cards-row .tm-test-col > .center-card.tm-test-extra { grid-column: 1; grid-row: 2; align-self: start; }
-    .cards-row > .center-card.tm-train-extra { grid-column: 2; grid-row: 1; align-self: start; }
+    .cards-row > .center-card.tm-train-extra { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; height: auto; }
     @media (max-width: 768px) {
       .center-area .cards-row { grid-template-columns: 100%; }
       .cards-row > .center-card:first-child { grid-column: 1; grid-row: 1; }
       .tm-train-extra { grid-column: 1; grid-row: 2; }
       .cards-row > .center-card:first-child { grid-row: 1; }
       .cards-row .tm-test-col > .center-card.tm-test-extra { grid-column: 1; grid-row: 2; }
-      .cards-row > .center-card.tm-train-extra { grid-column: 1; grid-row: 3; }
+      .cards-row > .center-card.tm-train-extra { grid-column: 1; grid-row: 3; height: 151px; }
     }
     /* 新着情報 */
     .tm-train-extra { text-align: left !important; padding-bottom: 10px !important; height: 151px; box-sizing: border-box; display: flex; flex-direction: column; }
