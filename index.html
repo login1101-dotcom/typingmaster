@@ -126,7 +126,7 @@
     /* 箱の中の下のすき間も10pxに（最後のボタンの下の余白10pxだけにする） */
     .center-area .cards-row .center-card { padding-bottom: 0 !important; }
     /* 4つの箱を2列×2段に並べる（下の段の2つは同じ大きさ） */
-    .center-area .cards-row { display: grid !important; grid-template-columns: 370px 370px; column-gap: 12px; row-gap: 6px; justify-content: center; align-items: stretch; }
+    .center-area .cards-row { display: grid !important; grid-template-columns: 320px 320px; column-gap: 12px; row-gap: 6px; justify-content: center; align-items: stretch; }
     .tm-test-col { display: contents; }
     .tm-test-extra { margin-top: 0 !important; }
     .cards-row > .center-card:first-child { grid-column: 1; grid-row: 1; }
@@ -135,6 +135,9 @@
     .tm-train-extra { grid-column: 1; grid-row: 2; }
     /* テストの箱をなくしたので（2026-12-07） */
     /* 左：レベル選択、その下にデータ確認の箱。右：新着情報 */
+    /* ボタンを左右に広く：箱の内側の左右の余白を小さく */
+    .center-area .cards-row .center-card { padding-left: 6px !important; padding-right: 6px !important; }
+    .center-area .cards-row .center-card .btn { width: 306px !important; }
     .cards-row > .center-card:first-child { grid-column: 1; grid-row: 1; }
     .cards-row .tm-test-col > .center-card.tm-test-extra { grid-column: 1; grid-row: 2; align-self: start; }
     .cards-row > .center-card.tm-train-extra { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; height: auto; }
