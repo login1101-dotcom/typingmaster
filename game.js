@@ -274,7 +274,7 @@
     if (state === "end") return;
     state = "end";
     clearInterval(clock);
-    $("speedSel").disabled = false; renderStatus();
+    $("speedSel").disabled = false; $("timeSel").disabled = false; renderStatus();
     cancelAnimationFrame(raf);
     document.querySelectorAll("#keyboardBox .key.next").forEach(k => k.classList.remove("next"));
     saveRecord(clear === true);
@@ -341,7 +341,7 @@
   }
 
   function startGame() {
-    SND.resetCombo(); rank = 0; best = 0; streak = 0; lives = maxLives; cleared = 0; prev = null; matcher = null; $("speedSel").disabled = true;
+    SND.resetCombo(); rank = 0; best = 0; streak = 0; lives = maxLives; cleared = 0; prev = null; matcher = null; $("speedSel").disabled = true; $("timeSel").disabled = true;
     order = shuffle(words.map((_, i) => i)); wi = 0;
     gameStart = performance.now(); mangaMs = 0; godMs = 0;
     okKeys = 0; missKeys = 0; missMap = {}; typeMs = 0; wordRun = 0; maxWordRun = 0; maxCombo = 0; timeouts = 0;
@@ -404,12 +404,9 @@
   }
 
   function renderTimes() {
-    const T = [[60, "1分"], [120, "2分"], [180, "3分"], [0, "なし"]];
-    $("times").innerHTML = `<span class="tlabel">時間：</span>` + T.map(([v, n]) => `<button data-t="${v}" class="${v === gameSec ? "on" : ""}">${n}</button>`).join("");
-    $("times").querySelectorAll("button").forEach(b => b.onclick = () => {
-      gameSec = Number(b.dataset.t); localStorage.setItem("scoutGameTime", gameSec);
-      renderTimes(); renderClock(); b.blur();
-    });
+    const sel = $("timeSel");
+    sel.value = String(gameSec);
+    sel.onchange = () => { gameSec = Number(sel.value); localStorage.setItem("scoutGameTime", gameSec); renderClock(); sel.blur(); };
   }
 
   function renderSpeed() {
