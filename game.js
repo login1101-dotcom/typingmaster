@@ -29,7 +29,10 @@
   const LIVES = 3;   // ライフの最大
   // ライフの数（1〜3）と、1語の時間の倍率（0.5〜2.0）は、遊ぶ人が決められる
   let maxLives = Math.min(3, Math.max(1, Number(localStorage.getItem("scoutGameLives")) || 3));
-  let timeScale = Math.min(2, Math.max(0.5, Number(localStorage.getItem("scoutGameTimeScale")) || 1));
+  // スピード＝「神」になるときに必要な速さ（かな文字/分）。レベルごとにおすすめがあり、自分で変えられる
+  const SPEED_DEF = { syokyu: 90, syokyu2: 120, cyukyu1: 150, jyokyu1: 210 };
+  let cpm = 90;
+  function loadSpeed() { cpm = Math.min(300, Math.max(30, Number(localStorage.getItem("neoSpeed_" + level)) || SPEED_DEF[level])); }
 
   let level = new URLSearchParams(location.search).get("level") || "syokyu";
   if (!LEVELS.some(l => l[0] === level)) level = "syokyu";
@@ -144,8 +147,9 @@
     renderWord();
     // 1つの言葉の時間：ローマ字の長さに合わせる。上の肩書きほど少しきびしく
     const len = w.roma.replace(/\s+/g, "").length;
-    const perKey = { syokyu: 0.62, syokyu2: 0.56, cyukyu1: 0.5, jyokyu1: 0.45 }[level];
-    limitMs = (1.2 + len * perKey) * Math.max(0.6, 1 - rank * 0.04) * 1000 * timeScale;
+    // 神のときは選んだスピードちょうど、無職のときはその6割。1かな＝2キーとして計算。読む時間に1.2秒
+    const keysPerSec = cpm * 2 / 60 * (0.6 + 0.4 * rank / (RANKS.length - 1));
+    limitMs = (1.2 + len / keysPerSec) * 1000;
     startAt = performance.now();
     cancelAnimationFrame(raf); tick();
   }
@@ -229,7 +233,7 @@
       acc: Math.round(okKeys / (okKeys + missKeys) * 100),
       timeouts: timeouts,
       lives: maxLives,
-      timeScale: timeScale,
+      cpm: cpm,
       miss: missMap
     });
     try { localStorage.setItem("neoRecords", JSON.stringify(all)); } catch (e) { /* いっぱいのときは保存しない（ゲームは止めない） */ }
@@ -247,7 +251,7 @@
 
   function endGame(clear) {
     state = "end";
-    $("timeScale").disabled = false; renderStatus();
+    $("speedSel").disabled = false; renderStatus();
     cancelAnimationFrame(raf);
     document.querySelectorAll("#keyboardBox .key.next").forEach(k => k.classList.remove("next"));
     saveRecord(clear === true);
@@ -257,9 +261,9 @@
     if (clear === true) {
       // 神になった：クリア。神までの時間を出す
       [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => tone(f, 0.35, "triangle", 0.12), i * 120));
-      const tKey = "scoutGameGodTime_" + level;
+      const tKey = "scoutGameGodTime_" + level + "_" + cpm;   // 最速タイムは、同じスピードどうしでくらべる
       const oldT = Number(localStorage.getItem(tKey) || 0);
-      $("resultTitle").textContent = "クリア！「神」";
+      $("resultTitle").textContent = `${cpm}文字/分で「神」`;
       $("resultSub").innerHTML = `神まで <b style="font-size:26px;color:#111">${fmtTime(godMs)}</b>`;
       if (!oldT || godMs < oldT) {
         localStorage.setItem(tKey, Math.round(godMs));
@@ -267,7 +271,7 @@
       } else $("resultSub").innerHTML += `<br>最速タイム：${fmtTime(oldT)}`;
     } else {
       SND.end();
-      $("resultTitle").textContent = `「${RANKS[best].t}」`;
+      $("resultTitle").textContent = `${cpm}文字/分で「${RANKS[best].t}」`;
       $("resultSub").innerHTML = `まで行きました（打てた言葉：${cleared}こ）`;
       if (best > old) $("resultSub").innerHTML += "<br><b>自己ベスト更新！</b>";
       else if (old > 0) $("resultSub").innerHTML += `<br>自己ベスト：「${RANKS[old].t}」`;
@@ -312,7 +316,7 @@
   }
 
   function startGame() {
-    SND.resetCombo(); rank = 0; best = 0; streak = 0; lives = maxLives; cleared = 0; prev = null; matcher = null; $("timeScale").disabled = true;
+    SND.resetCombo(); rank = 0; best = 0; streak = 0; lives = maxLives; cleared = 0; prev = null; matcher = null; $("speedSel").disabled = true;
     order = shuffle(words.map((_, i) => i)); wi = 0;
     gameStart = performance.now(); mangaMs = 0; godMs = 0;
     okKeys = 0; missKeys = 0; missMap = {}; typeMs = 0; wordRun = 0; maxWordRun = 0; maxCombo = 0; timeouts = 0;
@@ -368,9 +372,14 @@
     $("levels").innerHTML = LEVELS.map(([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}</button>`).join("");
     $("levels").querySelectorAll("button").forEach(b => b.onclick = async () => {
       level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
-      renderLevels(); await loadWords();
+      loadSpeed(); renderSpeed(); renderLevels(); await loadWords();
       b.blur();
     });
+  }
+
+  function renderSpeed() {
+    $("speedSel").value = cpm;
+    $("speedVal").textContent = cpm;
   }
 
   function renderRule() {
@@ -397,11 +406,10 @@
       lives = maxLives; localStorage.setItem("scoutGameLives", maxLives); renderStatus(); renderRule();
     };
     // 1語の時間
-    const ts = $("timeScale");
-    const showTs = () => { $("timeScaleVal").textContent = "×" + timeScale.toFixed(1); };
-    ts.value = timeScale; showTs();
-    ts.oninput = () => { timeScale = Number(ts.value); localStorage.setItem("scoutGameTimeScale", timeScale); showTs(); };
-    ts.onchange = () => ts.blur();
+    const sp = $("speedSel");
+    loadSpeed(); renderSpeed();
+    sp.oninput = () => { cpm = Number(sp.value); localStorage.setItem("neoSpeed_" + level, cpm); renderSpeed(); };
+    sp.onchange = () => sp.blur();
     createKeyboard();
     renderLevels(); renderStatus(); renderRule();
     await loadWords();
