@@ -263,7 +263,8 @@
       [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => tone(f, 0.35, "triangle", 0.12), i * 120));
       const tKey = "scoutGameGodTime_" + level + "_" + cpm;   // 最速タイムは、同じスピードどうしでくらべる
       const oldT = Number(localStorage.getItem(tKey) || 0);
-      $("resultTitle").textContent = `${cpm}文字/分で「神」`;
+      $("resultPre").textContent = `あなたは ${cpm}文字/分 で`;
+      $("resultTitle").textContent = "「神」";
       $("resultSub").innerHTML = `神まで <b style="font-size:26px;color:#111">${fmtTime(godMs)}</b>`;
       if (!oldT || godMs < oldT) {
         localStorage.setItem(tKey, Math.round(godMs));
@@ -271,10 +272,11 @@
       } else $("resultSub").innerHTML += `<br>最速タイム：${fmtTime(oldT)}`;
     } else {
       SND.end();
-      $("resultTitle").textContent = `${cpm}文字/分で「${RANKS[best].t}」`;
+      $("resultPre").textContent = `あなたは ${cpm}文字/分 で`;
+      $("resultTitle").textContent = `「${RANKS[best].t}」`;
       $("resultSub").innerHTML = `まで行きました（打てた言葉：${cleared}こ）`;
-      if (best > old) $("resultSub").innerHTML += "<br><b>自己ベスト更新！</b>";
-      else if (old > 0) $("resultSub").innerHTML += `<br>自己ベスト：「${RANKS[old].t}」`;
+      if (best > old) $("resultSub").innerHTML += "　<b>自己ベスト更新！</b>";
+      else if (old > 0) $("resultSub").innerHTML += `　自己ベスト：「${RANKS[old].t}」`;
     }
     $("endPanel").style.display = "flex";
     showAnalysis();
