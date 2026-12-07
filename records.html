@@ -50,11 +50,10 @@
     .info { display:grid; align-items:center; grid-template-columns: repeat(5, 1fr); font-size:15px; color:#334155; font-weight:700; margin-top:6px; font-variant-numeric: tabular-nums; }
     .info span { text-align:center; white-space:nowrap; line-height:30px; }
     /* 数字のけた数が変わっても、文字の位置が動かないように数字の幅を決めておく */
-    .info b.n3 { display:inline-block; width:3ch; text-align:right; }
-    .info b.n4 { display:inline-block; width:4ch; text-align:right; }
+    /* 言葉と数字のすき間はどれも6px。数字の場所の幅は決めておくので、言葉と数字の書き始めは動かない */
+    .info i.val { font-style:normal; display:inline-block; margin-left:6px; text-align:left; }
     .info i.dt { font-style:normal; display:inline-block; width:8em; text-align:left; font-size:20px; font-weight:700; color:#111; }   /* 日付も、けた数で動かないように */
     .info i.d2 { font-style:normal; display:inline-block; width:2ch; text-align:right; }   /* 月・日・時は2けた分の場所をとる（7日→11日でもずれない） */
-    .info b.rk { display:inline-block; width:6em; text-align:center; }
     .info b { font-size:20px; color:#111; }
 
     /* キーボード：ゲームと同じすっきりした形 */
@@ -316,10 +315,10 @@
       const total = Object.values(r.miss || {}).reduce((a, b) => a + b, 0);
       $("info").innerHTML =
         `<span><i class="dt"><i class="d2">${d.getMonth() + 1}</i>月<i class="d2">${d.getDate()}</i>日 <i class="d2">${d.getHours()}</i>:${String(d.getMinutes()).padStart(2, "0")}</i></span>` +
-        `<span>肩書き <b class="rk">${r.clear ? "神（クリア）" : r.best}</b></span>` +
-        `<span>速さ <b class="n4">${Number(r.speed).toFixed(1)}</b> キー/秒</span>` +
-        `<span>正確さ <b class="n3">${r.acc}</b> %</span>` +
-        `<span>まちがい <b class="n3">${total}</b> 回</span>`;
+        `<span>肩書き<i class="val" style="width:64px"><b>${r.clear ? "神" : r.best}</b></i></span>` +
+        `<span>速さ<i class="val" style="width:104px"><b>${Number(r.speed).toFixed(1)}</b> キー/秒</i></span>` +
+        `<span>正確さ<i class="val" style="width:58px"><b>${r.acc}</b> %</i></span>` +
+        `<span>まちがい<i class="val" style="width:58px"><b>${total}</b> 回</i></span>`;
       paint(r.miss);
     }
 
