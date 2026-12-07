@@ -56,6 +56,8 @@
   // 音声・漫画のON/OFF（ブラウザに覚えておく）
   let soundOn = localStorage.getItem("scoutGameSound") === "1";   // 最初はOFF
   let mangaOn = localStorage.getItem("scoutGameManga") === "1";   // 最初はOFF
+  let guideOn = localStorage.getItem("scoutGameGuide") !== "0";   // 次に押すキーの赤い枠（最初はON）
+  let bgOn = localStorage.getItem("scoutGameBg") !== "0";         // 指ごとのキーの色（最初はON）
   let ac = null;
   function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } return ac; }
   function tone(freq, dur, type, vol, slide) {
@@ -140,7 +142,7 @@
     // 次に押すキー：枠に色（押したキーの黄色は今まで通り keyboard.js が光らせる）
     document.querySelectorAll("#keyboardBox .key.next").forEach(k => k.classList.remove("next"));
     const nk = matcher.isDone() ? "" : matcher.nextKey();
-    if (nk) document.querySelectorAll(`#keyboardBox .key[data-key="${nk.toUpperCase()}"]`).forEach(k => k.classList.add("next"));
+    if (nk && guideOn) document.querySelectorAll(`#keyboardBox .key[data-key="${nk.toUpperCase()}"]`).forEach(k => k.classList.add("next"));
   }
 
   function nextWord() {
@@ -329,6 +331,7 @@
     $("advice").innerHTML = `<a href="/records?level=${level}" style="color:#2563eb">あなたの成長の記録</a> で詳細なデータが見れます`;
 
     clearMissColors();
+    applyBg();
     weak.forEach(([k, n]) => {
       document.querySelectorAll(`#keyboardBox .key[data-key="${k}"]`).forEach(el => {
         el.classList.add(n >= 3 ? "m3" : n === 2 ? "m2" : "m1");
@@ -349,6 +352,7 @@
     $("startPanel").style.display = "none"; $("endPanel").style.display = "none";
     clearMissColors();
     state = "play";
+    applyBg();
     renderStatus();
     clearInterval(clock); clock = setInterval(checkClock, 200);
     nextWord();
@@ -399,7 +403,7 @@
     $("levels").innerHTML = LEVELS.map(([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}</button>`).join("");
     $("levels").querySelectorAll("button").forEach(b => b.onclick = async () => {
       level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
-      loadSpeed(); renderSpeed(); renderLevels(); await loadWords();
+      loadSpeed(); renderSpeed(); renderLevels(); applyBg(); await loadWords();
       b.blur();
     });
   }
@@ -426,13 +430,29 @@
   function renderToggles() {
     $("tglSound").textContent = "音声：" + (soundOn ? "ON" : "OFF");
     $("tglManga").textContent = "漫画：" + (mangaOn ? "ON" : "OFF");
+    $("tglGuide").textContent = "キーガイド：" + (guideOn ? "ON" : "OFF");
+    $("tglBg").textContent = "背景：" + (bgOn ? "ON" : "OFF");
     $("tglSound").classList.toggle("off", !soundOn);
     $("tglManga").classList.toggle("off", !mangaOn);
+    $("tglGuide").classList.toggle("off", !guideOn);
+    $("tglBg").classList.toggle("off", !bgOn);
+  }
+
+  // 指ごとのキーの色（結果画面では、まちがえたキーの色を見やすくするため消す）
+  function applyBg() {
+    document.querySelectorAll("#keyboardBox .key").forEach(k => k.classList.remove("guide-index", "guide-middle", "guide-ring", "guide-pinky", "guide-thumb"));
+    if (bgOn && state !== "end" && typeof applyLevelGuide === "function") applyLevelGuide(level);
   }
 
   window.addEventListener("DOMContentLoaded", async () => {
     renderToggles();
     $("tglSound").onclick = e => { soundOn = !soundOn; localStorage.setItem("scoutGameSound", soundOn ? "1" : "0"); renderToggles(); e.currentTarget.blur(); };
+    $("tglGuide").onclick = e => {
+      guideOn = !guideOn; localStorage.setItem("scoutGameGuide", guideOn ? "1" : "0"); renderToggles(); e.currentTarget.blur();
+      if (state === "play" && matcher) renderWord();
+      else document.querySelectorAll("#keyboardBox .key.next").forEach(k => k.classList.remove("next"));
+    };
+    $("tglBg").onclick = e => { bgOn = !bgOn; localStorage.setItem("scoutGameBg", bgOn ? "1" : "0"); renderToggles(); applyBg(); e.currentTarget.blur(); };
     $("tglManga").onclick = e => { mangaOn = !mangaOn; localStorage.setItem("scoutGameManga", mangaOn ? "1" : "0"); renderToggles(); e.currentTarget.blur(); };
     // ハートを押すとライフをへらす／もどす（遊んでいないときだけ）
     $("lives").onclick = e => {
@@ -453,9 +473,10 @@
       e.currentTarget.blur(); if (state !== "end") return;
       state = "idle"; rank = 0; lives = maxLives;
       $("endPanel").style.display = "none"; $("startPanel").style.display = "flex";
-      clearMissColors(); renderStatus();
+      clearMissColors(); renderStatus(); applyBg();
     };
     createKeyboard();
+    applyBg();
     renderLevels(); renderTimes(); renderStatus(); renderRule();
     await loadWords();
   });
