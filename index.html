@@ -34,17 +34,18 @@
     .status .lives { font-size:22px; letter-spacing:2px; color:#e11d48; cursor:pointer; user-select:none; }
     .status .lives span.gray { color:#cbd5e1; }
     .status .lives.locked { cursor:default; }
-    .tscale { display:flex; flex-direction:column; align-items:stretch; gap:2px; font-size:14px; font-weight:700; color:#334155; margin-right:14px; white-space:nowrap; }
+    .tscale { display:flex; flex-direction:column; align-items:stretch; gap:2px; font-size:14px; font-weight:700; color:#334155; margin-right:8px; white-space:nowrap; }
     .tscale { width:152px; flex:none; }
     .tscale .trow { display:flex; align-items:baseline; justify-content:space-between; gap:4px; position:relative; left:-6px; }
     .tscale .trow b { min-width:0; }
     #speedVal { display:inline-block; width:3ch; text-align:right; }
     .tscale input { width:100%; margin:0; }
-    .tscale.ttime { width:126px; }
+    .tscale.ttime { width:100px; }
     #timeVal { display:inline-block; width:2.4em; text-align:right; }
     .tscale b { font-size:15px; min-width:4.6em; color:#111; font-variant-numeric:tabular-nums; }
 
-    .toggles { display:flex; gap:6px; margin-left:auto; margin-right:12px; }
+    .toggles { display:flex; gap:6px; margin-right:8px; }
+    #tglGuide { width:96px; }
     .status .title-now, .toggles button { white-space:nowrap; }
     .toggles button { width:86px; text-align:center; font-size:14px; font-weight:700; padding:4px 0; border-radius:10px; border:2px solid #111; background:#111; color:#fff; cursor:pointer; }
     .toggles button.off { background:#fff; color:#94a3b8; border-color:#cbd5e1; }
@@ -255,6 +256,8 @@
   <div class="game-wrap">
     <div class="status">
       <div class="toggles">
+        <button type="button" id="tglGuide" title="次に押すキーに赤い枠を出す">ガイド：ON</button>
+        <button type="button" id="tglBg" title="使う指ごとにキーに色をつける">背景：ON</button>
         <button type="button" id="tglSound" class="off">音声：OFF</button>
         <button type="button" id="tglManga" class="off">漫画：OFF</button>
       </div>
@@ -380,7 +383,7 @@
 
   <script src="keyboard.js?v=36"></script>
   <script src="romaji.js?v=2"></script>
-  <script src="game.js?v=25"></script>
+  <script src="game.js?v=26"></script>
   <script src="start.js"></script>
 </body>
 </html>
