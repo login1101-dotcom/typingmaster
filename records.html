@@ -42,6 +42,8 @@
     .pager button:disabled { opacity:.3; cursor:default; }
     .pager .now { font-size:24px; font-weight:900; min-width:180px; text-align:center; }
     .pager .now small { font-size:15px; color:#64748b; font-weight:700; }
+    .pager .spd { font-size:15px; font-weight:700; color:#334155; white-space:nowrap; }
+    .pager .spd select { font-size:15px; font-weight:700; padding:4px 6px; border:2px solid #111; border-radius:8px; background:#fff; }
     .pager .play { width:auto; padding:0 14px; font-size:15px; }
     input[type=range] { width:100%; margin:12px 0 4px; }
     /* 回を切りかえても文字が動かないように、5つの場所の幅を決めておく */
@@ -104,7 +106,8 @@
         <button type="button" id="prev">◀</button>
         <div class="now" id="now"></div>
         <button type="button" id="next">▶</button>
-        <button type="button" class="play" id="play">▶ 1回目から順に見る</button>
+        <button type="button" class="play" id="play">▶ 1回目から順に再生</button>
+        <label class="spd">1回 <select id="spd"><option value="0.5">0.5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select> 秒ずつ</label>
       </div>
       <input type="range" id="slider" min="1" max="1" value="1">
       <div class="info" id="info"></div>
@@ -314,12 +317,14 @@
       paint(r.miss);
     }
 
-    function stop() { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶ 1回目から順に見る"; } }
+    function stop() { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶ 1回目から順に再生"; } }
     $("play").onclick = () => {
       if (timer) return stop();
       idx = 0; show(); $("play").textContent = "■ 止める";
-      timer = setInterval(() => { if (idx >= list().length - 1) return stop(); idx++; show(); }, 900);
+      timer = setInterval(() => { if (idx >= list().length - 1) return stop(); idx++; show(); }, Number($("spd").value) * 1000);
     };
+    $("spd").value = localStorage.getItem("neoReplaySec") || "1";
+    $("spd").onchange = () => { localStorage.setItem("neoReplaySec", $("spd").value); if (timer) { stop(); } $("spd").blur(); };
     $("prev").onclick = () => { stop(); idx--; show(); };
     $("next").onclick = () => { stop(); idx++; show(); };
     $("slider").oninput = e => { stop(); idx = Number(e.target.value) - 1; show(); };
