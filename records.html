@@ -26,7 +26,10 @@
     .levels { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
     .levels button { font-size:15px; font-weight:700; padding:8px 14px; border-radius:8px; border:2px solid #94a3b8; background:#fff; cursor:pointer; }
     .levels button.on { border-color:#111; background:#111; color:#fff; }
+    .levels button { display:flex; align-items:center; gap:10px; text-align:left; }
     .levels button .fin { display:block; font-size:13px; font-weight:700; margin-top:2px; }
+    .levels button .cnt { font-size:15px; font-weight:700; white-space:nowrap; }
+    .levels button .cnt b { font-size:30px; font-weight:900; margin-right:2px; }
     .levels button small { font-weight:700; opacity:.7; margin-left:4px; }
 
     /* 何回目を見るか */
@@ -246,7 +249,7 @@
 
     function renderLevels() {
       $("levels").innerHTML = LEVELS.map(([id, name, fin]) =>
-        `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}<small>${(all[id] || []).length}回</small><span class="fin">${fin}</span></button>`).join("");
+        `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="nm">${name}<span class="fin">${fin}</span></span><span class="cnt"><b>${(all[id] || []).length}</b>回</span></button>`).join("");
       $("levels").querySelectorAll("button").forEach(b => b.onclick = () => {
         stop(); level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
         idx = Math.max(0, list().length - 1); renderLevels(); show();
