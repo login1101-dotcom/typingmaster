@@ -49,6 +49,10 @@
     /* 回を切りかえても文字が動かないように、5つの場所の幅を決めておく */
     .info { display:grid; grid-template-columns: repeat(5, 1fr); font-size:15px; color:#334155; font-weight:700; margin-top:6px; font-variant-numeric: tabular-nums; }
     .info span { text-align:center; white-space:nowrap; }
+    /* 数字のけた数が変わっても、文字の位置が動かないように数字の幅を決めておく */
+    .info b.n3 { display:inline-block; width:3ch; text-align:right; }
+    .info b.n4 { display:inline-block; width:4ch; text-align:right; }
+    .info b.rk { display:inline-block; width:6em; text-align:left; }
     .info b { font-size:20px; color:#111; }
 
     /* キーボード：ゲームと同じすっきりした形 */
@@ -310,10 +314,10 @@
       const total = Object.values(r.miss || {}).reduce((a, b) => a + b, 0);
       $("info").innerHTML =
         `<span>${d.getMonth() + 1}月${d.getDate()}日 ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}</span>` +
-        `<span>肩書き <b>${r.clear ? "神（クリア）" : r.best}</b></span>` +
-        `<span>速さ <b>${r.speed}</b> キー/秒</span>` +
-        `<span>正確さ <b>${r.acc}</b> %</span>` +
-        `<span>まちがい <b>${total}</b> 回</span>`;
+        `<span>肩書き <b class="rk">${r.clear ? "神（クリア）" : r.best}</b></span>` +
+        `<span>速さ <b class="n4">${Number(r.speed).toFixed(1)}</b> キー/秒</span>` +
+        `<span>正確さ <b class="n3">${r.acc}</b> %</span>` +
+        `<span>まちがい <b class="n3">${total}</b> 回</span>`;
       paint(r.miss);
     }
 
