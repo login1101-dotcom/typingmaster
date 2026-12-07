@@ -405,9 +405,13 @@
   }
 
   function renderTimes() {
+    const T = [10, 20, 30, 60, 120, 0];   // バーの左から：10秒・20秒・30秒・1分・2分・∞
+    const name = v => v === 0 ? "∞" : v < 60 ? v + "秒" : v / 60 + "分";
     const sel = $("timeSel");
-    sel.value = String(gameSec);
-    sel.onchange = () => { gameSec = Number(sel.value); localStorage.setItem("scoutGameTime", gameSec); renderClock(); sel.blur(); };
+    sel.value = String(Math.max(0, T.indexOf(gameSec)));
+    $("timeVal").textContent = name(gameSec);
+    sel.oninput = () => { gameSec = T[Number(sel.value)]; localStorage.setItem("scoutGameTime", gameSec); $("timeVal").textContent = name(gameSec); renderClock(); };
+    sel.onchange = () => sel.blur();
   }
 
   function renderSpeed() {
