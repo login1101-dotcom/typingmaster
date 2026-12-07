@@ -133,12 +133,17 @@
     .tm-test-col > .center-card:first-child { grid-column: 2; grid-row: 1; }
     .tm-test-extra { grid-column: 2; grid-row: 2; }
     .tm-train-extra { grid-column: 1; grid-row: 2; }
+    /* テストの箱をなくしたので（2026-12-07）：左にスカウトタイピング、右に認定試験の箱と新着情報 */
+    .cards-row > .center-card:first-child { grid-row: 1 / span 2; }
+    .cards-row .tm-test-col > .center-card.tm-test-extra { grid-column: 2; grid-row: 1; align-self: start; }
+    .cards-row > .center-card.tm-train-extra { grid-column: 2; grid-row: 2; align-self: start; }
     @media (max-width: 768px) {
       .center-area .cards-row { grid-template-columns: 100%; }
       .cards-row > .center-card:first-child { grid-column: 1; grid-row: 1; }
       .tm-train-extra { grid-column: 1; grid-row: 2; }
-      .tm-test-col > .center-card:first-child { grid-column: 1; grid-row: 3; }
-      .tm-test-extra { grid-column: 1; grid-row: 4; }
+      .cards-row > .center-card:first-child { grid-row: 1; }
+      .cards-row .tm-test-col > .center-card.tm-test-extra { grid-column: 1; grid-row: 2; }
+      .cards-row > .center-card.tm-train-extra { grid-column: 1; grid-row: 3; }
     }
     /* 新着情報 */
     .tm-train-extra { text-align: left !important; padding-bottom: 10px !important; height: 151px; box-sizing: border-box; display: flex; flex-direction: column; }
@@ -234,16 +239,6 @@
 
           <!-- テスト（枠はテストの4つだけ。その下の2つは枠の外） -->
           <div class="tm-test-col">
-          <div class="center-card">
-            <div class="card-title">テスト</div>
-            <div class="tm-desc">時間をはかって実力チェック</div>
-            <div class="button-group">
-              <a class="btn" href="/mainframe?level=syokyu&mode=test">初級1 人差指のみ</a>
-              <a class="btn" href="/mainframe?level=syokyu2&mode=test">初級2 人差指と中指のみ</a>
-              <a class="btn" href="/mainframe?level=cyukyu1&mode=test">中級 人差指 中指 薬指 小指少</a>
-              <a class="btn" href="/mainframe?level=jyokyu1&mode=test">上級 全ての指</a>
-            </div>
-          </div>
           <div class="center-card tm-test-extra"><div class="button-group">
               <a class="btn" style="background: #00796b; color: white;" href="/certification">🏆 認定試験を受ける</a>
               <a class="btn primary" href="/results">テストデータ集計確認</a>
