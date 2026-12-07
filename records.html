@@ -53,6 +53,7 @@
     .info b.n3 { display:inline-block; width:3ch; text-align:right; }
     .info b.n4 { display:inline-block; width:4ch; text-align:right; }
     .info i.dt { font-style:normal; display:inline-block; width:8em; text-align:left; font-size:20px; font-weight:700; color:#111; }   /* 日付も、けた数で動かないように */
+    .info i.d2 { font-style:normal; display:inline-block; width:2ch; text-align:right; }   /* 月・日・時は2けた分の場所をとる（7日→11日でもずれない） */
     .info b.rk { display:inline-block; width:6em; text-align:center; }
     .info b { font-size:20px; color:#111; }
 
@@ -314,7 +315,7 @@
       $("prev").disabled = idx === 0; $("next").disabled = idx === L.length - 1;
       const total = Object.values(r.miss || {}).reduce((a, b) => a + b, 0);
       $("info").innerHTML =
-        `<span><i class="dt">${d.getMonth() + 1}月${d.getDate()}日 ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}</i></span>` +
+        `<span><i class="dt"><i class="d2">${d.getMonth() + 1}</i>月<i class="d2">${d.getDate()}</i>日 <i class="d2">${d.getHours()}</i>:${String(d.getMinutes()).padStart(2, "0")}</i></span>` +
         `<span>肩書き <b class="rk">${r.clear ? "神（クリア）" : r.best}</b></span>` +
         `<span>速さ <b class="n4">${Number(r.speed).toFixed(1)}</b> キー/秒</span>` +
         `<span>正確さ <b class="n3">${r.acc}</b> %</span>` +
