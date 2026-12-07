@@ -211,14 +211,23 @@
     function fmt(ms) { const s = Math.round(ms / 100) / 10; return s >= 60 ? `${Math.floor(s / 60)}分${(s % 60).toFixed(1)}秒` : `${s}秒`; }
 
     // 折れ線グラフ
-    function chart(id, vals, unit, color, fixedMax) {
+    // 一般的な目安（あくまで目安）
+    const SPEED_REF = [[2, "はじめたばかり"], [3, "ふつうの社会人"], [5, "速い人"], [7, "達人"]];
+    const ACC_REF = [[90, "ふつう"], [95, "正確"], [98, "とても正確"]];
+    function levelText(v, refs) {
+      let t = refs[0][1] + "より手前";
+      refs.forEach(([x, name]) => { if (v >= x) t = name; });
+      return t;
+    }
+    function chart(id, vals, unit, color, fixedMax, refs) {
       const L = vals.length;
       if (L < 2) { $(id).innerHTML = `<p class="note">2回以上遊ぶと、グラフが出ます。</p>`; return; }
       const W = 640, H = 200, pl = 40, pr = 14, pt = 14, pb = 28;
-      const max = fixedMax || Math.max(1, Math.ceil(Math.max(...vals) * 1.15));
+      const max = fixedMax || Math.max(Math.ceil(Math.max(...vals) * 1.15), refs ? Math.ceil(refs[refs.length - 1][0] * 1.1) : 1);
       const x = i => pl + (W - pl - pr) * (L === 1 ? 0 : i / (L - 1));
       const y = v => pt + (H - pt - pb) * (1 - v / max);
       let g = "";
+      (refs || []).forEach(([v, name]) => { g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#f59e0b" stroke-dasharray="6 5"/><text x="${W - pr - 4}" y="${y(v) - 5}" font-size="12" text-anchor="end" fill="#b45309" font-weight="700">${name}（${v}${unit.trim()}）</text>`; });
       [0, 0.5, 1].forEach(f => { const v = r1(max * f); g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0"/><text x="${pl - 6}" y="${y(v) + 4}" font-size="12" text-anchor="end" fill="#64748b">${v}</text>`; });
       const pts = vals.map((v, i) => `${x(i)},${y(v)}`).join(" ");
       g += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>`;
@@ -227,7 +236,9 @@
       const n = Math.min(3, Math.floor(L / 2));
       const a = r1(avg(vals.slice(0, n))), b = r1(avg(vals.slice(-n)));
       $(id).innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>` +
-        `<div class="cmp">最初の${n}回の平均 <b>${a}</b>${unit} → 最近の${n}回の平均 <b>${b}</b>${unit}</div>`;
+        `<div class="cmp">最初の${n}回の平均 <b>${a}</b>${unit} → 最近の${n}回の平均 <b>${b}</b>${unit}</div>` +
+        (refs ? `<div class="cmp">いまのあなたは <b>「${levelText(b, refs)}」</b> くらい</div>` +
+        `<p class="note" style="margin:6px 0 0">点線は一般的な目安です（${refs.map(([v, nm]) => nm + " " + v + unit.trim()).join("、")}）</p>` : "");
     }
 
     function renderLevels() {
@@ -258,8 +269,8 @@
       ["secWeak", "secGood", "secSpeed", "secAcc"].forEach(id => $(id).style.display = has ? "" : "none");
       if (has) {
         renderWeak(); renderGood();
-        chart("speedBody", L.map(r => r.speed), " キー/秒", "#2563eb");
-        chart("accBody", L.map(r => r.acc), " %", "#00796b", 100);
+        chart("speedBody", L.map(r => r.speed), " キー/秒", "#2563eb", 0, SPEED_REF);
+        chart("accBody", L.map(r => r.acc), " %", "#00796b", 100, ACC_REF);
       }
       $("viewer").style.display = has ? "" : "none";
       $("kbCard").style.display = has ? "" : "none";
