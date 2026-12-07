@@ -86,17 +86,6 @@
       <div class="levels" id="levels"></div>
     </div>
 
-    <div class="card" id="secCount">
-      <h2>何回挑戦したか</h2>
-      <div id="countBody"></div>
-      <div class="quote" id="quote"></div>
-    </div>
-
-    <div class="card" id="secWeak">
-      <h2>何ができないか</h2>
-      <div id="weakBody"></div>
-    </div>
-
     <div class="card" id="viewer">
       <div class="viewer-title">1回ずつ見返す（キーボードの色がうすくなれば成長）</div>
       <div class="pager">
@@ -112,6 +101,17 @@
     <div class="card" id="kbCard">
       <div id="keyboardBox"></div>
       <div class="legend">まちがえた回数：<span><i style="background:#fed7aa"></i>1回</span><span><i style="background:#fb923c"></i>2回</span><span><i style="background:#dc2626"></i>3回以上</span></div>
+    </div>
+
+    <div class="card" id="secCount">
+      <h2>何回挑戦したか</h2>
+      <div id="countBody"></div>
+      <div class="quote" id="quote"></div>
+    </div>
+
+    <div class="card" id="secWeak">
+      <h2>何ができないか</h2>
+      <div id="weakBody"></div>
     </div>
 
     <div class="card" id="secGood">
@@ -293,10 +293,13 @@
     $("prev").onclick = () => { stop(); idx--; show(); };
     $("next").onclick = () => { stop(); idx++; show(); };
     $("slider").oninput = e => { stop(); idx = Number(e.target.value) - 1; show(); };
-    document.addEventListener("keydown", e => {
+    // このページは打つ場所ではないので、キーを押してもキーボードを光らせない（Cmd などが黄色く残らないように）
+    ["keydown", "keyup"].forEach(t => window.addEventListener(t, e => {
+      e.stopImmediatePropagation();
+      if (t !== "keydown") return;
       if (e.key === "ArrowLeft" && idx > 0) { stop(); idx--; show(); }
       if (e.key === "ArrowRight" && idx < list().length - 1) { stop(); idx++; show(); }
-    });
+    }, true));
 
     window.addEventListener("DOMContentLoaded", () => {
       createKeyboard();
