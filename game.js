@@ -1,0 +1,356 @@
+/* =========================
+   スカウトタイピング（ゲームモードのためし版）
+   ・1つの言葉ごとに制限時間。通りすぎる前に打つ
+   ・3つ続けて打てると、肩書きが1つ上がる（スカウトの漫画が出る）
+   ・通りすぎると肩書きが1つ下がり、♥が1つへる。♥が0で終わり
+   ・成長分析ボードの記録には入れない（ためし版のため）
+========================= */
+(function () {
+  const RANKS = [
+    { t: "無職" },
+    { t: "正社員", say: "は、はやい…！<br>うちの正社員に<br>なりませんか！？", sfx: "ガタッ", imp: "正社員!!" },
+    { t: "課長", say: "な、なにぃ！？<br>課長の席を用意します！", sfx: "ザワッ", imp: "課長!!" },
+    { t: "部長", say: "ま、待ってくれ！<br>部長でどうだ！！", sfx: "ドドド", imp: "部長!!" },
+    { t: "社長", say: "こ、この指は…<br>社長になってくれ！！", sfx: "ゴゴゴ", imp: "社長!!!" },
+    { t: "都知事", say: "都民があなたを<br>待っている…！<br>都知事に！！", sfx: "ワァァ", imp: "都知事!!!" },
+    { t: "大臣", say: "国が動いた…！<br>大臣に任命する！！", sfx: "ズオォ", imp: "大臣!!!" },
+    { t: "総理", say: "総理……！<br>この国をたのむ！！", sfx: "ドォン", imp: "総理!!!!" },
+    { t: "大王", say: "ひれ伏せ！<br>新たな大王の誕生だ！！", sfx: "ゴゴゴゴ", imp: "大王!!!!" },
+    { t: "皇帝", say: "世界が…あなたを<br>皇帝と呼んでいる！！", sfx: "バァーン", imp: "皇帝!!!!!" },
+    { t: "神", say: "か、神………！！！", sfx: "カッ", imp: "神!!!!!!" }
+  ];
+  const DOWN_SAY = ["ああっ…<br>話はなかったことに…", "…ちょっと<br>考えさせてください", "あれ…？<br>さっきの勢いは…？"];
+
+  const LEVELS = [
+    ["syokyu", "初級1 人差し指"], ["syokyu2", "初級2 ＋中指"],
+    ["cyukyu1", "中級 ＋薬指"], ["jyokyu1", "上級 全部の指"]
+  ];
+  const NEED = 3;      // 何回続けて打てたら肩書きが上がるか
+  const LIVES = 3;
+
+  let level = new URLSearchParams(location.search).get("level") || "syokyu";
+  if (!LEVELS.some(l => l[0] === level)) level = "syokyu";
+
+  let words = [], order = [], wi = 0;
+  let state = "idle"; // idle / play / show / end
+  let rank = 0, best = 0, streak = 0, lives = LIVES, cleared = 0;
+  let matcher = null, prev = null, typed = "";
+  let limitMs = 0, startAt = 0, raf = 0;
+  // 結果画面の分析用
+  let gameStart = 0, mangaMs = 0, godMs = 0;
+  let okKeys = 0, missKeys = 0, missMap = {}, typeMs = 0, wordRun = 0, maxWordRun = 0, maxCombo = 0, timeouts = 0;
+
+  const $ = id => document.getElementById(id);
+
+  /* ---------- 音（ファイルを使わず、その場で作る） ---------- */
+  // 音声・漫画のON/OFF（ブラウザに覚えておく）
+  let soundOn = localStorage.getItem("scoutGameSound") !== "0";
+  let mangaOn = localStorage.getItem("scoutGameManga") !== "0";
+  let ac = null;
+  function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } return ac; }
+  function tone(freq, dur, type, vol, slide) {
+    if (!soundOn) return;
+    const a = audio(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+    o.type = type || "square"; o.frequency.setValueAtTime(freq, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+    g.gain.setValueAtTime(vol || 0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur);
+  }
+  function noise(dur, vol, hp) {
+    if (!soundOn) return;
+    const a = audio(); if (!a) return;
+    const len = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    f.type = "highpass"; f.frequency.value = hp || 1500; g.gain.value = vol || 0.2;
+    s.buffer = buf; s.connect(f).connect(g).connect(a.destination); s.start();
+  }
+  // 続けて正しく打つほど、ドレミファソラシド…と音が上がっていく（まちがえると「ド」にもどる）
+  const SCALE = [0, 2, 4, 5, 7, 9, 11];
+  let combo = 0;
+  function noteFreq(n) {
+    n = Math.min(n, 20);                                   // 3オクターブくらいで止める
+    const semi = Math.floor(n / 7) * 12 + SCALE[n % 7];
+    return 392 * Math.pow(2, semi / 12);                   // 低いソから始める
+  }
+  const SND = {
+    key: () => { tone(noteFreq(combo), 0.09, "triangle", 0.09); combo++; },
+    // 言葉を打ち終えたら「ピロリン↑」（今の高さから、さらに上がる）
+    clear: () => { const b = combo; [0, 2, 4].forEach((d, i) => setTimeout(() => tone(noteFreq(b + d) * 2, 0.1, "square", 0.05), i * 55)); },
+    resetCombo: () => { combo = 0; },
+    miss: () => tone(140, 0.12, "square", 0.08),
+    up: (r) => { tone(70, 0.5, "sine", 0.5, 40); noise(0.35, 0.3, 300);
+      [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(f * (1 + r * 0.04), 0.18, "square", 0.08), 120 + i * 70)); },
+    down: () => { tone(400, 0.5, "sawtooth", 0.08, 90); },
+    end: () => [392, 330, 262].forEach((f, i) => setTimeout(() => tone(f, 0.25, "triangle", 0.12), i * 180))
+  };
+
+  /* ---------- スカウトマンの絵（その場でかく） ---------- */
+  function chara(r, down) {
+    const k = Math.min(r, 10) / 10;              // 上の肩書きほど、おどろきが大きい
+    const eye = down ? 4 : 7 + k * 9;
+    const mouth = down ? `<path d="M88 150 q22 -14 44 0" stroke="#111" stroke-width="5" fill="none"/>`
+                       : `<ellipse cx="110" cy="152" rx="${12 + k * 10}" ry="${10 + k * 14}" fill="#7f1d1d" stroke="#111" stroke-width="4"/>`;
+    let sweat = "";
+    const n = down ? 1 : 1 + Math.round(k * 4);
+    for (let i = 0; i < n; i++) {
+      const x = i % 2 ? 168 + i * 4 : 44 - i * 4, y = 70 + i * 14;
+      sweat += `<path d="M${x} ${y} q8 14 0 20 q-8 -6 0 -20z" fill="#93c5fd" stroke="#111" stroke-width="2"/>`;
+    }
+    return `<svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 260 q10 -70 90 -76 q80 6 90 76z" fill="#1f2937" stroke="#111" stroke-width="5"/>
+      <path d="M92 186 l18 40 l18 -40z" fill="#fff" stroke="#111" stroke-width="3"/>
+      <path d="M104 196 l6 40 l6 -40z" fill="#dc2626" stroke="#111" stroke-width="2"/>
+      <ellipse cx="110" cy="112" rx="66" ry="74" fill="#fde7c8" stroke="#111" stroke-width="5"/>
+      <path d="M44 96 q6 -62 70 -60 q56 2 64 56 q-30 -30 -70 -26 q-40 2 -64 30z" fill="#111"/>
+      <circle cx="84" cy="112" r="${eye}" fill="#fff" stroke="#111" stroke-width="4"/>
+      <circle cx="136" cy="112" r="${eye}" fill="#fff" stroke="#111" stroke-width="4"/>
+      <circle cx="84" cy="112" r="${Math.max(2, eye / 3)}" fill="#111"/>
+      <circle cx="136" cy="112" r="${Math.max(2, eye / 3)}" fill="#111"/>
+      <path d="M66 ${88 - k * 8} l30 ${down ? 8 : -6}" stroke="#111" stroke-width="5"/>
+      <path d="M154 ${88 - k * 8} l-30 ${down ? 8 : -6}" stroke="#111" stroke-width="5"/>
+      ${mouth}${sweat}
+    </svg>`;
+  }
+
+  /* ---------- 画面 ---------- */
+  function renderStatus() {
+    $("titleNow").textContent = RANKS[rank].t;
+    $("lives").textContent = "♥".repeat(lives) + "♡".repeat(LIVES - lives);
+  }
+
+  function renderWord() {
+    const rest = matcher.display().replace(/\s+/g, "");
+    $("roma").innerHTML = `<span class="done">${typed}</span><span class="rest">${rest}</span>`;
+    // 次に押すキー：枠に色（押したキーの黄色は今まで通り keyboard.js が光らせる）
+    document.querySelectorAll("#keyboardBox .key.next").forEach(k => k.classList.remove("next"));
+    const nk = matcher.isDone() ? "" : matcher.nextKey();
+    if (nk) document.querySelectorAll(`#keyboardBox .key[data-key="${nk.toUpperCase()}"]`).forEach(k => k.classList.add("next"));
+  }
+
+  function nextWord() {
+    if (wi >= order.length) { order = shuffle(words.map((_, i) => i)); wi = 0; }
+    const w = words[order[wi++]];
+    prev = matcher; matcher = new RomaMatcher(w.roma); typed = "";
+    $("hira").textContent = w.hira;
+    const el = $("word"); el.className = "word"; void el.offsetWidth; el.className = "word enter";
+    renderWord();
+    // 1つの言葉の時間：ローマ字の長さに合わせる。上の肩書きほど少しきびしく
+    const len = w.roma.replace(/\s+/g, "").length;
+    const perKey = { syokyu: 0.62, syokyu2: 0.56, cyukyu1: 0.5, jyokyu1: 0.45 }[level];
+    limitMs = (1.2 + len * perKey) * Math.max(0.6, 1 - rank * 0.04) * 1000;
+    startAt = performance.now();
+    cancelAnimationFrame(raf); tick();
+  }
+
+  function tick() {
+    if (state !== "play") return;
+    const left = 1 - (performance.now() - startAt) / limitMs;
+    const bar = $("bar");
+    bar.style.transform = `scaleX(${Math.max(0, left)})`;
+    bar.classList.toggle("hurry", left < 0.3);
+    if (left <= 0) return passBy();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function passBy() {
+    state = "show";
+    $("word").className = "word pass";
+    timeouts++; wordRun = 0;
+    SND.miss(); SND.resetCombo();
+    streak = 0; lives--;
+    const wasRank = rank;
+    if (rank > 0) rank--;
+    renderStatus();
+    if (lives <= 0) return setTimeout(endGame, 500);
+    if (wasRank > 0) showManga(rank, true, () => { state = "play"; nextWord(); });
+    else setTimeout(() => { state = "play"; nextWord(); }, 500);
+  }
+
+  function wordClear() {
+    cleared++; streak++;
+    typeMs += performance.now() - startAt;
+    wordRun++; maxWordRun = Math.max(maxWordRun, wordRun);
+    $("word").className = "word clear";
+    SND.clear();
+    if (streak >= NEED && rank < RANKS.length - 1) {
+      streak = 0; rank++; best = Math.max(best, rank);
+      renderStatus();
+      state = "show";
+      if (rank === RANKS.length - 1) {
+        godMs = performance.now() - gameStart - mangaMs;   // 漫画を見ている時間はのぞく
+        showManga(rank, false, () => endGame(true), 3000);
+      } else showManga(rank, false, () => { state = "play"; nextWord(); });
+    } else {
+      setTimeout(() => { if (state === "play") nextWord(); }, 180);
+    }
+  }
+
+  function showManga(r, down, done, holdMs) {
+    if (!mangaOn) {                        // 漫画OFF：音だけ鳴らして、すぐ次へ
+      down ? SND.down() : SND.up(r);
+      const w = holdMs ? 600 : 250; mangaMs += w; setTimeout(done, w);
+      return;
+    }
+    const m = $("manga");
+    m.className = "manga show" + (down ? " down" : "");
+    $("chara").innerHTML = chara(r, down);
+    $("bubble").innerHTML = down ? DOWN_SAY[Math.floor(Math.random() * DOWN_SAY.length)] : RANKS[r].say;
+    $("sfx").textContent = down ? "ガクッ" : RANKS[r].sfx;
+    $("impact").textContent = down ? `${RANKS[r].t}に…` : RANKS[r].imp;
+    // アニメーションを毎回やり直す
+    ["impact"].forEach(id => { const e = $(id); e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });
+    down ? SND.down() : SND.up(r);
+    const ms = holdMs || (down ? 1300 : 1900);
+    mangaMs += ms;
+    setTimeout(() => { m.className = "manga"; done(); }, ms);
+  }
+
+  function fmtTime(ms) {
+    const t = Math.round(ms / 100) / 10, m = Math.floor(t / 60), sec = (t - m * 60).toFixed(1);
+    return m > 0 ? `${m}分${sec}秒` : `${sec}秒`;
+  }
+
+  function endGame(clear) {
+    state = "end";
+    cancelAnimationFrame(raf);
+    document.querySelectorAll("#keyboardBox .key.next").forEach(k => k.classList.remove("next"));
+    const keyName = "scoutGameBest_" + level;
+    const old = Number(localStorage.getItem(keyName) || 0);
+    if (best > old) localStorage.setItem(keyName, best);
+    if (clear === true) {
+      // 神になった：クリア。神までの時間を出す
+      [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => tone(f, 0.35, "triangle", 0.12), i * 120));
+      const tKey = "scoutGameGodTime_" + level;
+      const oldT = Number(localStorage.getItem(tKey) || 0);
+      $("resultTitle").textContent = "クリア！「神」";
+      $("resultSub").innerHTML = `神まで <b style="font-size:26px;color:#111">${fmtTime(godMs)}</b>`;
+      if (!oldT || godMs < oldT) {
+        localStorage.setItem(tKey, Math.round(godMs));
+        $("resultSub").innerHTML += oldT ? `<br><b>最速タイム更新！</b>（前回の最速：${fmtTime(oldT)}）` : "<br><b>はじめてのクリア！</b>";
+      } else $("resultSub").innerHTML += `<br>最速タイム：${fmtTime(oldT)}`;
+    } else {
+      SND.end();
+      $("resultTitle").textContent = `「${RANKS[best].t}」`;
+      $("resultSub").innerHTML = `まで行きました（打てた言葉：${cleared}こ）`;
+      if (best > old) $("resultSub").innerHTML += "<br><b>自己ベスト更新！</b>";
+      else if (old > 0) $("resultSub").innerHTML += `<br>自己ベスト：「${RANKS[old].t}」`;
+    }
+    $("endPanel").style.display = "flex";
+    showAnalysis();
+  }
+
+  /* ---------- 結果の分析（左右に数字、下のキーボードにまちがえたキーを色分け） ---------- */
+  function clearMissColors() {
+    document.querySelectorAll("#keyboardBox .key").forEach(k => { k.classList.remove("m1", "m2", "m3"); const c = k.querySelector(".mc"); if (c) c.remove(); });
+    $("missLegend").style.display = "none";
+  }
+  function showAnalysis() {
+    clearPressed(false);
+    const sec = typeMs / 1000;
+    const speed = sec > 0 ? (okKeys / sec).toFixed(1) : "0.0";
+    const acc = okKeys + missKeys > 0 ? Math.round(okKeys / (okKeys + missKeys) * 100) : 0;
+    const weak = Object.entries(missMap).sort((a, b) => b[1] - a[1]);
+    const tile = (label, val, unit) => `<div class="tile"><div class="tl">${label}</div><div class="tv">${val}<small>${unit}</small></div></div>`;
+    $("endLeft").innerHTML = tile("速さ", speed, " キー/秒") + tile("正確さ", acc, " %");
+    $("endRight").innerHTML = tile("最大連続", maxWordRun, " 語") + tile("時間切れ", timeouts, " 回");
+    let advice;
+    if (cleared === 0) advice = "まずは1つ、ゆっくりでいいので最後まで打ってみよう。";
+    else if (weak.length && weak[0][1] >= 5 && weak[0][1] >= missKeys * 0.4) advice = `「${weak[0][0]}」だけ、まちがいが多いです（${weak[0][1]}回）。このキーの指を確かめよう。`;
+    else if (acc < 90 && weak.length) advice = `「${weak[0][0]}」でよくまちがえています。速さより、まず正確に。`;
+    else if (timeouts >= missKeys) advice = "正確に打てています。あとは少しずつ速く。";
+    else advice = "いい調子。連続を切らさないのが、肩書きアップのコツ。";
+    $("advice").textContent = advice;
+
+    clearMissColors();
+    weak.forEach(([k, n]) => {
+      document.querySelectorAll(`#keyboardBox .key[data-key="${k}"]`).forEach(el => {
+        el.classList.add(n >= 3 ? "m3" : n === 2 ? "m2" : "m1");
+        const c = document.createElement("span"); c.className = "mc"; c.textContent = n; el.appendChild(c);
+      });
+    });
+    $("missLegend").innerHTML = weak.length
+      ? `まちがえた回数：<span><i style="background:#fed7aa"></i>1回</span><span><i style="background:#fb923c"></i>2回</span><span><i style="background:#dc2626"></i>3回以上</span>`
+      : "まちがえたキーはありません！";
+    $("missLegend").style.display = "flex";
+  }
+
+  function startGame() {
+    SND.resetCombo(); rank = 0; best = 0; streak = 0; lives = LIVES; cleared = 0; prev = null; matcher = null;
+    order = shuffle(words.map((_, i) => i)); wi = 0;
+    gameStart = performance.now(); mangaMs = 0; godMs = 0;
+    okKeys = 0; missKeys = 0; missMap = {}; typeMs = 0; wordRun = 0; maxWordRun = 0; maxCombo = 0; timeouts = 0;
+    $("startPanel").style.display = "none"; $("endPanel").style.display = "none";
+    clearMissColors();
+    renderStatus();
+    state = "play";
+    nextWord();
+  }
+
+  /* ---------- キー入力 ---------- */
+  document.addEventListener("keydown", e => {
+    if (e.code === "Space") e.preventDefault();
+    if ((state === "idle" || state === "end") && e.code === "Space") { audio(); startGame(); return; }
+    if (state !== "play" || !matcher || e.key.length !== 1) return;
+    const key = e.key.toLowerCase();
+    if (RomaMatcher.isExtraN(prev, matcher, key)) { prev = null; return; }
+    prev = null;
+    const target = matcher.nextKey();
+    if (matcher.press(key)) {
+      typed += key; okKeys++; SND.key(); maxCombo = Math.max(maxCombo, combo);
+      if (matcher.isDone()) { cancelAnimationFrame(raf); wordClear(); }
+      else renderWord();
+    } else {
+      streak = 0; wordRun = 0; missKeys++; if (target) missMap[target.toUpperCase()] = (missMap[target.toUpperCase()] || 0) + 1;
+      SND.miss(); SND.resetCombo();
+      const s = $("stage"); s.classList.remove("miss"); void s.offsetWidth; s.classList.add("miss");
+    }
+  });
+
+  /* ---------- 光ったまま残ったキーを消す（スクショなどで Cmd を押したあと、黄色が残らないように） ---------- */
+  function clearPressed(onlyMods) {
+    document.querySelectorAll("#keyboardBox .key.pressed").forEach(k => {
+      if (onlyMods && !["Cmd", "Ctrl", "Opt", "Shift", "Caps"].includes(k.dataset.key)) return;
+      k.classList.remove("pressed"); k.style.removeProperty("background-color");
+    });
+  }
+  window.addEventListener("blur", () => clearPressed(false));
+  document.addEventListener("keydown", () => setTimeout(() => clearPressed(true), 0));
+
+  /* ---------- 準備 ---------- */
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  async function loadWords() {
+    try {
+      const res = await fetch(`${level}.txt`);
+      const text = await res.text();
+      words = text.trim().split("\n").map(l => { const [h, r] = l.split(","); return { hira: (h || "").trim(), roma: (r || "").trim() }; }).filter(w => w.hira && w.roma);
+    } catch (e) { words = [{ hira: "ふゆ", roma: "fu yu" }]; }
+  }
+
+  function renderLevels() {
+    $("levels").innerHTML = LEVELS.map(([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}</button>`).join("");
+    $("levels").querySelectorAll("button").forEach(b => b.onclick = async () => {
+      level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
+      renderLevels(); await loadWords();
+      b.blur();
+    });
+  }
+
+  function renderToggles() {
+    $("tglSound").textContent = "音声：" + (soundOn ? "ON" : "OFF");
+    $("tglManga").textContent = "漫画：" + (mangaOn ? "ON" : "OFF");
+    $("tglSound").classList.toggle("off", !soundOn);
+    $("tglManga").classList.toggle("off", !mangaOn);
+  }
+
+  window.addEventListener("DOMContentLoaded", async () => {
+    renderToggles();
+    $("tglSound").onclick = e => { soundOn = !soundOn; localStorage.setItem("scoutGameSound", soundOn ? "1" : "0"); renderToggles(); e.currentTarget.blur(); };
+    $("tglManga").onclick = e => { mangaOn = !mangaOn; localStorage.setItem("scoutGameManga", mangaOn ? "1" : "0"); renderToggles(); e.currentTarget.blur(); };
+    createKeyboard();
+    renderLevels(); renderStatus();
+    await loadWords();
+  });
+})();
