@@ -50,6 +50,21 @@
     .legend i { display:inline-block; width:16px; height:16px; border:1px solid #ccc; border-radius:3px; vertical-align:-3px; margin-right:4px; }
     .empty { text-align:center; font-size:17px; color:#334155; padding:30px 10px; line-height:1.8; }
     .empty a { font-weight:900; }
+    h2 { font-size:21px; margin:0 0 10px; color:#00796b; text-align:center; }
+    .big { text-align:center; font-size:46px; font-weight:900; color:#111; line-height:1.1; }
+    .big small { font-size:18px; color:#64748b; margin-left:4px; }
+    .sub { text-align:center; font-size:15px; color:#475569; font-weight:700; margin-top:6px; }
+    .quote { text-align:center; font-size:17px; color:#334155; margin:14px auto 2px; max-width:640px; line-height:1.7; font-weight:700; }
+    .lines { list-style:none; margin:0; padding:0; font-size:17px; line-height:1.8; color:#1e293b; text-align:left; max-width:640px; margin:0 auto; }
+    .lines li { padding:6px 0; border-bottom:1px dashed #e2e8f0; }
+    .lines li:last-child { border-bottom:none; }
+    .lines b { font-size:19px; }
+    .lines .k { display:inline-block; min-width:30px; text-align:center; border:1px solid #94a3b8; border-radius:5px; padding:0 6px; margin-right:6px; font-weight:900; background:#fff; }
+    .note { text-align:center; color:#64748b; font-size:15px; }
+    .chart svg { width:100%; height:auto; display:block; }
+    .chart .cmp { text-align:center; font-size:16px; font-weight:700; color:#334155; margin-top:4px; }
+    .chart .cmp b { font-size:20px; color:#111; }
+    .viewer-title { text-align:center; font-weight:900; font-size:16px; color:#334155; margin:4px 0 8px; }
   </style>
 </head>
 <body>
@@ -71,7 +86,19 @@
       <div class="levels" id="levels"></div>
     </div>
 
+    <div class="card" id="secCount">
+      <h2>何回挑戦したか</h2>
+      <div id="countBody"></div>
+      <div class="quote" id="quote"></div>
+    </div>
+
+    <div class="card" id="secWeak">
+      <h2>何ができないか</h2>
+      <div id="weakBody"></div>
+    </div>
+
     <div class="card" id="viewer">
+      <div class="viewer-title">1回ずつ見返す（キーボードの色がうすくなれば成長）</div>
       <div class="pager">
         <button type="button" id="prev">◀</button>
         <div class="now" id="now"></div>
@@ -85,6 +112,21 @@
     <div class="card" id="kbCard">
       <div id="keyboardBox"></div>
       <div class="legend">まちがえた回数：<span><i style="background:#fed7aa"></i>1回</span><span><i style="background:#fb923c"></i>2回</span><span><i style="background:#dc2626"></i>3回以上</span></div>
+    </div>
+
+    <div class="card" id="secGood">
+      <h2>何ができるようになってきたか</h2>
+      <div id="goodBody"></div>
+    </div>
+
+    <div class="card chart" id="secSpeed">
+      <h2>速さはどう変わったか</h2>
+      <div id="speedBody"></div>
+    </div>
+
+    <div class="card chart" id="secAcc">
+      <h2>正確さはどう変わったか</h2>
+      <div id="accBody"></div>
     </div>
 
     <div class="card empty" id="empty" style="display:none"></div>
@@ -101,6 +143,92 @@
     let idx = 0, timer = null;
 
     function list() { return all[level] || []; }
+    const RANKS = ["無職","正社員","課長","部長","社長","都知事","大臣","総理","大王","皇帝","神"];
+    const QUOTES = [
+      "挑戦のない成功は存在しない。あったとしたらただの偶然にすぎない",
+      "挑戦の先に成功がある",
+      "失敗など存在しない。成功するまで挑戦するだけ",
+      "挑戦と失敗の繰り返しそしてたまに訪れる成功をまとめて人生と呼ぶ"
+    ];
+    const rankOf = r => r.clear ? 10 : Math.max(0, RANKS.indexOf(r.best));
+    const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+    const r1 = n => Math.round(n * 10) / 10;
+    const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+
+    function renderCount() {
+      const L = list(), now = new Date();
+      const total = LEVELS.reduce((n, [id]) => n + (all[id] || []).length, 0);
+      const today = L.filter(r => sameDay(new Date(r.date), now)).length;
+      const days = new Set(L.map(r => new Date(r.date).toDateString())).size;
+      const name = LEVELS.find(l => l[0] === level)[1];
+      $("countBody").innerHTML =
+        `<div class="big">${L.length}<small>回</small></div>` +
+        `<div class="sub">「${name}」で　今日 ${today}回 ／ 遊んだ日 ${days}日 ／ 全レベル合計 ${total}回</div>`;
+    }
+
+    // 何ができないか：最近5回でまちがいが多いキー
+    function renderWeak() {
+      const L = list();
+      if (!L.length) { $("weakBody").innerHTML = ""; return; }
+      const recent = L.slice(-5), sum = {};
+      recent.forEach(r => Object.entries(r.miss || {}).forEach(([k, n]) => sum[k] = (sum[k] || 0) + n));
+      const top = Object.entries(sum).sort((a, b) => b[1] - a[1]).slice(0, 3);
+      const last = L[L.length - 1];
+      let html = "";
+      if (!top.length) html = `<p class="note">最近${recent.length}回で、まちがえたキーはありません。すばらしい！</p>`;
+      else html = `<ul class="lines">` + top.map(([k, n]) =>
+        `<li><span class="k">${k}</span>最近${recent.length}回で <b>${n}回</b> まちがえています（1回あたり ${r1(n / recent.length)}回）</li>`).join("") + `</ul>`;
+      if (last.timeouts >= 3 && !last.clear) html += `<p class="note">前回は、時間切れで終わりました。まずは「間に合う速さ」で、まちがえずに打つことから。</p>`;
+      $("weakBody").innerHTML = html;
+    }
+
+    // 何ができるようになってきたか：最初のころと最近をくらべる
+    function renderGood() {
+      const L = list();
+      if (L.length < 2) { $("goodBody").innerHTML = `<p class="note">2回以上遊ぶと、ここに「できるようになったこと」が出てきます。</p>`; return; }
+      const n = Math.min(3, Math.floor(L.length / 2)), A = L.slice(0, n), B = L.slice(-n);
+      const out = [];
+      const sA = r1(avg(A.map(r => r.speed))), sB = r1(avg(B.map(r => r.speed)));
+      if (sB > sA) out.push(`速さが <b>${sA} → ${sB}</b> キー/秒 に上がった`);
+      const aA = Math.round(avg(A.map(r => r.acc))), aB = Math.round(avg(B.map(r => r.acc)));
+      if (aB > aA) out.push(`正確さが <b>${aA} → ${aB}</b> % に上がった`);
+      const keys = new Set(); A.forEach(r => Object.keys(r.miss || {}).forEach(k => keys.add(k)));
+      const kd = [...keys].map(k => [k, avg(A.map(r => (r.miss || {})[k] || 0)), avg(B.map(r => (r.miss || {})[k] || 0))])
+        .filter(([, x, y]) => y < x).sort((p, q) => (q[1] - q[2]) - (p[1] - p[2])).slice(0, 3);
+      kd.forEach(([k, x, y]) => out.push(`<span class="k">${k}</span>のまちがいが <b>${r1(x)} → ${r1(y)}</b> 回に減った${y === 0 ? "（もう、まちがえない！）" : ""}`));
+      let bi = 0; L.forEach((r, i) => { if (rankOf(r) > rankOf(L[bi])) bi = i; });
+      const br = rankOf(L[bi]);
+      if (br > rankOf(L[0])) out.push(`${bi + 1}回目で、はじめて <b>「${RANKS[br]}」</b> まで行った`);
+      const firstGod = L.findIndex(r => r.clear);
+      if (firstGod >= 0) {
+        const t = L.filter(r => r.clear).map(r => r.godMs).filter(Boolean);
+        out.push(`神まで行った回数 <b>${t.length}回</b>${t.length ? `、いちばん速いタイムは <b>${fmt(Math.min(...t))}</b>` : ""}`);
+      }
+      $("goodBody").innerHTML = out.length
+        ? `<p class="note">最初の${n}回と、最近の${n}回をくらべました。</p><ul class="lines">` + out.map(t => `<li>${t}</li>`).join("") + `</ul>`
+        : `<p class="note">まだ大きな変化はありません。続けると、ここに出てきます。</p>`;
+    }
+    function fmt(ms) { const s = Math.round(ms / 100) / 10; return s >= 60 ? `${Math.floor(s / 60)}分${(s % 60).toFixed(1)}秒` : `${s}秒`; }
+
+    // 折れ線グラフ
+    function chart(id, vals, unit, color, fixedMax) {
+      const L = vals.length;
+      if (L < 2) { $(id).innerHTML = `<p class="note">2回以上遊ぶと、グラフが出ます。</p>`; return; }
+      const W = 640, H = 200, pl = 40, pr = 14, pt = 14, pb = 28;
+      const max = fixedMax || Math.max(1, Math.ceil(Math.max(...vals) * 1.15));
+      const x = i => pl + (W - pl - pr) * (L === 1 ? 0 : i / (L - 1));
+      const y = v => pt + (H - pt - pb) * (1 - v / max);
+      let g = "";
+      [0, 0.5, 1].forEach(f => { const v = r1(max * f); g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0"/><text x="${pl - 6}" y="${y(v) + 4}" font-size="12" text-anchor="end" fill="#64748b">${v}</text>`; });
+      const pts = vals.map((v, i) => `${x(i)},${y(v)}`).join(" ");
+      g += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>`;
+      vals.forEach((v, i) => g += `<circle cx="${x(i)}" cy="${y(v)}" r="${L > 40 ? 2 : 4}" fill="${color}"><title>${i + 1}回目：${v}${unit}</title></circle>`);
+      g += `<text x="${x(0)}" y="${H - 6}" font-size="12" text-anchor="start" fill="#64748b">1回目</text><text x="${x(L - 1)}" y="${H - 6}" font-size="12" text-anchor="end" fill="#64748b">${L}回目</text>`;
+      const n = Math.min(3, Math.floor(L / 2));
+      const a = r1(avg(vals.slice(0, n))), b = r1(avg(vals.slice(-n)));
+      $(id).innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>` +
+        `<div class="cmp">最初の${n}回の平均 <b>${a}</b>${unit} → 最近の${n}回の平均 <b>${b}</b>${unit}</div>`;
+    }
 
     function renderLevels() {
       $("levels").innerHTML = LEVELS.map(([id, name]) =>
@@ -126,6 +254,13 @@
     function show() {
       const L = list();
       const has = L.length > 0;
+      renderCount();
+      ["secWeak", "secGood", "secSpeed", "secAcc"].forEach(id => $(id).style.display = has ? "" : "none");
+      if (has) {
+        renderWeak(); renderGood();
+        chart("speedBody", L.map(r => r.speed), " キー/秒", "#2563eb");
+        chart("accBody", L.map(r => r.acc), " %", "#00796b", 100);
+      }
       $("viewer").style.display = has ? "" : "none";
       $("kbCard").style.display = has ? "" : "none";
       $("empty").style.display = has ? "none" : "";
@@ -165,6 +300,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       createKeyboard();
+      $("quote").textContent = "「" + QUOTES[Math.floor(Math.random() * QUOTES.length)] + "」";
       idx = Math.max(0, list().length - 1);   // 最初は、いちばん新しい回を見せる
       renderLevels(); show();
     });
