@@ -32,6 +32,9 @@
   // スピード＝「神」になるときに必要な速さ（かな文字/分）。レベルごとにおすすめがあり、自分で変えられる
   const SPEED_DEF = { syokyu: 90, syokyu2: 120, cyukyu1: 150, jyokyu1: 210 };
   let cpm = 90;
+  // ゲーム全体の時間（秒）。0 = なし（神になるか♥がなくなるまで）
+  let gameSec = [0, 60, 120, 180].includes(Number(localStorage.getItem("scoutGameTime"))) ? Number(localStorage.getItem("scoutGameTime")) : 0;
+  let clock = null;
   function loadSpeed() { cpm = Math.min(300, Math.max(30, Number(localStorage.getItem("neoSpeed_" + level)) || SPEED_DEF[level])); }
 
   let level = new URLSearchParams(location.search).get("level") || "syokyu";
@@ -123,6 +126,7 @@
   /* ---------- 画面 ---------- */
   function renderStatus() {
     $("titleNow").textContent = RANKS[rank].t;
+    renderClock();
     // 赤＝残り、白抜き＝なくした、灰色＝使わない（設定でへらした分）
     $("lives").innerHTML = [0, 1, 2].map(i =>
       `<span data-i="${i}" class="${i >= maxLives ? "gray" : i >= lives ? "lost" : ""}">${i >= maxLives || i < lives ? "♥" : "♡"}</span>`).join("");
@@ -234,6 +238,7 @@
       timeouts: timeouts,
       lives: maxLives,
       cpm: cpm,
+      time: gameSec,
       miss: missMap
     });
     try { localStorage.setItem("neoRecords", JSON.stringify(all)); } catch (e) { /* いっぱいのときは保存しない（ゲームは止めない） */ }
@@ -249,8 +254,26 @@
     if (state === "play" || state === "show") { state = "end"; saveRecord(false); }
   });
 
+  function elapsedMs() { return performance.now() - gameStart - mangaMs; }   // 漫画を見ている時間はのぞく
+  function renderClock() {
+    const el = $("timeLeft"); if (!el) return;
+    if (!gameSec || state === "idle" || state === "end") { el.textContent = ""; el.style.display = "none"; return; }
+    el.style.display = "";
+    const left = state === "idle" || state === "end" ? gameSec * 1000 : Math.max(0, gameSec * 1000 - elapsedMs());
+    const s = Math.ceil(left / 1000);
+    el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    el.classList.toggle("hurry", state !== "idle" && state !== "end" && s <= 10);
+  }
+  function checkClock() {
+    if (!gameSec || state === "idle" || state === "end") return;
+    renderClock();
+    if (state === "play" && elapsedMs() >= gameSec * 1000) { cancelAnimationFrame(raf); endGame("time"); }
+  }
+
   function endGame(clear) {
+    if (state === "end") return;
     state = "end";
+    clearInterval(clock);
     $("speedSel").disabled = false; renderStatus();
     cancelAnimationFrame(raf);
     document.querySelectorAll("#keyboardBox .key.next").forEach(k => k.classList.remove("next"));
@@ -272,7 +295,7 @@
       } else $("resultSub").innerHTML += `<br>最速タイム：${fmtTime(oldT)}`;
     } else {
       SND.end();
-      $("resultPre").textContent = `あなたは ${cpm}文字/分 で`;
+      $("resultPre").textContent = clear === "time" ? `あなたは ${cpm}文字/分・${gameSec / 60}分 で` : `あなたは ${cpm}文字/分 で`;
       $("resultTitle").textContent = `「${RANKS[best].t}」`;
       $("resultSub").innerHTML = `まで行きました（打てた言葉：${cleared}こ）`;
       if (best > old) $("resultSub").innerHTML += "　<b>自己ベスト更新！</b>";
@@ -324,8 +347,9 @@
     okKeys = 0; missKeys = 0; missMap = {}; typeMs = 0; wordRun = 0; maxWordRun = 0; maxCombo = 0; timeouts = 0;
     $("startPanel").style.display = "none"; $("endPanel").style.display = "none";
     clearMissColors();
-    renderStatus();
     state = "play";
+    renderStatus();
+    clearInterval(clock); clock = setInterval(checkClock, 200);
     nextWord();
   }
 
@@ -379,6 +403,15 @@
     });
   }
 
+  function renderTimes() {
+    const T = [[60, "1分"], [120, "2分"], [180, "3分"], [0, "なし"]];
+    $("times").innerHTML = `<span class="tlabel">時間：</span>` + T.map(([v, n]) => `<button data-t="${v}" class="${v === gameSec ? "on" : ""}">${n}</button>`).join("");
+    $("times").querySelectorAll("button").forEach(b => b.onclick = () => {
+      gameSec = Number(b.dataset.t); localStorage.setItem("scoutGameTime", gameSec);
+      renderTimes(); renderClock(); b.blur();
+    });
+  }
+
   function renderSpeed() {
     $("speedSel").value = cpm;
     $("speedVal").textContent = cpm;
@@ -421,7 +454,7 @@
       clearMissColors(); renderStatus();
     };
     createKeyboard();
-    renderLevels(); renderStatus(); renderRule();
+    renderLevels(); renderTimes(); renderStatus(); renderRule();
     await loadWords();
   });
 })();
