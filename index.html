@@ -65,10 +65,10 @@
     .timebar i.hurry { background:#dc2626; }
 
     /* はじめ・おわりの画面 */
-    .panel { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:#fff; text-align:center; padding:10px; }
+    .panel { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; background:#fff; text-align:center; padding:10px; }
     .panel h1 { font-size:30px; margin:0; color:#111; }
     .panel .catch { font-size:18px; font-weight:900; color:#b45309; }
-    .panel p { margin:0; font-size:16px; color:#334155; line-height:1.6; }
+    .panel p { margin:0; font-size:15px; color:#334155; line-height:1.5; }
     .panel .space { font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:6px 16px; }
     .levels { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
     .levels button { font-size:15px; font-weight:700; padding:6px 12px; border-radius:8px; border:2px solid #94a3b8; background:#fff; cursor:pointer; }
@@ -257,8 +257,7 @@
       <div class="panel" id="startPanel">
         <h1>タイピングマスターNEO</h1>
         <div class="catch">無職から神へ。言葉が通りすぎる前に打て</div>
-        <p><b>3つ続けて</b>打てると、スカウトが来る。</p>
-        <p>打てずに通りすぎると<span style="color:#e11d48">♥</span>が1つへる。<span style="color:#e11d48">♥</span>が全部なくなったら終わり（いまは<b><span id="ruleLives">3</span>つ</b>）</p>
+        <p><b>3つ続けて</b>打てると、スカウトが来る。<br>打てずに通りすぎると<span style="color:#e11d48">♥</span>が1つへる。<span style="color:#e11d48">♥</span>が全部なくなったら終わり（いまは<b><span id="ruleLives">3</span>つ</b>）</p>
         <div class="levels" id="levels"></div>
         <div class="space">スペースキーでスタート</div>
       </div>
