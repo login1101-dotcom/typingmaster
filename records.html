@@ -26,6 +26,7 @@
     .levels { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
     .levels button { font-size:15px; font-weight:700; padding:8px 14px; border-radius:8px; border:2px solid #94a3b8; background:#fff; cursor:pointer; }
     .levels button.on { border-color:#111; background:#111; color:#fff; }
+    .levels button .fin { display:block; font-size:13px; font-weight:700; margin-top:2px; }
     .levels button small { font-weight:700; opacity:.7; margin-left:4px; }
 
     /* 何回目を見るか */
@@ -136,7 +137,7 @@
   <script src="keyboard.js?v=36"></script>
   <script>
   (function () {
-    const LEVELS = [["syokyu", "初級1 人差し指"], ["syokyu2", "初級2 ＋中指"], ["cyukyu1", "中級 ＋薬指"], ["jyokyu1", "上級 全部の指"]];
+    const LEVELS = [["syokyu", "初級1", "人差し指のみ"], ["syokyu2", "初級2", "人差し指と中指のみ"], ["cyukyu1", "中級", "人差し指 中指 薬指 小指少"], ["jyokyu1", "上級", "すべての指"]];
     const all = JSON.parse(localStorage.getItem("neoRecords") || "{}");
     const $ = id => document.getElementById(id);
     let level = new URLSearchParams(location.search).get("level") || "";
@@ -161,7 +162,7 @@
       const total = LEVELS.reduce((n, [id]) => n + (all[id] || []).length, 0);
       const today = L.filter(r => sameDay(new Date(r.date), now)).length;
       const days = new Set(L.map(r => new Date(r.date).toDateString())).size;
-      const name = LEVELS.find(l => l[0] === level)[1];
+      const lv = LEVELS.find(l => l[0] === level), name = lv[1] + " " + lv[2];
       $("countBody").innerHTML =
         `<div class="big">${L.length}<small>回</small></div>` +
         `<div class="sub">「${name}」で　今日 ${today}回 ／ 遊んだ日 ${days}日 ／ 全レベル合計 ${total}回</div>`;
@@ -244,8 +245,8 @@
     }
 
     function renderLevels() {
-      $("levels").innerHTML = LEVELS.map(([id, name]) =>
-        `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}<small>${(all[id] || []).length}回</small></button>`).join("");
+      $("levels").innerHTML = LEVELS.map(([id, name, fin]) =>
+        `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}<small>${(all[id] || []).length}回</small><span class="fin">${fin}</span></button>`).join("");
       $("levels").querySelectorAll("button").forEach(b => b.onclick = () => {
         stop(); level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
         idx = Math.max(0, list().length - 1); renderLevels(); show();
@@ -286,7 +287,7 @@
       $("kbCard").style.display = has ? "" : "none";
       $("empty").style.display = has ? "none" : "";
       if (!has) {
-        const name = LEVELS.find(l => l[0] === level)[1];
+        const lv = LEVELS.find(l => l[0] === level), name = lv[1] + " " + lv[2];
         $("empty").innerHTML = `「${name}」の記録は、まだありません。<br>遊ぶと、1回ごとにここにたまっていきます。<br><a href="/?level=${level}">遊びに行く</a>`;
         return;
       }
