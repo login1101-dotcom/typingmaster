@@ -168,7 +168,11 @@ body {
   color: var(--nav-primary) !important;
 }
 
+/* ページを移っても上のメニューが動かないように：訪問数の場所の幅を決めておく */
 #visit-counter {
+  display: inline-block !important;
+  min-width: 13.5em !important;
+  text-align: center !important;
   font-size: 0.8rem !important;
   color: #94a3b8 !important;
   margin-left: 15px !important;
