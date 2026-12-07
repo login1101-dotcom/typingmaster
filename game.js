@@ -302,7 +302,7 @@
     else if (acc < 90 && weak.length) advice = `「${weak[0][0]}」でよくまちがえています。速さより、まず正確に。`;
     else if (timeouts >= missKeys) advice = "正確に打てています。あとは少しずつ速く。";
     else advice = "いい調子。連続を切らさないのが、肩書きアップのコツ。";
-    $("advice").textContent = advice;
+    $("advice").innerHTML = `<a href="/records?level=${level}" style="color:#2563eb">あなたの成長の記録</a> で詳細なデータが見れます`;
 
     clearMissColors();
     weak.forEach(([k, n]) => {
