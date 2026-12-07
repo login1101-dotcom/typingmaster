@@ -33,7 +33,7 @@
   const SPEED_DEF = { syokyu: 90, syokyu2: 120, cyukyu1: 150, jyokyu1: 210 };
   let cpm = 90;
   // ゲーム全体の時間（秒）。0 = なし（神になるか♥がなくなるまで）
-  let gameSec = [0, 60, 120, 180].includes(Number(localStorage.getItem("scoutGameTime"))) ? Number(localStorage.getItem("scoutGameTime")) : 0;
+  let gameSec = [0, 10, 20, 30, 60, 120].includes(Number(localStorage.getItem("scoutGameTime"))) ? Number(localStorage.getItem("scoutGameTime")) : 0;
   let clock = null;
   function loadSpeed() { cpm = Math.min(300, Math.max(30, Number(localStorage.getItem("neoSpeed_" + level)) || SPEED_DEF[level])); }
 
@@ -295,7 +295,7 @@
       } else $("resultSub").innerHTML += `<br>最速タイム：${fmtTime(oldT)}`;
     } else {
       SND.end();
-      $("resultPre").textContent = clear === "time" ? `あなたは ${cpm}文字/分・${gameSec / 60}分 で` : `あなたは ${cpm}文字/分 で`;
+      $("resultPre").textContent = clear === "time" ? `あなたは ${cpm}文字/分・${gameSec < 60 ? gameSec + "秒" : gameSec / 60 + "分"} で` : `あなたは ${cpm}文字/分 で`;
       $("resultTitle").textContent = `「${RANKS[best].t}」`;
       $("resultSub").innerHTML = `まで行きました（打てた言葉：${cleared}こ）`;
       if (best > old) $("resultSub").innerHTML += "　<b>自己ベスト更新！</b>";
