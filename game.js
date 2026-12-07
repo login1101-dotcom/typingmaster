@@ -26,14 +26,17 @@
     ["cyukyu1", "中級 ＋薬指"], ["jyokyu1", "上級 全部の指"]
   ];
   const NEED = 3;      // 何回続けて打てたら肩書きが上がるか
-  const LIVES = 3;
+  const LIVES = 3;   // ライフの最大
+  // ライフの数（1〜3）と、1語の時間の倍率（0.5〜2.0）は、遊ぶ人が決められる
+  let maxLives = Math.min(3, Math.max(1, Number(localStorage.getItem("scoutGameLives")) || 3));
+  let timeScale = Math.min(2, Math.max(0.5, Number(localStorage.getItem("scoutGameTimeScale")) || 1));
 
   let level = new URLSearchParams(location.search).get("level") || "syokyu";
   if (!LEVELS.some(l => l[0] === level)) level = "syokyu";
 
   let words = [], order = [], wi = 0;
   let state = "idle"; // idle / play / show / end
-  let rank = 0, best = 0, streak = 0, lives = LIVES, cleared = 0;
+  let rank = 0, best = 0, streak = 0, lives = maxLives, cleared = 0;
   let matcher = null, prev = null, typed = "";
   let limitMs = 0, startAt = 0, raf = 0;
   // 結果画面の分析用
@@ -117,7 +120,10 @@
   /* ---------- 画面 ---------- */
   function renderStatus() {
     $("titleNow").textContent = RANKS[rank].t;
-    $("lives").textContent = "♥".repeat(lives) + "♡".repeat(LIVES - lives);
+    // 赤＝残り、白抜き＝なくした、灰色＝使わない（設定でへらした分）
+    $("lives").innerHTML = [0, 1, 2].map(i =>
+      `<span data-i="${i}" class="${i >= maxLives ? "gray" : i >= lives ? "lost" : ""}">${i >= maxLives || i < lives ? "♥" : "♡"}</span>`).join("");
+    $("lives").classList.toggle("locked", !(state === "idle" || state === "end"));
   }
 
   function renderWord() {
@@ -139,7 +145,7 @@
     // 1つの言葉の時間：ローマ字の長さに合わせる。上の肩書きほど少しきびしく
     const len = w.roma.replace(/\s+/g, "").length;
     const perKey = { syokyu: 0.62, syokyu2: 0.56, cyukyu1: 0.5, jyokyu1: 0.45 }[level];
-    limitMs = (1.2 + len * perKey) * Math.max(0.6, 1 - rank * 0.04) * 1000;
+    limitMs = (1.2 + len * perKey) * Math.max(0.6, 1 - rank * 0.04) * 1000 * timeScale;
     startAt = performance.now();
     cancelAnimationFrame(raf); tick();
   }
@@ -222,6 +228,8 @@
       speed: sec > 0 ? Math.round(okKeys / sec * 10) / 10 : 0,
       acc: Math.round(okKeys / (okKeys + missKeys) * 100),
       timeouts: timeouts,
+      lives: maxLives,
+      timeScale: timeScale,
       miss: missMap
     });
     try { localStorage.setItem("neoRecords", JSON.stringify(all)); } catch (e) { /* いっぱいのときは保存しない（ゲームは止めない） */ }
@@ -239,6 +247,7 @@
 
   function endGame(clear) {
     state = "end";
+    $("timeScale").disabled = false; renderStatus();
     cancelAnimationFrame(raf);
     document.querySelectorAll("#keyboardBox .key.next").forEach(k => k.classList.remove("next"));
     saveRecord(clear === true);
@@ -303,7 +312,7 @@
   }
 
   function startGame() {
-    SND.resetCombo(); rank = 0; best = 0; streak = 0; lives = LIVES; cleared = 0; prev = null; matcher = null;
+    SND.resetCombo(); rank = 0; best = 0; streak = 0; lives = maxLives; cleared = 0; prev = null; matcher = null; $("timeScale").disabled = true;
     order = shuffle(words.map((_, i) => i)); wi = 0;
     gameStart = performance.now(); mangaMs = 0; godMs = 0;
     okKeys = 0; missKeys = 0; missMap = {}; typeMs = 0; wordRun = 0; maxWordRun = 0; maxCombo = 0; timeouts = 0;
@@ -364,6 +373,10 @@
     });
   }
 
+  function renderRule() {
+    const el = $("ruleLives"); if (el) el.textContent = maxLives;
+  }
+
   function renderToggles() {
     $("tglSound").textContent = "音声：" + (soundOn ? "ON" : "OFF");
     $("tglManga").textContent = "漫画：" + (mangaOn ? "ON" : "OFF");
@@ -375,8 +388,22 @@
     renderToggles();
     $("tglSound").onclick = e => { soundOn = !soundOn; localStorage.setItem("scoutGameSound", soundOn ? "1" : "0"); renderToggles(); e.currentTarget.blur(); };
     $("tglManga").onclick = e => { mangaOn = !mangaOn; localStorage.setItem("scoutGameManga", mangaOn ? "1" : "0"); renderToggles(); e.currentTarget.blur(); };
+    // ハートを押すとライフをへらす／もどす（遊んでいないときだけ）
+    $("lives").onclick = e => {
+      const h = e.target.closest("span[data-i]");
+      if (!h || !(state === "idle" || state === "end")) return;
+      const i = Number(h.dataset.i);
+      maxLives = i < maxLives ? Math.max(1, i) : i + 1;
+      lives = maxLives; localStorage.setItem("scoutGameLives", maxLives); renderStatus(); renderRule();
+    };
+    // 1語の時間
+    const ts = $("timeScale");
+    const showTs = () => { $("timeScaleVal").textContent = "×" + timeScale.toFixed(1); };
+    ts.value = timeScale; showTs();
+    ts.oninput = () => { timeScale = Number(ts.value); localStorage.setItem("scoutGameTimeScale", timeScale); showTs(); };
+    ts.onchange = () => ts.blur();
     createKeyboard();
-    renderLevels(); renderStatus();
+    renderLevels(); renderStatus(); renderRule();
     await loadWords();
   });
 })();
