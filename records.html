@@ -84,6 +84,9 @@
     .chart .cmp b { font-size:20px; color:#111; }
     .notice ul { margin:0 auto; padding-left:1.4em; max-width:700px; font-size:15px; line-height:1.9; color:#334155; text-align:left; }
     .notice b { color:#111; }
+    .io { display:flex; justify-content:center; gap:12px; margin-top:12px; }
+    .io button { font-size:15px; font-weight:700; height:40px; padding:0 16px; border:2px solid #111; border-radius:8px; background:#fff; cursor:pointer; }
+    #ioMsg { margin:8px 0 0; font-weight:700; }
     .viewer-title { text-align:center; font-weight:900; font-size:16px; color:#334155; margin:0 0 8px; }
   </style>
 </head>
@@ -159,7 +162,15 @@
         <li>ブラウザの「<b>閲覧履歴データを削除</b>」をすると、記録も消えます。消えた記録はもどせません。</li>
         <li><b>Safari</b> では、7日以上このサイトを開かないと、記録が消えることがあります。</li>
         <li>別のパソコン・別のブラウザ・シークレットウィンドウで遊んだ記録は、別々になります。</li>
+        <li>保存できるのは、<b>だいたい1万回分</b>までです（1日10回なら約3年）。いっぱいになると、それより新しい記録は保存されません。</li>
+        <li>大事な記録は、下の「<b>記録をファイルに保存</b>」で、パソコンにファイルとして取っておけます。消えてしまったときは「<b>ファイルから記録を戻す</b>」でもどせます。</li>
       </ul>
+      <div class="io">
+        <button type="button" id="saveBtn">記録をファイルに保存</button>
+        <button type="button" id="loadBtn">ファイルから記録を戻す</button>
+        <input type="file" id="loadFile" accept=".json,application/json" style="display:none">
+      </div>
+      <p class="note" id="ioMsg"></p>
     </div>
   </div>
 
@@ -340,6 +351,40 @@
       idx = 0; show(); $("play").textContent = "■ 止める";
       timer = setInterval(() => { if (idx >= list().length - 1) return stop(); idx++; show(); }, Number($("spd").value) * 1000);
     };
+    // 記録をファイルに保存（パソコンの「ダウンロード」に入る）
+    $("saveBtn").onclick = () => {
+      const data = { site: "typingmasterneo.com", saved: new Date().toISOString(), neoRecords: JSON.parse(localStorage.getItem("neoRecords") || "{}") };
+      const d = new Date(), ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+      a.download = `タイピング記録_${ymd}.json`;
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      const n = LEVELS.reduce((k, [id]) => k + (all[id] || []).length, 0);
+      $("ioMsg").textContent = `${n}回分の記録を、ファイルに保存しました（「ダウンロード」フォルダ）。`;
+    };
+    // ファイルから記録を戻す（今ある記録は消さずに、足りない回だけ足す）
+    $("loadBtn").onclick = () => $("loadFile").click();
+    $("loadFile").onchange = async e => {
+      const f = e.target.files[0]; e.target.value = "";
+      if (!f) return;
+      try {
+        const data = JSON.parse(await f.text()), rec = data.neoRecords;
+        if (!rec || typeof rec !== "object") throw 0;
+        let added = 0;
+        LEVELS.forEach(([id]) => {
+          const cur = all[id] || [], have = new Set(cur.map(r => r.date));
+          (rec[id] || []).forEach(r => { if (r && r.date && !have.has(r.date)) { cur.push(r); have.add(r.date); added++; } });
+          cur.sort((a, b) => a.date < b.date ? -1 : 1);
+          if (cur.length) all[id] = cur;
+        });
+        localStorage.setItem("neoRecords", JSON.stringify(all));
+        $("ioMsg").textContent = added ? `${added}回分の記録をもどしました。` : "もどす記録はありませんでした（すべて、もう入っています）。";
+        idx = Math.max(0, list().length - 1); renderLevels(); show();
+      } catch (err) {
+        $("ioMsg").textContent = "このファイルは読みこめませんでした。「記録をファイルに保存」で作ったファイルを選んでください。";
+      }
+    };
+
     $("spd").value = localStorage.getItem("neoReplaySec") || "1";
     $("spd").onchange = () => { localStorage.setItem("neoReplaySec", $("spd").value); if (timer) { stop(); } $("spd").blur(); };
     $("prev").onclick = () => { stop(); idx--; show(); };

@@ -224,7 +224,7 @@
       timeouts: timeouts,
       miss: missMap
     });
-    localStorage.setItem("neoRecords", JSON.stringify(all));
+    try { localStorage.setItem("neoRecords", JSON.stringify(all)); } catch (e) { /* いっぱいのときは保存しない（ゲームは止めない） */ }
   }
 
   function fmtTime(ms) {
