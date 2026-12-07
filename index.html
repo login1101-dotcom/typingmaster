@@ -1,176 +1,200 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
+  <meta charset="UTF-8">
+  <title>タイピングマスターNEO｜無職から神へ。ブラインドタッチ練習ゲーム</title>
+  <meta name="description" content="言葉が通りすぎる前に打て！3つ続けて打つとスカウトが来る。無職から正社員、社長、総理、そして神へ。指のレベル別に遊べる無料タイピングゲーム。">
+  <link rel="canonical" href="https://typingmasterneo.com/">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCTM9NEWRK"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-QCTM9NEWRK');
   </script>
-
-  <meta charset="UTF-8">
-  <title>タイピングマスター｜ブラインドタッチ練習</title>
-
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8608202416365177"
     crossorigin="anonymous"></script>
-
-  <!-- 共通CSS -->
-  <link rel="stylesheet" href="common.css?v=4">
-
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="common.css?v=35">
+  <link rel="stylesheet" href="keyboard.css?v=101">
   <style>
-    /* ▼ コンテンツ位置調整 (バランス調整) */
-    .content-card,
-    .mainframe-container,
-    .index-layout,
-    body>center,
-    body>div[style*="width: 800px"] {
-      max-width: 900px !important;
-      margin: 10px auto !important;
-      box-sizing: border-box;
-    }
+    body { background:#f8fafc; }
+    .game-wrap { max-width: 900px; margin: 10px auto 40px; padding: 0 12px; }
+    /* トップ：左右に広告、まん中にゲーム */
+    .game-three { gap: 16px; }
+    .game-three .side-ad { flex: 0 1 330px; min-width: 150px; overflow: hidden; }
+    .game-three .game-center { flex: 0 1 740px; min-width: 680px; }
+    .game-three .game-wrap { margin: 10px 0 40px; padding: 0; }
+    @media (max-width: 768px) { .game-three .game-center { min-width: 0; width: 100%; } }
 
-    /* Amazonリンクエリア */
-    .product-rec-box {
-      background-color: #fffbeb;
-      border: 2px solid #fcd34d;
-      border-radius: 12px;
-      padding: 20px;
-      margin-top: 30px;
-      text-align: center;
-    }
+    /* 上の小さい表示（今の肩書き・のこり） */
+    .status { display:flex; justify-content:space-between; align-items:center; font-weight:900; font-size:18px; color:#1e293b; margin: 6px 4px 8px; }
+    .status .title-now b { font-size:24px; color:#b45309; }
+    .status .lives { font-size:22px; letter-spacing:2px; color:#e11d48; }
 
-    .product-rec-title {
-      font-size: 1.2rem;
-      font-weight: bold;
-      color: #b45309;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
+    .toggles { display:flex; gap:8px; margin-left:auto; margin-right:16px; }
+    .toggles button { font-size:14px; font-weight:700; padding:4px 12px; border-radius:16px; border:2px solid #111; background:#111; color:#fff; cursor:pointer; }
+    .toggles button.off { background:#fff; color:#94a3b8; border-color:#cbd5e1; }
 
-    .product-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
-    }
+    /* お題の場所 */
+    .stage { position:relative; height:240px; background:#fff; border:2px solid #1e293b; border-radius:12px; overflow:hidden; }
+    .word { position:absolute; left:50%; top:40px; transform:translateX(-50%); text-align:center; white-space:nowrap; }
+    .word .hira { font-size:46px; font-weight:900; color:#111; line-height:1.2; }
+    .word .roma { font-size:30px; font-weight:700; letter-spacing:2px; margin-top:4px; font-family: "Menlo", "Consolas", monospace; }
+    .word .roma .done { color:#cbd5e1; }
+    .word .roma .rest { color:#111; }
+    .word.enter { animation: slideIn .25s ease-out; }
+    .word.pass { animation: passBy .45s ease-in forwards; }
+    .word.clear { animation: popOut .22s ease-out forwards; }
+    @keyframes slideIn { from { transform:translateX(60%); opacity:0; } to { transform:translateX(-50%); opacity:1; } }
+    @keyframes passBy { to { transform:translateX(-260%); opacity:0; } }
+    @keyframes popOut { to { transform:translateX(-50%) scale(1.35); opacity:0; } }
+    .stage.miss { animation: shake .18s; }
+    @keyframes shake { 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
 
-    .product-item {
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 15px;
-      width: 280px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s;
-      display: flex;
-      flex-direction: column;
-    }
+    /* のこり時間のバー */
+    .timebar { position:absolute; left:24px; right:24px; bottom:22px; height:14px; background:#e2e8f0; border-radius:7px; overflow:hidden; }
+    .timebar i { display:block; height:100%; width:100%; background:#16a34a; border-radius:7px; transform-origin:left; }
+    .timebar i.hurry { background:#dc2626; }
 
-    .product-item:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    }
+    /* はじめ・おわりの画面 */
+    .panel { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:#fff; text-align:center; padding:10px; }
+    .panel h1 { font-size:30px; margin:0; color:#111; }
+    .panel .catch { font-size:18px; font-weight:900; color:#b45309; }
+    .panel p { margin:0; font-size:16px; color:#334155; line-height:1.6; }
+    .panel .space { font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:6px 16px; }
+    .levels { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+    .levels button { font-size:15px; font-weight:700; padding:6px 12px; border-radius:8px; border:2px solid #94a3b8; background:#fff; cursor:pointer; }
+    .levels button.on { border-color:#111; background:#111; color:#fff; }
+    .result-title { font-size:44px; font-weight:900; color:#b45309; }
 
-    .product-btn {
-      display: block;
-      margin-top: auto;
-      padding: 10px;
-      background: #f59e0b;
-      color: #fff !important;
-      /* 強制的に白文字にする */
-      text-decoration: none;
-      border-radius: 4px;
-      font-weight: bold;
-      font-size: 0.9rem;
-      text-align: center;
-    }
+    /* キーボード：押したキーは今まで通り黄色。次に押すキーは枠に色 */
+    .kb-card { margin-top:12px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:12px; }
+    /* ゲームではキーボードをすっきり：指の色・赤い線・太い枠をなくし、F・Jの丸だけ残す */
+    #keyboardBox .key { border:1px solid #ccc !important; background:#fff; }
+    #keyboardBox .key::after, #keyboardBox .kb-row::after { display:none !important; }
+    #keyboardBox .key.next { box-shadow: 0 0 0 3px #e11d48; position:relative; z-index:1; font-weight:bold; }
 
-    .product-btn:hover {
-      background: #d97706;
-      text-decoration: none;
-    }
-    /* 2026-12 トップ改善 */
-    .center-area .title-card { width: 100% !important; max-width: none !important; box-sizing: border-box; }
-    @media (max-width: 560px) { .title-card .card-title { white-space: normal !important; font-size: 28px !important; } }
-    .tm-sub { font-size: 1.15rem; font-weight: bold; color: #00796b; margin-top: 2px; }
-    .tm-note { font-size: 0.9rem; color: #666; margin-top: 4px; }
-    .tm-desc { font-size: 0.85rem; color: #666; margin: -6px 0 10px; text-align: center; }
-    .btn.tm-start { border: 2px solid #d32f2f !important; display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-right: 10px !important; }
-    .tm-here { font-size: 0.7rem; font-weight: bold; color: #fff; background: #d32f2f; border-radius: 10px; padding: 2px 6px; white-space: nowrap; }
+    /* 結果の分析：左に速さ・正確さ、右に連続・時間切れ */
+    .panel.end { flex-direction:row; justify-content:space-between; gap:16px; padding:12px 20px; }
+    .panel.end .mid { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; }
+    .panel.end .side { width:170px; display:flex; flex-direction:column; gap:10px; }
+    .panel.end .result-title { font-size:40px; line-height:1.1; }
+    .panel.end p { font-size:15px; line-height:1.4; }
+    .tile { border:1px solid #e2e8f0; border-radius:10px; padding:8px; text-align:center; }
+    .tile .tl { font-size:14px; color:#64748b; font-weight:700; }
+    .tile .tv { font-size:32px; font-weight:900; color:#111; line-height:1.15; }
+    .tile .tv small { font-size:13px; color:#64748b; font-weight:700; }
+    .advice { font-size:15px; font-weight:700; color:#111; margin:2px 0 4px; }
+
+    /* まちがえたキー：回数で色分け */
+    #keyboardBox .key.m1 { background:#fed7aa !important; }
+    #keyboardBox .key.m2 { background:#fb923c !important; }
+    #keyboardBox .key.m3 { background:#dc2626 !important; color:#fff; }
+    #keyboardBox .key .mc { position:absolute; right:2px; top:0; font-size:11px; font-weight:900; }
+    .miss-legend { margin-top:10px; display:flex; justify-content:center; align-items:center; gap:14px; font-size:14px; font-weight:700; color:#334155; }
+    .miss-legend i { display:inline-block; width:16px; height:16px; border:1px solid #ccc; border-radius:3px; vertical-align:-3px; margin-right:4px; }
+
+    /* 下の文章（トップから移した） */
     details.tm-fold > summary { cursor: pointer; list-style: none; font-size: 1.3rem; font-weight: bold; color: #00796b; padding: 10px 0; border-bottom: 2px solid #00796b; text-align: center; }
     details.tm-fold > summary::-webkit-details-marker { display: none; }
     details.tm-fold > summary::before { content: "▶"; display: inline-block; font-size: 0.8em; margin-right: 8px; transition: transform .15s; }
     details.tm-fold[open] > summary::before { transform: rotate(90deg); }
-    /* テストの枠の下に、枠なしで2つのボタン */
-    .cards-row { align-items: flex-start; }
-    .tm-test-extra { margin-top: 6px; }
-    /* タイトルの上のすき間を 25px → 約1/3（8px）に */
-    .center-area .center-card.title-card { padding-top: 0 !important; margin-top: -2px !important; }
-    /* 各ボックスの上のすき間を半分に（トレーニング・テスト 19→10px、下の枠 12→6px） */
-    .center-area .center-card.title-card { padding-bottom: 6px !important; }
-    .index-layout .content-card { margin-top: 4px !important; }
-    /* 箱の中の上のすき間を10pxに（トレーニング・テストの文字の上、下の枠のボタンの上） */
-    .center-area .cards-row .center-card { padding-top: 10px !important; }
-    .center-area .cards-row .center-card.tm-test-extra { padding-top: 0 !important; }
-    /* 箱の中の下のすき間も10pxに（最後のボタンの下の余白10pxだけにする） */
-    .center-area .cards-row .center-card { padding-bottom: 0 !important; }
-    /* 4つの箱を2列×2段に並べる（下の段の2つは同じ大きさ） */
-    .center-area .cards-row { display: grid !important; grid-template-columns: 320px 320px; column-gap: 12px; row-gap: 6px; justify-content: center; align-items: stretch; }
-    .tm-test-col { display: contents; }
-    .tm-test-extra { margin-top: 0 !important; }
-    .cards-row > .center-card:first-child { grid-column: 1; grid-row: 1; }
-    .tm-test-col > .center-card:first-child { grid-column: 2; grid-row: 1; }
-    .tm-test-extra { grid-column: 2; grid-row: 2; }
-    .tm-train-extra { grid-column: 1; grid-row: 2; }
-    /* テストの箱をなくしたので（2026-12-07） */
-    /* 左：レベル選択、その下にデータ確認の箱。右：新着情報 */
-    /* ボタンを左右に広く：箱の内側の左右の余白を小さく */
-    .center-area .cards-row .center-card { padding-left: 6px !important; padding-right: 6px !important; }
-    .center-area .cards-row .center-card .btn { width: 306px !important; }
-    .cards-row > .center-card:first-child { grid-column: 1; grid-row: 1; }
-    .cards-row .tm-test-col > .center-card.tm-test-extra { grid-column: 1; grid-row: 2; align-self: start; }
-    .cards-row > .center-card.tm-train-extra { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; height: auto; }
-    @media (max-width: 768px) {
-      .center-area .cards-row { grid-template-columns: 100%; }
-      .cards-row > .center-card:first-child { grid-column: 1; grid-row: 1; }
-      .tm-train-extra { grid-column: 1; grid-row: 2; }
-      .cards-row > .center-card:first-child { grid-row: 1; }
-      .cards-row .tm-test-col > .center-card.tm-test-extra { grid-column: 1; grid-row: 2; }
-      .cards-row > .center-card.tm-train-extra { grid-column: 1; grid-row: 3; height: 151px; }
+    .content-card {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 5px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: left;
     }
-    /* 新着情報 */
-    .tm-train-extra { text-align: left !important; padding-bottom: 10px !important; height: 151px; box-sizing: border-box; display: flex; flex-direction: column; }
-    .tm-train-extra .tm-news { flex: 1; min-height: 0; overflow-y: auto; }
-    .tm-news { list-style: none; margin: 6px 0 0; padding: 0; font-size: 0.78rem; line-height: 1.45; color: #333; }
-    .tm-news li { padding: 3px 0; border-bottom: 1px dashed #ddd; }
-    .tm-news li:last-child { border-bottom: none; }
-    .tm-news span { color: #00796b; font-weight: bold; margin-right: 6px; }
+
+    .content-card h2 {
+      font-size: 28px;
+      color: #00796b;
+      text-align: center;
+      margin-bottom: 30px;
+      border-bottom: 3px solid #00796b;
+      padding-bottom: 15px;
+    }
+
+    .content-card h3 {
+      font-size: 24px;
+      color: #00796b;
+      margin-top: 45px;
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #00796b;
+      text-align: center;
+    }
+
+    .content-card p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #333;
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    /* リストの見た目調整 */
+    .content-card ul,
+    .content-card ol {
+      margin-bottom: 20px;
+      padding-left: 20px;
+    }
+
+    .content-card li {
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    /* TOPに戻る */
+    .back-to-top {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 2px solid #e0e0e0;
+    }
+
+    .back-to-top a {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #00796b;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .back-to-top a:hover {
+      background: #005a4d;
+    }
+    .game-wrap .content-card { margin:16px auto 0; padding:5px 20px 20px; }
+
+    /* ===== 漫画の演出 ===== */
+    .manga { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; pointer-events:none; }
+    .manga.show { display:flex; }
+    .manga .koma { position:relative; width:min(760px, 94vw); height:340px; background:#fff; border:5px solid #111; border-radius:4px; overflow:hidden; box-shadow: 8px 8px 0 #111; animation: komaIn .18s ease-out; }
+    @keyframes komaIn { from { transform:scale(.6) rotate(-3deg); } to { transform:scale(1) rotate(0); } }
+    /* 集中線 */
+    .manga .lines { position:absolute; inset:-40%; background: repeating-conic-gradient(from 0deg at 50% 50%, #111 0deg 1.2deg, transparent 1.2deg 7deg); opacity:.85; }
+    .manga .lines::after { content:""; position:absolute; inset:0; background: radial-gradient(circle at 50% 50%, #fff 0 24%, rgba(255,255,255,0) 46%); }
+    .manga .chara { position:absolute; left:26px; bottom:-6px; width:220px; }
+    .manga .bubble { position:absolute; left:250px; top:34px; right:24px; background:#fff; border:4px solid #111; border-radius:28px; padding:14px 18px; font-size:26px; font-weight:900; line-height:1.35; color:#111; }
+    .manga .bubble::before { content:""; position:absolute; left:-26px; top:60px; border:14px solid transparent; border-right:22px solid #111; }
+    .manga .impact { position:absolute; right:20px; bottom:16px; font-size:64px; font-weight:900; color:#facc15; -webkit-text-stroke: 3px #111; text-shadow: 5px 5px 0 #111; transform: rotate(-6deg); letter-spacing:2px; animation: impact .35s cubic-bezier(.2,1.6,.4,1); }
+    @keyframes impact { from { transform: scale(3) rotate(-6deg); opacity:0; } to { transform: scale(1) rotate(-6deg); opacity:1; } }
+    .manga .sfx { position:absolute; left:250px; bottom:24px; font-size:40px; font-weight:900; color:#111; transform: rotate(8deg); }
+    .manga.down .impact { color:#94a3b8; }
   </style>
-  <!-- index専用CSS -->
-  <link rel="stylesheet" href="start.css">
-
-
-
-
-
-
-  <link rel="canonical" href="https://typingmasterneo.com/">
 </head>
+<body>
 
-<body id="top">
-
-  <!-- ナビゲーション -->
   <div class="nav">
     <a href="/" style="font-weight:700; color:#2563eb;">Top</a>
     <a href="/home">ブラインドタッチのコツ！</a>
@@ -179,19 +203,10 @@
     <a href="/contact">お問い合わせ</a>
     <a href="/privacy">プライバシーポリシー</a>
     <span id="visit-counter">訪問数：--</span>
-    <a href="/#news">新着更新情報を見る</a>
+    <a href="/news">新着更新情報を見る</a>
   </div>
 
-
-  <!-- ナビ -->
-
-
-  <!-- ★ index / main 共通の外枠（基準箱） -->
-  <div class="index-layout">
-
-    <!-- ================= 全体3カラム ================= -->
-    <div class="three-col">
-
+  <div class="three-col game-three">
       <!-- 左広告 -->
       <div class="side-ad">
 
@@ -217,50 +232,96 @@
         </div>
       </div>
 
-      <!-- 中央コンテナ -->
-      <div class="center-area">
+      <div class="game-center">
+  <div class="game-wrap">
+    <div class="status">
+      <div class="title-now">いまの肩書き：<b id="titleNow">無職</b></div>
+      <div class="toggles">
+        <button type="button" id="tglSound">音声：ON</button>
+        <button type="button" id="tglManga">漫画：ON</button>
+      </div>
+      <div class="lives" id="lives">♥♥♥</div>
+    </div>
 
-        <!-- タイトル -->
-        <div class="center-card title-card">
-          <div class="card-title">ブラインドタッチ練習サイト</div>
-          <div class="tm-note">登録不要・完全無料</div>
+    <div class="stage" id="stage">
+      <div class="word" id="word"><div class="hira" id="hira"></div><div class="roma" id="roma"></div></div>
+      <div class="timebar"><i id="bar"></i></div>
+
+      <div class="panel" id="startPanel">
+        <h1>タイピングマスターNEO</h1>
+        <div class="catch">無職から神へ。言葉が通りすぎる前に打て</div>
+        <p><b>3つ続けて</b>打てると、スカウトが来る。（3回通りすぎたら終わり）</p>
+        <div class="levels" id="levels"></div>
+        <div class="space">スペースキーでスタート</div>
+      </div>
+
+      <div class="panel end" id="endPanel" style="display:none">
+        <div class="side" id="endLeft"></div>
+        <div class="mid">
+          <p>あなたは</p>
+          <div class="result-title" id="resultTitle"></div>
+          <p id="resultSub"></p>
+          <div class="advice" id="advice"></div>
+          <div class="space">スペースキーでもう一度</div>
         </div>
+        <div class="side" id="endRight"></div>
+      </div>
+    </div>
 
-        <!-- トレーニング＋テスト -->
-        <div class="cards-row">
+    <div class="kb-card" id="kbCard"><div id="keyboardBox"></div><div class="miss-legend" id="missLegend" style="display:none"></div></div>
 
-          <!-- トレーニング -->
-          <div class="center-card">
-            <div class="card-title">レベル選択</div>
-            <div class="button-group">
-              <a class="btn tm-start" href="/game?level=syokyu"><span style="white-space:nowrap">初級1 人差指のみで</span><span class="tm-here">まずはここから</span></a>
-              <a class="btn" href="/game?level=syokyu2">初級2 人差指と中指のみで</a>
-              <a class="btn" href="/game?level=cyukyu1">中級 人差指 中指 薬指 小指少で</a>
-              <a class="btn" href="/game?level=jyokyu1">上級 すべての指で</a>
+    <!-- ★ 下部文章（全文・省略なし） -->
+    <div class="content-card">
+      <details class="tm-fold">
+        <summary onclick="setTimeout(()=>this.blur(),0)">ブラインドタッチの重要性とその習得がもたらす効果</summary>
 
-            </div>
-          </div>
+      <section>
+        <h3>現代社会におけるブラインドタッチの必要性</h3>
+        <p>
+          現代のデジタル社会において、パソコンやスマートフォンを使った作業は日常生活に欠かせないものとなっています。<br>
+          特に、仕事や学業においてキーボードを使った文字入力は避けて通れないスキルです。<br>
+          その中でも、ブラインドタッチ（タッチタイピング）は、効率的な作業を行う上で非常に重要な技術となっています。
+        </p>
+        <p>
+          ブラインドタッチとは、キーボードを見ずに文字を入力する技術のことです。<br>
+          指の位置感覚だけで正確にキーを打つことができるため、画面を見ながら作業を進めることができます。<br>
+          この技術を習得することで、作業効率が飛躍的に向上し、様々な場面で大きなメリットを得ることができます。
+        </p>
 
-          <!-- テスト（枠はテストの4つだけ。その下の2つは枠の外） -->
-          <div class="tm-test-col">
-          <div class="center-card tm-test-extra"><div class="button-group">
-              <a class="btn primary" href="/records">テストデータ集計確認</a>
-          </div></div>
-          </div>
+        <h3>習得することで得られる3つの大きなメリット</h3>
+        <p>
+          <strong>1. 作業速度の圧倒的な向上</strong><br>
+          キーボードを探す動作がなくなるため、思考のスピードをそのまま文字に変換できるようになります。平均的な入力速度は、習得前と比べて2倍から3倍に向上すると言われています。
+        </p>
+        <p>
+          <strong>2. 疲労の軽減と健康維持</strong><br>
+          キーボードと画面を交互に見る「往復運動」がなくなるため、眼精疲労や首・肩の凝りが劇的に改善します。正しい姿勢を維持しやすくなることも大きな利点です。
+        </p>
+        <p>
+          <strong>3. ミスの早期発見と正確性の向上</strong><br>
+          常に画面を見ているため、打ち間違いをした瞬間に気づくことができます。その場ですぐに修正できるため、最終的な文章の精度が高まり、見直しの手間も省けます。
+        </p>
 
-          <!-- トレーニングの下の箱（大きさは認定試験の箱と同じ） -->
-          <div class="center-card tm-train-extra" id="news">
-            <div class="card-title">新着情報</div>
-            <ul class="tm-news">
-              <li><span>2026.12.05</span>ローマ字の別の打ち方（fu／hu、tsu／tu、jo／jyo など）でも正解になりました</li>
-              <li><span>2026.12.05</span>苦手キー特訓で、そのレベルの指だけで打てる言葉が出るようにしました</li>
-              <li><span>2026.12.05</span>キーボードのF・Jに、ホームポジションの丸い目印をつけました</li>
-              <li><span>2026.12.05</span>初級1のお題を見直しました</li>
-              <li><span>2026.12.05</span>「ブラインドタッチのコツ」ページに、覚え方を追加しました</li>
-            </ul>
-          </div>
+        <h3>当サイト「タイピングマスター」が目指すもの</h3>
+        <p>
+          「タイピングを学びたいけれど、何から始めればいいか分からない」「一度挫折してしまった」という方のために、本サイトは設計されました。<br>
+          初心者の方でも無理なくステップアップできるよう、指一本ずつの練習からスタートし、最終的には全てのキーを流れるように打てるようになるまでをサポートします。
+        </p>
+        <p>
+          今日から数分ずつの継続が、将来のあなたに大きな時間という資産をもたらします。楽しみながら、一歩ずつ進んでいきましょう！
+        </p>
+      </section>
+      </details>
 
-        </div>
+
+
+
+
+      <div class="back-to-top">
+        <a href="#" onclick="scrollTo(0,0);return false;">TOPに戻る</a>
+      </div>
+    </div>
+  </div>
       </div>
 
       <!-- 右広告 -->
@@ -279,11 +340,22 @@
         </div>
       </div>
 
-    </div>
-
   </div>
 
+  <!-- 漫画の1コマ -->
+  <div class="manga" id="manga">
+    <div class="koma">
+      <div class="lines"></div>
+      <div class="chara" id="chara"></div>
+      <div class="bubble" id="bubble"></div>
+      <div class="sfx" id="sfx"></div>
+      <div class="impact" id="impact"></div>
+    </div>
+  </div>
+
+  <script src="keyboard.js?v=36"></script>
+  <script src="romaji.js?v=2"></script>
+  <script src="game.js?v=10"></script>
   <script src="start.js"></script>
 </body>
-
 </html>
