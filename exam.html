@@ -93,12 +93,12 @@
 
   <!-- ナビゲーション -->
   <div class="nav">
-    <a href="index.html">Top</a>
-    <a href="home.html">ブラインドタッチのコツ！</a>
-    <a href="about.html">このサイトについて</a>
-    <a href="results.html">成長分析ボード</a>
-    <a href="contact.html">お問い合わせ</a>
-    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="/">Top</a>
+    <a href="/home">ブラインドタッチのコツ！</a>
+    <a href="/about">このサイトについて</a>
+    <a href="/results">成長分析ボード</a>
+    <a href="/contact">お問い合わせ</a>
+    <a href="/privacy">プライバシーポリシー</a>
     <span id="visit-counter">訪問数：--</span>
   </div>
 
@@ -121,15 +121,15 @@
           スペースバーを押すと試験が開始します
         </div>
         <div class="exam-actions">
-          <a href="certification.html" class="btn-secondary">レベル選択に戻る</a>
-          <a href="certification.html" class="btn-abort">試験を中止する</a>
+          <a href="/certification" class="btn-secondary">レベル選択に戻る</a>
+          <a href="/certification" class="btn-abort">試験を中止する</a>
         </div>
       </div>
 
       <!-- 試験中のみ表示されるエリア -->
       <div id="playingOverlay" style="display: none;">
         <div class="exam-actions">
-          <a href="certification.html" class="btn-abort">試験を中止して戻る</a>
+          <a href="/certification" class="btn-abort">試験を中止して戻る</a>
         </div>
       </div>
     </div>
@@ -325,7 +325,7 @@
           <div>正確さ: <strong>${avgAcc}%</strong> / ${passAcc}%以上</div>
         </div>
       `;
-      document.getElementById("resAction").innerHTML = `<a href="certification.html" class="res-btn">認定一覧に戻る</a>`;
+      document.getElementById("resAction").innerHTML = `<a href="/certification" class="res-btn">認定一覧に戻る</a>`;
     }
 
     function showProblem() {

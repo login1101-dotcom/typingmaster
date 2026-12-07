@@ -25,8 +25,8 @@ function renderTopBar(state) {
   const center = document.getElementById("uiCenter");
   const right = document.getElementById("uiRight");
 
-  left.innerHTML = `<a href="index.html" class="btn-home">戻る</a>`;
-  right.innerHTML = `<a href="results.html" class="btn-home">テスト結果データをみる</a>`;
+  left.innerHTML = `<a href="/" class="btn-home">戻る</a>`;
+  right.innerHTML = `<a href="/results" class="btn-home">テスト結果データをみる</a>`;
 
   if (state === "idle") {
     center.innerHTML = `
