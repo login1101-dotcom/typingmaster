@@ -35,7 +35,7 @@
     .status .lives span.gray { color:#cbd5e1; }
     .status .lives.locked { cursor:default; }
     .tscale { display:flex; flex-direction:column; align-items:stretch; gap:2px; font-size:14px; font-weight:700; color:#334155; margin-right:14px; white-space:nowrap; }
-    .tscale { width:132px; flex:none; }
+    .tscale { width:152px; flex:none; }
     .tscale .trow { display:flex; align-items:baseline; justify-content:space-between; gap:4px; position:relative; left:-6px; }
     .tscale .trow b { min-width:0; }
     #speedVal { display:inline-block; width:3ch; text-align:right; }
@@ -259,7 +259,7 @@
         <button type="button" id="tglSound" class="off">音声：OFF</button>
         <button type="button" id="tglManga" class="off">漫画：OFF</button>
       </div>
-      <label class="tscale" title="「神」になるときに必要な速さ（1分間に打つかな文字の数）。無職のときはこの6割から始まります"><span class="trow">スピード <b><span id="speedVal">50</span>文字/分</b></span><input type="range" id="speedSel" min="30" max="300" step="10" value="90"></label>
+      <label class="tscale" title="「神」になるときに必要な速さ（1分間に打つかな文字の数）。無職のときはこの6割から始まります"><span class="trow">1問の速さ <b><span id="speedVal">50</span>文字/分</b></span><input type="range" id="speedSel" min="30" max="300" step="10" value="90"></label>
       <label class="tsel" title="ゲーム全体の制限時間。∞＝神になるか♥が尽きるまで">制限時間 <select id="timeSel"><option value="10">10秒</option><option value="20">20秒</option><option value="30">30秒</option><option value="60">1分</option><option value="120">2分</option><option value="0">∞</option></select></label>
       <div class="lives" id="lives" title="押すとライフをへらせます（1〜3）">♥♥♥</div>
     </div>
@@ -272,7 +272,7 @@
       <div class="panel" id="startPanel">
         <h1>タイピングマスターNEO</h1>
         <div class="catch">無職から神へ。言葉が通りすぎる前に打て</div>
-        <p>音声と漫画はオフにできます。<span style="color:#e11d48">♥</span>が尽きたら終了</p>
+        <p>音声と漫画はオフにできます。<span style="color:#e11d48">♥</span>が尽きたら終了。記録確認できます！</p>
         <div class="levels" id="levels"></div>
         <div class="space">スペースキーでスタート</div>
       </div>
