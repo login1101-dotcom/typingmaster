@@ -412,6 +412,14 @@
     loadSpeed(); renderSpeed();
     sp.oninput = () => { cpm = Number(sp.value); localStorage.setItem("neoSpeed_" + level, cpm); renderSpeed(); };
     sp.onchange = () => sp.blur();
+    // 結果画面のボタン
+    $("again").onclick = e => { e.currentTarget.blur(); if (state === "end" && words.length) { audio(); startGame(); } };
+    $("toLevels").onclick = e => {
+      e.currentTarget.blur(); if (state !== "end") return;
+      state = "idle"; rank = 0; lives = maxLives;
+      $("endPanel").style.display = "none"; $("startPanel").style.display = "flex";
+      clearMissColors(); renderStatus();
+    };
     createKeyboard();
     renderLevels(); renderStatus(); renderRule();
     await loadWords();

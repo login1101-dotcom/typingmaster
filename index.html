@@ -92,6 +92,10 @@
     .tile .tl { font-size:14px; color:#64748b; font-weight:700; }
     .tile .tv { font-size:32px; font-weight:900; color:#111; line-height:1.15; }
     .tile .tv small { font-size:13px; color:#64748b; font-weight:700; }
+    .end-btns { display:flex; gap:10px; }
+    .end-btns button { background:#fff; cursor:pointer; font-family:inherit; white-space:nowrap; font-size:16px !important; padding:6px 12px !important; }
+    .end-btns button:hover { background:#f1f5f9; }
+    .end-btns small { font-size:11px; font-weight:700; color:#64748b; margin-left:2px; }
     .advice { font-size:14px; font-weight:700; color:#111; margin:2px 0 4px; }
 
     /* まちがえたキー：回数で色分け */
@@ -269,7 +273,10 @@
           <div class="result-title" id="resultTitle"></div>
           <p id="resultSub"></p>
           <div class="advice" id="advice"></div>
-          <div class="space">スペースキーでもう一度</div>
+          <div class="end-btns">
+            <button type="button" class="space" id="toLevels">レベル選択</button>
+            <button type="button" class="space" id="again">同じ設定でもう一度<small>（スペースキー）</small></button>
+          </div>
         </div>
         <div class="side" id="endRight"></div>
       </div>
@@ -362,7 +369,7 @@
 
   <script src="keyboard.js?v=36"></script>
   <script src="romaji.js?v=2"></script>
-  <script src="game.js?v=16"></script>
+  <script src="game.js?v=17"></script>
   <script src="start.js"></script>
 </body>
 </html>
