@@ -30,10 +30,11 @@
   // ライフの数（1〜3）と、1語の時間の倍率（0.5〜2.0）は、遊ぶ人が決められる
   let maxLives = Math.min(3, Math.max(1, Number(localStorage.getItem("scoutGameLives")) || 3));
   // スピード＝「神」になるときに必要な速さ（かな文字/分）。レベルごとにおすすめがあり、自分で変えられる
-  const SPEED_DEF = { syokyu: 90, syokyu2: 120, cyukyu1: 150, jyokyu1: 210 };
+  const SPEED_DEF = { syokyu: 50, syokyu2: 50, cyukyu1: 50, jyokyu1: 50 };
   let cpm = 90;
   // ゲーム全体の時間（秒）。0 = なし（神になるか♥がなくなるまで）
-  let gameSec = [0, 10, 20, 30, 60, 120].includes(Number(localStorage.getItem("scoutGameTime"))) ? Number(localStorage.getItem("scoutGameTime")) : 0;
+  const savedTime = localStorage.getItem("scoutGameTime");   // 最初は1分
+  let gameSec = savedTime !== null && [0, 10, 20, 30, 60, 120].includes(Number(savedTime)) ? Number(savedTime) : 60;
   let clock = null;
   function loadSpeed() { cpm = Math.min(300, Math.max(30, Number(localStorage.getItem("neoSpeed_" + level)) || SPEED_DEF[level])); }
 
@@ -53,8 +54,8 @@
 
   /* ---------- 音（ファイルを使わず、その場で作る） ---------- */
   // 音声・漫画のON/OFF（ブラウザに覚えておく）
-  let soundOn = localStorage.getItem("scoutGameSound") !== "0";
-  let mangaOn = localStorage.getItem("scoutGameManga") !== "0";
+  let soundOn = localStorage.getItem("scoutGameSound") === "1";   // 最初はOFF
+  let mangaOn = localStorage.getItem("scoutGameManga") === "1";   // 最初はOFF
   let ac = null;
   function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } return ac; }
   function tone(freq, dur, type, vol, slide) {
