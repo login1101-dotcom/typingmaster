@@ -133,11 +133,11 @@
     .tm-test-col > .center-card:first-child { grid-column: 2; grid-row: 1; }
     .tm-test-extra { grid-column: 2; grid-row: 2; }
     .tm-train-extra { grid-column: 1; grid-row: 2; }
-    /* テストの箱をなくしたので（2026-12-07）：左にスカウトタイピング、右に認定試験の箱と新着情報 */
-    .cards-row > .center-card:first-child { grid-row: 1 / span 2; }
-    .center-area .cards-row { grid-template-rows: auto 1fr; }
-    .cards-row .tm-test-col > .center-card.tm-test-extra { grid-column: 2; grid-row: 1; align-self: start; }
-    .cards-row > .center-card.tm-train-extra { grid-column: 2; grid-row: 2; align-self: start; }
+    /* テストの箱をなくしたので（2026-12-07） */
+    /* 左：レベル選択、その下にデータ確認の箱。右：新着情報 */
+    .cards-row > .center-card:first-child { grid-column: 1; grid-row: 1; }
+    .cards-row .tm-test-col > .center-card.tm-test-extra { grid-column: 1; grid-row: 2; align-self: start; }
+    .cards-row > .center-card.tm-train-extra { grid-column: 2; grid-row: 1; align-self: start; }
     @media (max-width: 768px) {
       .center-area .cards-row { grid-template-columns: 100%; }
       .cards-row > .center-card:first-child { grid-column: 1; grid-row: 1; }
