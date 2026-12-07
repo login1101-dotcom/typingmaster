@@ -312,7 +312,7 @@
   /* ---------- キー入力 ---------- */
   document.addEventListener("keydown", e => {
     if (e.code === "Space") e.preventDefault();
-    if ((state === "idle" || state === "end") && e.code === "Space") { audio(); startGame(); return; }
+    if ((state === "idle" || state === "end") && e.code === "Space") { if (!words.length) return; audio(); startGame(); return; }   // 言葉を読みこむ前は始めない
     if (state !== "play" || !matcher || e.key.length !== 1) return;
     const key = e.key.toLowerCase();
     if (RomaMatcher.isExtraN(prev, matcher, key)) { prev = null; return; }
