@@ -225,10 +225,11 @@
       const W = 640, H = 200, pl = 40, pr = 14, pt = 14, pb = 28;
       const max = fixedMax || Math.max(Math.ceil(Math.max(...vals) * 1.15), refs ? Math.ceil(refs[refs.length - 1][0] * 1.1) : 1);
       const x = i => pl + (W - pl - pr) * (L === 1 ? 0 : i / (L - 1));
-      const y = v => pt + (H - pt - pb) * (1 - v / max);
+      const min = fixedMax === 100 ? Math.min(60, Math.floor(Math.min(...vals) / 10) * 10) : 0;   // 正確さは下を切って見やすく
+      const y = v => pt + (H - pt - pb) * (1 - (v - min) / (max - min));
       let g = "";
-      (refs || []).forEach(([v, name]) => { g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#f59e0b" stroke-dasharray="6 5"/><text x="${W - pr - 4}" y="${y(v) - 5}" font-size="12" text-anchor="end" fill="#b45309" font-weight="700">${name}（${v}${unit.trim()}）</text>`; });
-      [0, 0.5, 1].forEach(f => { const v = r1(max * f); g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0"/><text x="${pl - 6}" y="${y(v) + 4}" font-size="12" text-anchor="end" fill="#64748b">${v}</text>`; });
+      (refs || []).forEach(([v, name], i) => { const left = i % 2 === 1; g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#f59e0b" stroke-dasharray="6 5"/><text x="${left ? pl + 6 : W - pr - 4}" y="${y(v) - 4}" font-size="12" text-anchor="${left ? "start" : "end"}" fill="#b45309" font-weight="700">${name}（${v}${unit.trim()}）</text>`; });
+      [0, 0.5, 1].forEach(f => { const v = r1(min + (max - min) * f); g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0"/><text x="${pl - 6}" y="${y(v) + 4}" font-size="12" text-anchor="end" fill="#64748b">${v}</text>`; });
       const pts = vals.map((v, i) => `${x(i)},${y(v)}`).join(" ");
       g += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>`;
       vals.forEach((v, i) => g += `<circle cx="${x(i)}" cy="${y(v)}" r="${L > 40 ? 2 : 4}" fill="${color}"><title>${i + 1}回目：${v}${unit}</title></circle>`);
