@@ -3,7 +3,7 @@
    ・1つの言葉ごとに制限時間。通りすぎる前に打つ
    ・3つ続けて打てると、肩書きが1つ上がる（スカウトの漫画が出る）
    ・通りすぎると肩書きが1つ下がり、♥が1つへる。♥が0で終わり
-   ・成長分析ボードの記録には入れない（ためし版のため）
+   ・1回ごとの記録は neoRecords にレベル別にためる（records.html で見る）
 ========================= */
 (function () {
   const RANKS = [
@@ -207,6 +207,26 @@
     setTimeout(() => { m.className = "manga"; done(); }, ms);
   }
 
+  /* ---------- 1回ごとの記録を、レベル別にためていく（「あなたの成長の記録」で見る） ---------- */
+  function saveRecord(clear) {
+    if (okKeys + missKeys === 0) return;               // 1キーも打っていない回は残さない
+    const all = JSON.parse(localStorage.getItem("neoRecords") || "{}");
+    if (!all[level]) all[level] = [];
+    const sec = typeMs / 1000;
+    all[level].push({
+      date: new Date().toISOString(),
+      best: RANKS[best].t,
+      clear: !!clear,
+      godMs: clear ? Math.round(godMs) : null,
+      words: cleared,
+      speed: sec > 0 ? Math.round(okKeys / sec * 10) / 10 : 0,
+      acc: Math.round(okKeys / (okKeys + missKeys) * 100),
+      timeouts: timeouts,
+      miss: missMap
+    });
+    localStorage.setItem("neoRecords", JSON.stringify(all));
+  }
+
   function fmtTime(ms) {
     const t = Math.round(ms / 100) / 10, m = Math.floor(t / 60), sec = (t - m * 60).toFixed(1);
     return m > 0 ? `${m}分${sec}秒` : `${sec}秒`;
@@ -216,6 +236,7 @@
     state = "end";
     cancelAnimationFrame(raf);
     document.querySelectorAll("#keyboardBox .key.next").forEach(k => k.classList.remove("next"));
+    saveRecord(clear === true);
     const keyName = "scoutGameBest_" + level;
     const old = Number(localStorage.getItem(keyName) || 0);
     if (best > old) localStorage.setItem(keyName, best);
