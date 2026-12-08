@@ -44,6 +44,7 @@
   let words = [], order = [], wi = 0;
   let state = "idle"; // idle / play / show / end
   let rank = 0, best = 0, streak = 0, lives = maxLives, cleared = 0;
+  let shareText = "";
   let matcher = null, prev = null, typed = "";
   let limitMs = 0, startAt = 0, raf = 0;
   // 結果画面の分析用
@@ -304,6 +305,11 @@
       if (best > old) $("resultSub").innerHTML += "　<b>自己ベスト更新！</b>";
       else if (old > 0) $("resultSub").innerHTML += `　自己ベスト：「${RANKS[old].t}」`;
     }
+    // Xにポストする文（ボタンを押すとXの投稿画面が開く。投稿するかは本人が決める）
+    const lvName = (LEVELS.find(l => l[0] === level) || ["", ""])[1].split(" ")[0];
+    shareText = clear === true
+      ? `タイピングマスターNEO（${lvName}）で、${cpm}文字/分で「神」になりました！神まで ${fmtTime(godMs)}`
+      : `タイピングマスターNEO（${lvName}）で、${cpm}文字/分で「${RANKS[best].t}」まで行きました！`;
     $("endPanel").style.display = "flex";
     showAnalysis();
   }
@@ -468,6 +474,12 @@
     sp.oninput = () => { cpm = Number(sp.value); localStorage.setItem("neoSpeed_" + level, cpm); renderSpeed(); };
     sp.onchange = () => sp.blur();
     // 結果画面のボタン
+    $("shareX").onclick = e => {
+      e.currentTarget.blur();
+      const u = "https://x.com/intent/tweet?text=" + encodeURIComponent(shareText) +
+        "&url=" + encodeURIComponent("https://typingmasterneo.com/") + "&hashtags=" + encodeURIComponent("タイピングマスターNEO");
+      window.open(u, "_blank", "noopener");
+    };
     $("again").onclick = e => { e.currentTarget.blur(); if (state === "end" && words.length) { audio(); startGame(); } };
     $("toLevels").onclick = e => {
       e.currentTarget.blur(); if (state !== "end") return;
