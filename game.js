@@ -589,7 +589,7 @@
     $("shareX").onclick = e => {
       e.currentTarget.blur();
       const u = "https://x.com/intent/tweet?text=" + encodeURIComponent(shareText) +
-        "&url=" + encodeURIComponent("https://typingmasterneo.com/") + "&hashtags=" + encodeURIComponent("タイピングマスターNEO");
+        "&url=" + encodeURIComponent(best > 0 ? `https://typingmasterneo.com/share/r${best}` : "https://typingmasterneo.com/")   // 行った肩書きの漫画の絵がXに出る + "&hashtags=" + encodeURIComponent("タイピングマスターNEO");
       window.open(u, "_blank", "noopener");
     };
     $("again").onclick = e => { e.currentTarget.blur(); if (state === "end" && words.length) { audio(); startGame(); } };
