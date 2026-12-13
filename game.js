@@ -356,6 +356,7 @@
     gameStart = performance.now(); mangaMs = 0; godMs = 0;
     okKeys = 0; missKeys = 0; missMap = {}; typeMs = 0; wordRun = 0; maxWordRun = 0; maxCombo = 0; timeouts = 0;
     $("startPanel").style.display = "none"; $("endPanel").style.display = "none";
+    showSettings(false);
     clearMissColors();
     state = "play";
     applyBg();
@@ -450,8 +451,16 @@
     if (bgOn && state !== "end" && typeof applyLevelGuide === "function") applyLevelGuide(level);
   }
 
+  // 設定の箱：ボタンで開け閉め、外を押すと閉じる、ゲーム中は開かない
+  function showSettings(open) {
+    const p = $("setPanel"), b = $("setBtn"); if (!p || !b) return;
+    p.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
   window.addEventListener("DOMContentLoaded", async () => {
     renderToggles();
+    $("setBtn").onclick = e => { e.currentTarget.blur(); if (state === "play") return; showSettings($("setPanel").hidden); };
+    document.addEventListener("click", e => { if (!e.target.closest(".setwrap")) showSettings(false); });
     $("tglSound").onclick = e => { soundOn = !soundOn; localStorage.setItem("scoutGameSound", soundOn ? "1" : "0"); renderToggles(); e.currentTarget.blur(); };
     $("tglGuide").onclick = e => {
       guideOn = !guideOn; localStorage.setItem("scoutGameGuide", guideOn ? "1" : "0"); renderToggles(); e.currentTarget.blur();
