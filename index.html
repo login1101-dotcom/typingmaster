@@ -264,7 +264,7 @@
     .grpBtn { font-size:15px; font-weight:700; padding:5px 14px; border-radius:10px; border:2px solid #94a3b8; background:#fff; color:#334155; cursor:pointer; font-family:inherit; white-space:nowrap; }
     .grpBtn:hover { background:#f1f5f9; }
     .grpBtn.on { border-color:#2563eb; background:#2563eb; color:#fff; }
-    .game-wrap:has(#startPanel[style*="none"]) .grpBtn { visibility:hidden; }  /* ゲーム中は出さない */
+    .game-wrap:has(#startPanel[style*="none"]):has(#endPanel[style*="none"]) .grpBtn { visibility:hidden; }  /* ゲーム中だけ出さない（結果画面では出す） */
   </style>
 </head>
 <body>
@@ -436,7 +436,7 @@
 
   <script src="keyboard.js?v=42"></script>
   <script src="romaji.js?v=2"></script>
-  <script src="game.js?v=42"></script>
+  <script src="game.js?v=43"></script>
   <script src="start.js"></script>
 </body>
 </html>

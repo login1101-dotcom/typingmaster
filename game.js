@@ -501,6 +501,7 @@
   let grp = grpOf(level);
   document.querySelectorAll(".grpBtn").forEach(b => b.onclick = async () => {
     b.blur(); if (state === "play") return;
+    if (state === "end") backToStart();   // 結果画面から押したら、スタートの箱にもどす
     grp = b.dataset.grp;
     if (grpOf(level) !== grp) {   // ちがう組に切りかえたら、その組の最初のレベルにする
       level = LEVELS.find(l => grpOf(l[0]) === grp)[0]; history.replaceState(null, "", "?level=" + level);
@@ -554,6 +555,14 @@
     if (bgOn && state !== "end" && typeof applyLevelGuide === "function") applyLevelGuide(level);
   }
 
+  // 結果画面 → スタートの箱（レベル選択）にもどす
+  function backToStart() {
+    if (state !== "end") return;
+    state = "idle"; rank = 0; lives = maxLives;
+    $("endPanel").style.display = "none"; $("startPanel").style.display = "flex";
+    clearMissColors(); renderStatus(); applyBg();
+  }
+
   // 設定の箱：ボタンで開け閉め、外を押すと閉じる、ゲーム中は開かない
   function showSettings(open) {
     const p = $("setPanel"), b = $("setBtn"); if (!p || !b) return;
@@ -562,7 +571,7 @@
 
   window.addEventListener("DOMContentLoaded", async () => {
     renderToggles();
-    $("setBtn").onclick = e => { e.currentTarget.blur(); if (state === "play") return; showSettings($("setPanel").hidden); };
+    $("setBtn").onclick = e => { e.currentTarget.blur(); if (state === "play") return; if (state === "end") { backToStart(); showSettings(true); return; } showSettings($("setPanel").hidden); };
     document.addEventListener("click", e => { if (!e.target.isConnected || e.target.closest(".setwrap, #startPanel")) return; showSettings(false); });
     $("tglSound").onclick = e => { soundOn = !soundOn; localStorage.setItem("scoutGameSound", soundOn ? "1" : "0"); renderToggles(); e.currentTarget.blur(); };
     $("tglGuide").onclick = e => {
@@ -593,12 +602,7 @@
       window.open(u, "_blank", "noopener");
     };
     $("again").onclick = e => { e.currentTarget.blur(); if (state === "end" && words.length) { audio(); startGame(); } };
-    $("toLevels").onclick = e => {
-      e.currentTarget.blur(); if (state !== "end") return;
-      state = "idle"; rank = 0; lives = maxLives;
-      $("endPanel").style.display = "none"; $("startPanel").style.display = "flex";
-      clearMissColors(); renderStatus(); applyBg();
-    };
+    $("toLevels").onclick = e => { e.currentTarget.blur(); backToStart(); };
     createKeyboard();
     applyBg();
     renderLevels(); renderTimes(); renderStatus(); renderRule();
