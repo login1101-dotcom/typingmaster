@@ -35,6 +35,15 @@
     .levels button .cnt { font-size:15px; font-weight:700; white-space:nowrap; }
     .levels button .cnt b { font-size:30px; font-weight:900; margin-right:2px; }
     .levels button small { font-weight:700; opacity:.7; margin-left:4px; }
+    /* 6つのカードが1行に収まるように（プログラミング・英単語を足したため） */
+    .tried { font-size:20px; line-height:1.25; white-space:normal; width:82px; flex:0 0 82px; }
+    .topbar { gap:10px; }
+    .levels { flex:1 1 auto; min-width:0; gap:6px; }
+    .levels button { width:auto; flex:1 1 0; min-width:0; gap:4px; padding:6px 6px; }
+    .levels button .nm { font-size:13px; white-space:nowrap; }
+    .levels button .fin { font-size:11px; white-space:nowrap; }
+    .levels button .cnt { font-size:12px; }
+    .levels button .cnt b { font-size:22px; margin-right:1px; }
 
     /* 何回目を見るか */
     .pager { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:4px; }
@@ -107,7 +116,7 @@
     <h1>あなたの成長の記録</h1>
 
     <div class="card topbar" style="padding:5px;margin-bottom:5px">
-      <div class="tried">挑戦した回数</div>
+      <div class="tried">挑戦した<br>回数</div>
       <div class="levels" id="levels"></div>
     </div>
 
