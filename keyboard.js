@@ -32,7 +32,7 @@ function createKeyboard() {
       const keyDiv = document.createElement("div");
       keyDiv.className = "key";
       // Shiftで出る記号も並べて見せる（8→( 9→) ,→< .→>）
-      const SHIFT_LABEL = { "8": "(", "9": ")", ",": "<", ".": ">", ";": "+", ":": "*", "-": "=" };
+      const SHIFT_LABEL = { "1": "!", "2": "\"", "3": "#", "4": "$", "5": "%", "6": "&", "7": "'", "8": "(", "9": ")", ",": "<", ".": ">", ";": "+", ":": "*", "-": "=" };
       keyDiv.textContent = key === "9" ? ") 9" : SHIFT_LABEL[key] ? key + " " + SHIFT_LABEL[key] : key;   // 9だけ「) 9」の順
       keyDiv.dataset.key = key;
       keyDiv.dataset.row = rowIndex + 1;
