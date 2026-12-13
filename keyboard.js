@@ -140,8 +140,8 @@ window.highlightNextKey = function (char) {
 const FINGER_MAP = {
   index: ["4", "R", "F", "V", "5", "T", "G", "B", "6", "Y", "H", "N", "7", "U", "J", "M"],
   middle: ["3", "E", "D", "C", "8", "I", "K", ","],
-  ring: ["2", "W", "S", "9", "O", "L", "."],
-  pinky: ["1", "Q", "A", "Z", "0", "P", ";", "/", "-", "^", "¥", "@", "[", ":", "]", "_", "Tab", "Shift", "Enter", "Ctrl", "X"],
+  ring: ["2", "W", "S", "X", "9", "O", "L", "."],
+  pinky: ["1", "Q", "A", "Z", "0", "P", ";", "/", "-", "^", "¥", "@", "[", ":", "]", "_", "Tab", "Shift", "Enter", "Ctrl"],
   thumb: []
 };
 window.FINGER_MAP = FINGER_MAP;
