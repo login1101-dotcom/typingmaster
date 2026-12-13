@@ -220,8 +220,9 @@
     if (rc && rc.width > 150 && rc.bottom > 0 && rc.top < innerHeight) {
       m.classList.add("side");
       m.style.inset = "auto"; m.style.left = rc.left + "px"; m.style.top = Math.max(0, rc.top) + "px"; m.style.width = rc.width + "px";
-      koma.style.zoom = rc.width / 770;
-    } else { m.style.cssText = ""; koma.style.zoom = ""; }
+      // スポンサー枠と同じ大きさ（はば・高さ）にする
+      const z = rc.width / 770; koma.style.zoom = z; koma.style.height = (rc.height / z - 10) + "px";
+    } else { m.style.cssText = ""; koma.style.zoom = ""; koma.style.height = ""; }
     $("chara").innerHTML = chara(r, down);
     $("bubble").innerHTML = down ? DOWN_SAY[Math.floor(Math.random() * DOWN_SAY.length)] : RANKS[r].say;
     $("sfx").textContent = down ? "ガクッ" : RANKS[r].sfx;
