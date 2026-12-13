@@ -31,7 +31,9 @@ function createKeyboard() {
     rowKeys.forEach((key) => {
       const keyDiv = document.createElement("div");
       keyDiv.className = "key";
-      keyDiv.textContent = key;
+      // Shiftで出る記号も並べて見せる（8→( 9→) ,→< .→>）
+      const SHIFT_LABEL = { "8": "(", "9": ")", ",": "<", ".": ">" };
+      keyDiv.textContent = SHIFT_LABEL[key] ? key + " " + SHIFT_LABEL[key] : key;
       keyDiv.dataset.key = key;
       keyDiv.dataset.row = rowIndex + 1;
 
