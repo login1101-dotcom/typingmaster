@@ -49,7 +49,7 @@
   let limitMs = 0, startAt = 0, raf = 0;
   // 結果画面の分析用
   let gameStart = 0, mangaMs = 0, godMs = 0;
-  let okKeys = 0, missKeys = 0, missMap = {}, typeMs = 0, wordRun = 0, maxWordRun = 0, maxCombo = 0, timeouts = 0;
+  let okKeys = 0, missKeys = 0, missMap = {}, hitMap = {}, typeMs = 0, wordRun = 0, maxWordRun = 0, maxCombo = 0, timeouts = 0;
 
   const $ = id => document.getElementById(id);
 
@@ -341,11 +341,11 @@
     weak.forEach(([k, n]) => {
       document.querySelectorAll(`#keyboardBox .key[data-key="${k}"]`).forEach(el => {
         el.classList.add(n >= 3 ? "m3" : n === 2 ? "m2" : "m1");
-        const c = document.createElement("span"); c.className = "mc"; c.textContent = n; el.appendChild(c);
+        const c = document.createElement("span"); c.className = "mc"; c.textContent = n + "/" + (hitMap[k] || n); el.appendChild(c);
       });
     });
     $("missLegend").innerHTML = weak.length
-      ? `まちがえた回数：<span><i style="background:#fed7aa"></i>1回</span><span><i style="background:#fb923c"></i>2回</span><span><i style="background:#dc2626"></i>3回以上</span>`
+      ? `数字＝まちがえた回数/打った回数　色＝まちがえた回数：<span><i style="background:#fed7aa"></i>1回</span><span><i style="background:#fb923c"></i>2回</span><span><i style="background:#dc2626"></i>3回以上</span>`
       : "まちがえたキーはありません！";
     $("missLegend").style.display = "flex";
   }
@@ -354,7 +354,7 @@
     SND.resetCombo(); rank = 0; best = 0; streak = 0; lives = maxLives; cleared = 0; prev = null; matcher = null; $("speedSel").disabled = true; $("timeSel").disabled = true;
     order = shuffle(words.map((_, i) => i)); wi = 0;
     gameStart = performance.now(); mangaMs = 0; godMs = 0;
-    okKeys = 0; missKeys = 0; missMap = {}; typeMs = 0; wordRun = 0; maxWordRun = 0; maxCombo = 0; timeouts = 0;
+    okKeys = 0; missKeys = 0; missMap = {}; hitMap = {}; typeMs = 0; wordRun = 0; maxWordRun = 0; maxCombo = 0; timeouts = 0;
     $("startPanel").style.display = "none"; $("endPanel").style.display = "none";
     showSettings(false);
     clearMissColors();
@@ -375,11 +375,11 @@
     prev = null;
     const target = matcher.nextKey();
     if (matcher.press(key)) {
-      typed += key; okKeys++; SND.key(); maxCombo = Math.max(maxCombo, combo);
+      typed += key; okKeys++; hitMap[key.toUpperCase()] = (hitMap[key.toUpperCase()] || 0) + 1; SND.key(); maxCombo = Math.max(maxCombo, combo);
       if (matcher.isDone()) { cancelAnimationFrame(raf); wordClear(); }
       else renderWord();
     } else {
-      streak = 0; wordRun = 0; missKeys++; if (target) missMap[target.toUpperCase()] = (missMap[target.toUpperCase()] || 0) + 1;
+      streak = 0; wordRun = 0; missKeys++; if (target) { missMap[target.toUpperCase()] = (missMap[target.toUpperCase()] || 0) + 1; hitMap[target.toUpperCase()] = (hitMap[target.toUpperCase()] || 0) + 1; }
       SND.miss(); SND.resetCombo();
       const s = $("stage"); s.classList.remove("miss"); void s.offsetWidth; s.classList.add("miss");
     }
