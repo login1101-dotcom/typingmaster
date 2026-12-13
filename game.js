@@ -23,14 +23,15 @@
 
   const LEVELS = [
     ["syokyu", "初級1 人差指のみ"], ["syokyu2", "初級2 人差指＋中指"],
-    ["cyukyu1", "中級 人差指＋中指＋薬指（＋小指少）"], ["jyokyu1", "上級 全ての指"]
+    ["cyukyu1", "中級 人差指＋中指＋薬指（＋小指少）"], ["jyokyu1", "上級 全ての指"],
+    ["programming", "プログラミング .txtなど"], ["eitango", "英単語 よく使う言葉"]
   ];
   const NEED = 3;      // 何回続けて打てたら肩書きが上がるか
   const LIVES = 3;   // ライフの最大
   // ライフの数（1〜3）と、1語の時間の倍率（0.5〜2.0）は、遊ぶ人が決められる
   let maxLives = Math.min(3, Math.max(1, Number(localStorage.getItem("scoutGameLives")) || 3));
   // スピード＝「神」になるときに必要な速さ（かな文字/分）。レベルごとにおすすめがあり、自分で変えられる
-  const SPEED_DEF = { syokyu: 50, syokyu2: 50, cyukyu1: 50, jyokyu1: 50 };
+  const SPEED_DEF = { syokyu: 50, syokyu2: 50, cyukyu1: 50, jyokyu1: 50, programming: 50, eitango: 50 };
   let cpm = 90;
   // ゲーム全体の時間（秒）。0 = なし（神になるか♥がなくなるまで）
   const savedTime = localStorage.getItem("scoutGameTime");   // 最初は1分
