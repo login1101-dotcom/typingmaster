@@ -74,8 +74,10 @@
     /* はじめ・おわりの画面 */
     .panel { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; background:#fff; text-align:center; padding:10px; }
     .panel h1 { font-size:30px; margin:0; color:#111; }
-    .status { position:relative; min-height:50px; }
-    .gtitle { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; white-space:nowrap; pointer-events:none; }
+    /* 題名の行：メニューの下5px、題名の下に1行分の空き */
+    .game-wrap { margin-top:0 !important; }
+    .status { position:relative; min-height:32px; margin-top:0 !important; margin-bottom:26px !important; }
+    .gtitle { position:absolute; left:50%; top:0; transform:translateX(-50%); text-align:center; white-space:nowrap; pointer-events:none; }
     .gtitle h1 { font-size:26px; margin:0; color:#111; line-height:1.2; }
     .gtitle .catch { font-size:16px; font-weight:900; color:#b45309; }
     .panel .catch { font-size:18px; font-weight:900; color:#b45309; }
@@ -280,7 +282,7 @@
       <div class="game-center">
   <div class="game-wrap">
     <div class="status">
-      <div class="gtitle"><h1>タイピングマスターNEO</h1><div class="catch">無職から神へ。言葉が通りすぎる前に打て</div></div>
+      <div class="gtitle"><h1>タイピングマスターNEO　〜無職から神へ〜</h1></div>
       <div class="setwrap">
         <button type="button" id="setBtn" aria-expanded="false">⚙ 設定 <span class="arr">▼</span></button>
         <div class="setpanel" id="setPanel" hidden>
