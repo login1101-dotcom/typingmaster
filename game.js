@@ -407,8 +407,22 @@
     } catch (e) { words = [{ hira: "ふゆ", roma: "fu yu" }]; }
   }
 
+  // ①使う指で練習（初級〜上級）／②使う単語で練習（プログラミング・英単語）
+  const TANGO = ["programming", "eitango"];
+  const grpOf = lv => TANGO.includes(lv) ? "tango" : "yubi";
+  let grp = grpOf(level);
+  document.querySelectorAll(".grpBtn").forEach(b => b.onclick = async () => {
+    b.blur(); if (state === "play") return;
+    grp = b.dataset.grp;
+    if (grpOf(level) !== grp) {   // ちがう組に切りかえたら、その組の最初のレベルにする
+      level = LEVELS.find(l => grpOf(l[0]) === grp)[0]; history.replaceState(null, "", "?level=" + level);
+      loadSpeed(); renderSpeed(); applyBg(); await loadWords();
+    }
+    renderLevels();
+  });
   function renderLevels() {
-    $("levels").innerHTML = LEVELS.map(([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}</button>`).join("");
+    document.querySelectorAll(".grpBtn").forEach(b => b.classList.toggle("on", b.dataset.grp === grp));
+    $("levels").innerHTML = LEVELS.filter(([id]) => grpOf(id) === grp).map(([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}</button>`).join("");
     $("levels").querySelectorAll("button").forEach(b => b.onclick = async () => {
       level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
       loadSpeed(); renderSpeed(); renderLevels(); applyBg(); await loadWords();

@@ -238,8 +238,11 @@
     .k-red { color:#111; font-weight:700; padding:0 5px; margin:0 2px; border-radius:4px; box-shadow:0 0 0 2px #e11d48; background:#fff; }
     .k-yel { background:#ffeb3b; color:#111; font-weight:700; padding:0 5px; margin:0 2px; border-radius:4px; border:1px solid #d6c200; }
     .panel .step { font-size:16px; font-weight:700; color:#334155; margin-top:6px; }
-    .step-out { margin-left:12px; font-size:16px; font-weight:700; color:#334155; }
-    .game-wrap:has(#startPanel[style*="none"]) .step-out { visibility:hidden; }  /* ゲーム中は出さない */
+    .leftbtns { display:flex; gap:8px; align-items:center; }
+    .grpBtn { font-size:15px; font-weight:700; padding:5px 14px; border-radius:10px; border:2px solid #94a3b8; background:#fff; color:#334155; cursor:pointer; font-family:inherit; white-space:nowrap; }
+    .grpBtn:hover { background:#f1f5f9; }
+    .grpBtn.on { border-color:#2563eb; background:#2563eb; color:#fff; }
+    .game-wrap:has(#startPanel[style*="none"]) .grpBtn { visibility:hidden; }  /* ゲーム中は出さない */
   </style>
 </head>
 <body>
@@ -285,8 +288,11 @@
   <div class="game-wrap">
     <div class="gtitle"><h1>タイピングマスターNEO　〜無職から神へ〜</h1></div>
     <div class="status">
+      <div class="leftbtns">
+      <button type="button" class="grpBtn" data-grp="yubi">① 使う指を決めて練習</button>
+      <button type="button" class="grpBtn" data-grp="tango">② 使う単語を決めて練習</button>
       <div class="setwrap">
-        <button type="button" id="setBtn" aria-expanded="false">⚙ 設定 <span class="arr">▼</span></button><span class="step-out">① 使う指を選ぶ</span>
+        <button type="button" id="setBtn" aria-expanded="false">③ 設定 <span class="arr">▼</span></button>
         <div class="setpanel" id="setPanel" hidden>
           <div class="toggles">
             <button type="button" id="tglGuide" title="次に押すキーに赤い枠を出す">ガイド：ON</button>
@@ -301,6 +307,7 @@
           </div>
           <p class="setnote">♥が尽きたら終了。♥を押すと数を減らせます</p>
         </div>
+      </div>
       </div>
       <div class="lives" id="lives" title="押すとライフをへらせます（1〜3）">♥♥♥</div>
     </div>
@@ -419,7 +426,7 @@
 
   <script src="keyboard.js?v=36"></script>
   <script src="romaji.js?v=2"></script>
-  <script src="game.js?v=32"></script>
+  <script src="game.js?v=33"></script>
   <script src="start.js"></script>
 </body>
 </html>
