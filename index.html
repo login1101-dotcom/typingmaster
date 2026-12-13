@@ -250,7 +250,8 @@
     #setBtn:hover { background:#f1f5f9; }
     #setBtn .arr { font-size:11px; }
     #setBtn[aria-expanded="true"] { border-color:#2563eb; color:#2563eb; }
-    .setpanel { position:absolute; left:0; top:calc(100% + 6px); z-index:20; width:430px; background:#fff; border:1px solid #cbd5e1; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,.12); padding:12px 14px; display:flex; flex-direction:column; gap:10px; }
+    .setpanel { align-self:stretch; margin-top:10px; background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; align-items:center; gap:10px; }  /* 箱の中、スタートの下に出す */
+    .setpanel .setnote { text-align:center; }
     .setpanel[hidden] { display:none; }
     .setpanel .toggles { margin:0; }
     .setrow { display:flex; gap:24px; }
@@ -306,6 +307,19 @@
       <button type="button" class="grpBtn" data-grp="tango">使う単語を決めて練習</button>
       <div class="setwrap">
         <button type="button" id="setBtn" aria-expanded="false">設定 <span class="arr">▼</span></button>
+      </div>
+      </div>
+      <div class="lives" id="lives" title="押すとライフをへらせます（1〜3）">♥♥♥</div>
+    </div>
+
+    <div class="stage" id="stage">
+      <b class="timeleft" id="timeLeft" title="のこり時間"></b>
+      <div class="word" id="word"><div class="hira" id="hira"></div><div class="roma" id="roma"></div></div>
+      <div class="timebar"><i id="bar"></i></div>
+
+      <div class="panel" id="startPanel">
+        <div class="levels" id="levels"></div>
+        <div class="space" style="margin-top:6px">② スペースキーでスタート</div>
         <div class="setpanel" id="setPanel" hidden>
           <div class="toggles">
             <button type="button" id="tglGuide" title="次に押すキーに赤い枠を出す">ガイド：ON</button>
@@ -320,19 +334,6 @@
           </div>
           <p class="setnote">♥が尽きたら終了。♥を押すと数を減らせます</p>
         </div>
-      </div>
-      </div>
-      <div class="lives" id="lives" title="押すとライフをへらせます（1〜3）">♥♥♥</div>
-    </div>
-
-    <div class="stage" id="stage">
-      <b class="timeleft" id="timeLeft" title="のこり時間"></b>
-      <div class="word" id="word"><div class="hira" id="hira"></div><div class="roma" id="roma"></div></div>
-      <div class="timebar"><i id="bar"></i></div>
-
-      <div class="panel" id="startPanel">
-        <div class="levels" id="levels"></div>
-        <div class="space" style="margin-top:6px">② スペースキーでスタート</div>
       </div>
 
       <div class="panel end" id="endPanel" style="display:none">
@@ -435,7 +436,7 @@
 
   <script src="keyboard.js?v=42"></script>
   <script src="romaji.js?v=2"></script>
-  <script src="game.js?v=40"></script>
+  <script src="game.js?v=42"></script>
   <script src="start.js"></script>
 </body>
 </html>
