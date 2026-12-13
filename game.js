@@ -226,7 +226,7 @@
     setTimeout(() => { m.className = "manga"; done(); }, ms);
   }
 
-  /* ---------- 1回ごとの記録を、レベル別にためていく（「あなたの成長の記録」で見る） ---------- */
+  /* ---------- 1回ごとの記録を、レベル別にためていく（「あなたの成長記録」で見る） ---------- */
   function saveRecord(clear) {
     if (okKeys + missKeys === 0) return;               // 1キーも打っていない回は残さない
     const all = JSON.parse(localStorage.getItem("neoRecords") || "{}");
@@ -335,7 +335,7 @@
     else if (acc < 90 && weak.length) advice = `「${weak[0][0]}」でよくまちがえています。速さより、まず正確に。`;
     else if (timeouts >= missKeys) advice = "正確に打てています。あとは少しずつ速く。";
     else advice = "いい調子。連続を切らさないのが、肩書きアップのコツ。";
-    $("advice").innerHTML = `<a href="/records?level=${level}" style="color:#2563eb">あなたの成長の記録</a> で詳細なデータが見れます`;
+    $("advice").innerHTML = `<a href="/records?level=${level}" style="color:#2563eb">あなたの成長記録</a> で詳細なデータが見れます`;
 
     clearMissColors();
     applyBg();
