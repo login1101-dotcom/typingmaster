@@ -210,6 +210,8 @@
     /* ===== 漫画の演出 ===== */
     .manga { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; pointer-events:none; }
     .manga.show { display:flex; }
+    .manga.side { align-items:flex-start; justify-content:flex-start; }
+    .manga.side .koma { width:760px; box-shadow:none; }
     .manga .koma { position:relative; width:min(760px, 94vw); height:340px; background:#fff; border:5px solid #111; border-radius:4px; overflow:hidden; box-shadow: 8px 8px 0 #111; animation: komaIn .18s ease-out; }
     @keyframes komaIn { from { transform:scale(.6) rotate(-3deg); } to { transform:scale(1) rotate(0); } }
     /* 集中線 */
@@ -426,7 +428,7 @@
 
   <script src="keyboard.js?v=42"></script>
   <script src="romaji.js?v=2"></script>
-  <script src="game.js?v=34"></script>
+  <script src="game.js?v=35"></script>
   <script src="start.js"></script>
 </body>
 </html>

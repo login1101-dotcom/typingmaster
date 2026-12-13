@@ -214,6 +214,14 @@
     }
     const m = $("manga");
     m.className = "manga show" + (down ? " down" : "");
+    // 漫画は右上のスポンサー枠の上に出す（キーボードやお題をかくさない）。枠が見えない画面では今まで通り真ん中
+    const ad = document.querySelector("#ad-space-right-bottom"), box = ad && ad.parentElement, rc = box && box.getBoundingClientRect();
+    const koma = m.querySelector(".koma");
+    if (rc && rc.width > 150 && rc.bottom > 0 && rc.top < innerHeight) {
+      m.classList.add("side");
+      m.style.inset = "auto"; m.style.left = rc.left + "px"; m.style.top = Math.max(0, rc.top) + "px"; m.style.width = rc.width + "px";
+      koma.style.zoom = rc.width / 770;
+    } else { m.style.cssText = ""; koma.style.zoom = ""; }
     $("chara").innerHTML = chara(r, down);
     $("bubble").innerHTML = down ? DOWN_SAY[Math.floor(Math.random() * DOWN_SAY.length)] : RANKS[r].say;
     $("sfx").textContent = down ? "ガクッ" : RANKS[r].sfx;
