@@ -221,6 +221,11 @@
     .mpanel .sfx { position:absolute; left:30px; bottom:300px; font-size:64px; font-weight:900; color:#111; transform: rotate(-8deg); }
     .mpanel .impact { position:absolute; right:20px; bottom:20px; font-size:92px; font-weight:900; color:#facc15; -webkit-text-stroke: 4px #111; text-shadow: 6px 6px 0 #111; transform: rotate(-6deg); animation: impact .35s cubic-bezier(.2,1.6,.4,1); white-space:nowrap; }
     .mpanel.down .impact { color:#94a3b8; }
+    .mpanel.pic { background:#fff; }
+    .mpanel.pic img { width:100%; height:100%; object-fit:contain; display:block; animation: komaIn .18s ease-out; }
+    .mpanel.pic.down img { filter: grayscale(1) brightness(.8); }
+    .mpanel .failtag { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-6deg); background:#fff; border:3px solid #111; border-radius:10px; padding:6px 14px; font-size:20px; font-weight:900; color:#334155; white-space:nowrap; text-align:center; }
+    .mpanel .failtag b { display:block; font-size:30px; color:#111; }
     .mpanel.short .sfx { display:none; }
     .mpanel.short .chara { width:300px; left:28%; }
     .mpanel.short .bubble { font-size:38px; padding:16px 20px; }
@@ -452,7 +457,7 @@
 
   <script src="keyboard.js?v=42"></script>
   <script src="romaji.js?v=2"></script>
-  <script src="game.js?v=38"></script>
+  <script src="game.js?v=39"></script>
   <script src="start.js"></script>
 </body>
 </html>

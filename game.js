@@ -254,6 +254,8 @@
   /* ---------- 4つの広告枠が漫画になっていく ----------
      肩書きが上がる：右上→左上→右下→左下 の順に1枚ずつ漫画に（4枚うまったら、また右上から次の漫画に描きかわる）
      肩書きが下がる：いちばん最近の漫画が「失敗の漫画」に。もう一度下がると、それが広告にもどる */
+  const MANGA_IMG = [1, 2, 3, 6, 7, 8, 10, 11, 13];   // img/manga/r番号.jpg がある肩書き
+  MANGA_IMG.forEach(r => { const im = new Image(); im.src = `/img/manga/r${r}.jpg`; });   // 先に読みこんでおく
   const SLOT_ORDER = ["slotRT", "slotLT", "slotRB", "slotLB"];
   let slotStack = [];   // 漫画になっている枠（古い順）。{ i, fail }
   function slotEl(i) { return document.getElementById(SLOT_ORDER[i]); }
@@ -263,6 +265,11 @@
     let p = box.querySelector(".mpanel");
     if (!p) { p = document.createElement("div"); p.className = "mpanel"; box.appendChild(p); }
     if (r === null) { p.style.display = "none"; p.innerHTML = ""; return; }
+    if (MANGA_IMG.includes(r)) {   // 描いてもらった漫画の絵がある肩書きは、その絵を出す（失敗のときは白黒にして「〇〇に…」）
+      p.className = "mpanel pic" + (down ? " down" : "");
+      p.innerHTML = `<img src="/img/manga/r${r}.jpg" alt="${RANKS[r].t}">` + (down ? `<div class="failtag"><b>ガクッ</b>${RANKS[r].t}に…</div>` : "");
+      p.style.display = "block"; return;
+    }
     const say = down ? DOWN_SAY[Math.floor(Math.random() * DOWN_SAY.length)] : RANKS[r].say;
     p.className = "mpanel" + (down ? " down" : "");
     p.innerHTML = `<div class="koma"><div class="lines"></div><div class="chara">${chara(r, down)}</div><div class="bubble">${say}</div><div class="sfx">${down ? "ガクッ" : RANKS[r].sfx}</div><div class="impact">${down ? RANKS[r].t + "に…" : RANKS[r].imp}</div></div>`;
