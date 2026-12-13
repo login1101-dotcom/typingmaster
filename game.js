@@ -6,17 +6,21 @@
    ・1回ごとの記録は neoRecords にレベル別にためる（records.html で見る）
 ========================= */
 (function () {
+  // 肩書き：無職 → お局さま → … → 神（キャラも肩書きごとに進化する）
   const RANKS = [
     { t: "無職" },
-    { t: "正社員", say: "は、はやい…！<br>うちの正社員に<br>なりませんか！？", sfx: "ガタッ", imp: "正社員!!" },
+    { t: "お局さま", say: "あなた、見込みあるわね。<br>今日からあなたが<br>お局よ！", sfx: "ギロッ", imp: "お局さま!!" },
     { t: "課長", say: "な、なにぃ！？<br>課長の席を用意します！", sfx: "ザワッ", imp: "課長!!" },
     { t: "部長", say: "ま、待ってくれ！<br>部長でどうだ！！", sfx: "ドドド", imp: "部長!!" },
+    { t: "引き抜き", say: "取引先の者です！<br>うちに来てください！！", sfx: "グイッ", imp: "引き抜き!!!" },
+    { t: "専務", say: "その腕を見込んで<br>専務に迎えたい！！", sfx: "ゴゴゴ", imp: "専務!!!" },
     { t: "社長", say: "こ、この指は…<br>社長になってくれ！！", sfx: "ゴゴゴ", imp: "社長!!!" },
+    { t: "会長", say: "社長では足りん…<br>会長の椅子を！！", sfx: "ズズズ", imp: "会長!!!" },
+    { t: "フィクサー", say: "表ではなく…<br>裏からこの国を<br>動かさないか？", sfx: "ニヤリ", imp: "フィクサー!!!" },
+    { t: "政治家", say: "先生！ぜひ<br>出馬してください！！", sfx: "ワァァ", imp: "政治家!!!" },
     { t: "都知事", say: "都民があなたを<br>待っている…！<br>都知事に！！", sfx: "ワァァ", imp: "都知事!!!" },
-    { t: "大臣", say: "国が動いた…！<br>大臣に任命する！！", sfx: "ズオォ", imp: "大臣!!!" },
+    { t: "大臣", say: "国が動いた…！<br>大臣に任命する！！", sfx: "ズオォ", imp: "大臣!!!!" },
     { t: "総理", say: "総理……！<br>この国をたのむ！！", sfx: "ドォン", imp: "総理!!!!" },
-    { t: "大王", say: "ひれ伏せ！<br>新たな大王の誕生だ！！", sfx: "ゴゴゴゴ", imp: "大王!!!!" },
-    { t: "皇帝", say: "世界が…あなたを<br>皇帝と呼んでいる！！", sfx: "バァーン", imp: "皇帝!!!!!" },
     { t: "神", say: "か、神………！！！", sfx: "カッ", imp: "神!!!!!!" }
   ];
   const DOWN_SAY = ["ああっ…<br>話はなかったことに…", "…ちょっと<br>考えさせてください", "あれ…？<br>さっきの勢いは…？"];
@@ -101,30 +105,71 @@
   };
 
   /* ---------- スカウトマンの絵（その場でかく） ---------- */
+  // キャラの見た目：肩書きごとに進化する
+  const LOOK = [
+    {}, // 無職（使わない）
+    { woman: true, suit: "#be185d", glasses: true },                       // お局さま
+    { suit: "#1f2937", tie: "#dc2626" },                                   // 課長
+    { suit: "#1f2937", tie: "#2563eb", glasses: true },                    // 部長
+    { suit: "#334155", tie: "#16a34a", bag: true },                        // 引き抜き
+    { suit: "#111827", tie: "#7c3aed", hair: "#6b7280" },                  // 専務
+    { suit: "#111827", tie: "#ca8a04", hair: "#9ca3af" },                  // 社長
+    { suit: "#3f3f46", tie: "#ca8a04", hair: "#e5e7eb", bald: true },      // 会長
+    { suit: "#000", tie: "#000", shirt: "#374151", shades: true },        // フィクサー
+    { suit: "#1e3a8a", tie: "#dc2626", badge: true },                      // 政治家
+    { suit: "#1e3a8a", tie: "#dc2626", badge: true, sash: "都知事" },      // 都知事
+    { suit: "#111827", tie: "#7c3aed", badge: true, sash: "大臣", hair: "#6b7280" },  // 大臣
+    { suit: "#111827", tie: "#ca8a04", badge: true, sash: "総理", hair: "#9ca3af" },  // 総理
+    { god: true }                                                          // 神
+  ];
   function chara(r, down) {
-    const k = Math.min(r, 10) / 10;              // 上の肩書きほど、おどろきが大きい
+    const L = LOOK[r] || LOOK[2];
+    const k = Math.min(r, RANKS.length - 1) / (RANKS.length - 1);   // 上の肩書きほど、おどろきが大きい
     const eye = down ? 4 : 7 + k * 9;
     const mouth = down ? `<path d="M88 150 q22 -14 44 0" stroke="#111" stroke-width="5" fill="none"/>`
-                       : `<ellipse cx="110" cy="152" rx="${12 + k * 10}" ry="${10 + k * 14}" fill="#7f1d1d" stroke="#111" stroke-width="4"/>`;
+                       : `<ellipse cx="110" cy="152" rx="${12 + k * 10}" ry="${10 + k * 14}" fill="${L.woman ? "#e11d48" : "#7f1d1d"}" stroke="#111" stroke-width="4"/>`;
     let sweat = "";
     const n = down ? 1 : 1 + Math.round(k * 4);
     for (let i = 0; i < n; i++) {
       const x = i % 2 ? 168 + i * 4 : 44 - i * 4, y = 70 + i * 14;
       sweat += `<path d="M${x} ${y} q8 14 0 20 q-8 -6 0 -20z" fill="#93c5fd" stroke="#111" stroke-width="2"/>`;
     }
-    return `<svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
-      <path d="M20 260 q10 -70 90 -76 q80 6 90 76z" fill="#1f2937" stroke="#111" stroke-width="5"/>
-      <path d="M92 186 l18 40 l18 -40z" fill="#fff" stroke="#111" stroke-width="3"/>
-      <path d="M104 196 l6 40 l6 -40z" fill="#dc2626" stroke="#111" stroke-width="2"/>
-      <ellipse cx="110" cy="112" rx="66" ry="74" fill="#fde7c8" stroke="#111" stroke-width="5"/>
-      <path d="M44 96 q6 -62 70 -60 q56 2 64 56 q-30 -30 -70 -26 q-40 2 -64 30z" fill="#111"/>
-      <circle cx="84" cy="112" r="${eye}" fill="#fff" stroke="#111" stroke-width="4"/>
+    const hairC = L.hair || "#111";
+    let back = "", hair, body, extra = "";
+    if (L.god) {
+      back = `<ellipse cx="110" cy="30" rx="58" ry="14" fill="none" stroke="#facc15" stroke-width="9"/>`;
+      body = `<path d="M14 260 q10 -74 96 -80 q86 6 96 80z" fill="#fff" stroke="#111" stroke-width="5"/>`;
+      hair = `<path d="M44 100 q4 -66 66 -64 q62 -2 66 64 q-10 -40 -66 -40 q-56 0 -66 40z" fill="#f8fafc" stroke="#111" stroke-width="3"/>`;
+      extra = `<path d="M58 140 q0 70 52 90 q52 -20 52 -90 q-20 30 -52 30 q-32 0 -52 -30z" fill="#f8fafc" stroke="#111" stroke-width="3"/>`;
+    } else {
+      body = `<path d="M20 260 q10 -70 90 -76 q80 6 90 76z" fill="${L.suit}" stroke="#111" stroke-width="5"/>
+      <path d="M92 186 l18 40 l18 -40z" fill="${L.shirt || "#fff"}" stroke="#111" stroke-width="3"/>` +
+        (L.woman ? `<circle cx="110" cy="198" r="6" fill="#facc15" stroke="#111" stroke-width="2"/>` : `<path d="M104 196 l6 40 l6 -40z" fill="${L.tie}" stroke="#111" stroke-width="2"/>`);
+      if (L.woman) {
+        back = `<circle cx="110" cy="34" r="26" fill="#111"/><path d="M36 120 q-10 60 20 90 l20 -10 q-20 -40 -10 -80z M184 120 q10 60 -20 90 l-20 -10 q20 -40 10 -80z" fill="#111"/>`;
+        hair = `<path d="M42 110 q0 -74 68 -74 q68 0 68 74 q-14 -46 -68 -48 q-54 2 -68 48z" fill="#111"/>`;
+      } else if (L.bald) {
+        hair = `<path d="M46 120 q-4 -30 14 -44 l6 30z M174 120 q4 -30 -14 -44 l-6 30z" fill="${hairC}" stroke="#111" stroke-width="2"/>`;
+      } else {
+        hair = `<path d="M44 96 q6 -62 70 -60 q56 2 64 56 q-30 -30 -70 -26 q-40 2 -64 30z" fill="${hairC}" stroke="#111" stroke-width="${hairC === "#111" ? 0 : 3}"/>`;
+      }
+      if (L.badge) extra += `<circle cx="62" cy="214" r="7" fill="#facc15" stroke="#111" stroke-width="2"/>`;
+      if (L.sash) extra += `<path d="M48 196 l130 58 l-8 16 l-130 -58z" fill="#fff" stroke="#111" stroke-width="3"/><text x="112" y="232" font-size="18" font-weight="900" text-anchor="middle" transform="rotate(24 112 232)" fill="#111">${L.sash}</text>`;
+      if (L.bag) extra += `<rect x="150" y="214" width="56" height="40" rx="4" fill="#78350f" stroke="#111" stroke-width="4"/><path d="M166 214 v-10 h24 v10" fill="none" stroke="#111" stroke-width="4"/>`;
+    }
+    let eyes = `<circle cx="84" cy="112" r="${eye}" fill="#fff" stroke="#111" stroke-width="4"/>
       <circle cx="136" cy="112" r="${eye}" fill="#fff" stroke="#111" stroke-width="4"/>
       <circle cx="84" cy="112" r="${Math.max(2, eye / 3)}" fill="#111"/>
-      <circle cx="136" cy="112" r="${Math.max(2, eye / 3)}" fill="#111"/>
+      <circle cx="136" cy="112" r="${Math.max(2, eye / 3)}" fill="#111"/>`;
+    if (L.glasses) eyes += `<circle cx="84" cy="112" r="20" fill="none" stroke="#111" stroke-width="4"/><circle cx="136" cy="112" r="20" fill="none" stroke="#111" stroke-width="4"/><path d="M104 112 h12" stroke="#111" stroke-width="4"/>`;
+    if (L.shades) eyes = `<rect x="60" y="100" width="44" height="24" rx="8" fill="#111"/><rect x="116" y="100" width="44" height="24" rx="8" fill="#111"/><path d="M104 108 h12" stroke="#111" stroke-width="4"/>`;
+    return `<svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+      ${back}${body}
+      <ellipse cx="110" cy="112" rx="66" ry="74" fill="#fde7c8" stroke="#111" stroke-width="5"/>
+      ${hair}${eyes}
       <path d="M66 ${88 - k * 8} l30 ${down ? 8 : -6}" stroke="#111" stroke-width="5"/>
       <path d="M154 ${88 - k * 8} l-30 ${down ? 8 : -6}" stroke="#111" stroke-width="5"/>
-      ${mouth}${sweat}
+      ${mouth}${sweat}${extra}
     </svg>`;
   }
 
@@ -199,41 +244,67 @@
       state = "show";
       if (rank === RANKS.length - 1) {
         godMs = performance.now() - gameStart - mangaMs;   // 漫画を見ている時間はのぞく
-        showManga(rank, false, () => endGame(true), 3000);
+        showManga(rank, false, () => endGame(true));
       } else showManga(rank, false, () => { state = "play"; nextWord(); });
     } else {
       setTimeout(() => { if (state === "play") nextWord(); }, 180);
     }
   }
 
-  function showManga(r, down, done, holdMs) {
-    if (!mangaOn) {                        // 漫画OFF：音だけ鳴らして、すぐ次へ
-      down ? SND.down() : SND.up(r);
-      const w = holdMs ? 600 : 250; mangaMs += w; setTimeout(done, w);
-      return;
-    }
-    const m = $("manga");
-    m.className = "manga show" + (down ? " down" : "");
-    // 漫画は右上のスポンサー枠の上に出す（キーボードやお題をかくさない）。枠が見えない画面では今まで通り真ん中
-    const ad = document.querySelector("#ad-space-right-bottom"), box = ad && ad.parentElement, rc = box && box.getBoundingClientRect();
-    const koma = m.querySelector(".koma");
-    if (rc && rc.width > 150 && rc.bottom > 0 && rc.top < innerHeight) {
-      m.classList.add("side");
-      m.style.inset = "auto"; m.style.left = rc.left + "px"; m.style.top = Math.max(0, rc.top) + "px"; m.style.width = rc.width + "px";
-      // スポンサー枠と同じ大きさ（はば・高さ）にする
-      const z = rc.width / 770; koma.style.zoom = z; koma.style.height = (rc.height / z - 10) + "px";
-    } else { m.style.cssText = ""; koma.style.zoom = ""; koma.style.height = ""; }
-    $("chara").innerHTML = chara(r, down);
-    $("bubble").innerHTML = down ? DOWN_SAY[Math.floor(Math.random() * DOWN_SAY.length)] : RANKS[r].say;
-    $("sfx").textContent = down ? "ガクッ" : RANKS[r].sfx;
-    $("impact").textContent = down ? `${RANKS[r].t}に…` : RANKS[r].imp;
-    // アニメーションを毎回やり直す
-    ["impact"].forEach(id => { const e = $(id); e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });
-    down ? SND.down() : SND.up(r);
-    const ms = holdMs || (down ? 1300 : 1900);
-    mangaMs += ms;
-    setTimeout(() => { m.className = "manga"; done(); }, ms);
+  /* ---------- 4つの広告枠が漫画になっていく ----------
+     肩書きが上がる：右上→左上→右下→左下 の順に1枚ずつ漫画に（4枚うまったら、また右上から次の漫画に描きかわる）
+     肩書きが下がる：いちばん最近の漫画が「失敗の漫画」に。もう一度下がると、それが広告にもどる */
+  const SLOT_ORDER = ["slotRT", "slotLT", "slotRB", "slotLB"];
+  let slotStack = [];   // 漫画になっている枠（古い順）。{ i, fail }
+  function slotEl(i) { return document.getElementById(SLOT_ORDER[i]); }
+  function slotsVisible() { const e = slotEl(0); return !!(e && e.offsetWidth > 150); }
+  function drawSlot(i, r, down) {
+    const box = slotEl(i); if (!box) return;
+    let p = box.querySelector(".mpanel");
+    if (!p) { p = document.createElement("div"); p.className = "mpanel"; box.appendChild(p); }
+    if (r === null) { p.style.display = "none"; p.innerHTML = ""; return; }
+    const say = down ? DOWN_SAY[Math.floor(Math.random() * DOWN_SAY.length)] : RANKS[r].say;
+    p.className = "mpanel" + (down ? " down" : "");
+    p.innerHTML = `<div class="koma"><div class="lines"></div><div class="chara">${chara(r, down)}</div><div class="bubble">${say}</div><div class="sfx">${down ? "ガクッ" : RANKS[r].sfx}</div><div class="impact">${down ? RANKS[r].t + "に…" : RANKS[r].imp}</div></div>`;
+    p.style.display = "block";
+    const z = box.clientWidth / 770, koma = p.firstChild;
+    koma.style.zoom = z; koma.style.height = (box.clientHeight / z) + "px";
+    p.classList.toggle("short", box.clientHeight / z < 650);   // 低い枠（下の2つ）は、文字とキャラを少し小さく
   }
+  function resetSlots() { slotStack = []; SLOT_ORDER.forEach((_, i) => drawSlot(i, null)); }
+  function slotUp(r) {
+    const top = slotStack[slotStack.length - 1];
+    let i;
+    if (top && top.fail) { i = top.i; slotStack.pop(); }                 // 失敗の漫画を、上がった漫画で描きなおす
+    else i = top ? (top.i + 1) % 4 : 0;                                    // 次の場所（最初は右上）
+    slotStack = slotStack.filter(s => s.i !== i); slotStack.push({ i, fail: false });
+    drawSlot(i, r, false);
+  }
+  function slotDown(r) {
+    const top = slotStack[slotStack.length - 1]; if (!top) return;
+    if (!top.fail) { top.fail = true; drawSlot(top.i, r, true); }        // いちばん最近の漫画 → 失敗の漫画
+    else { slotStack.pop(); drawSlot(top.i, null); }                     // 失敗の漫画 → 広告にもどる
+  }
+
+  function showManga(r, down, done) {
+    down ? SND.down() : SND.up(r);
+    const ms = 500;   // 止まる時間は、いつも0.5秒
+    mangaMs += ms;
+    if (mangaOn) {
+      if (slotsVisible()) down ? slotDown(r) : slotUp(r);
+      else {   // 横はばがせまく広告枠が見えない画面：今まで通り真ん中に出す
+        const m = $("manga");
+        m.className = "manga show" + (down ? " down" : "");
+        $("chara").innerHTML = chara(r, down);
+        $("bubble").innerHTML = down ? DOWN_SAY[Math.floor(Math.random() * DOWN_SAY.length)] : RANKS[r].say;
+        $("sfx").textContent = down ? "ガクッ" : RANKS[r].sfx;
+        $("impact").textContent = down ? `${RANKS[r].t}に…` : RANKS[r].imp;
+        setTimeout(() => { m.className = "manga"; }, ms);
+      }
+    }
+    setTimeout(done, ms);
+  }
+
 
   /* ---------- 1回ごとの記録を、レベル別にためていく（「あなたの成長記録」で見る） ---------- */
   function saveRecord(clear) {
@@ -366,6 +437,7 @@
     gameStart = performance.now(); mangaMs = 0; godMs = 0;
     okKeys = 0; missKeys = 0; missMap = {}; hitMap = {}; typeMs = 0; wordRun = 0; maxWordRun = 0; maxCombo = 0; timeouts = 0;
     $("startPanel").style.display = "none"; $("endPanel").style.display = "none";
+    resetSlots();
     showSettings(false);
     clearMissColors();
     state = "play";

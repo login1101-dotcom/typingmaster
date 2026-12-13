@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>タイピングマスターNEO｜無職から神へ。ブラインドタッチ練習ゲーム</title>
-  <meta name="description" content="言葉が通りすぎる前に打て！3つ続けて打つとスカウトが来る。無職から正社員、社長、総理、そして神へ。指のレベル別に遊べる無料タイピングゲーム。">
+  <meta name="description" content="言葉が通りすぎる前に打て！3つ続けて打つとスカウトが来る。無職からお局さま、社長、フィクサー、総理、そして神へ。指のレベル別に遊べる無料タイピングゲーム。">
   <link rel="canonical" href="https://typingmasterneo.com/">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCTM9NEWRK"></script>
@@ -210,8 +210,22 @@
     /* ===== 漫画の演出 ===== */
     .manga { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; pointer-events:none; }
     .manga.show { display:flex; }
-    .manga.side { align-items:flex-start; justify-content:flex-start; }
-    .manga.side .koma { width:760px; box-shadow:none; }
+    /* 4つの広告枠に出る漫画 */
+    #slotLT, #slotRT, #slotLB, #slotRB { position:relative; overflow:hidden; }
+    .mpanel { position:absolute; inset:0; z-index:5; display:none; background:#fff; pointer-events:none; }
+    .mpanel .koma { position:relative; width:760px; background:#fff; border:5px solid #111; border-radius:4px; overflow:hidden; animation: komaIn .18s ease-out; }
+    .mpanel .lines { position:absolute; inset:-40%; background: repeating-conic-gradient(from 0deg at 50% 55%, #111 0deg 1.2deg, transparent 1.2deg 7deg); opacity:.85; }
+    .mpanel .lines::after { content:""; position:absolute; inset:0; background: radial-gradient(circle at 50% 55%, #fff 0 24%, rgba(255,255,255,0) 46%); }
+    .mpanel .chara { position:absolute; left:50%; bottom:-6px; width:400px; transform:translateX(-50%); }
+    .mpanel .bubble { position:absolute; left:30px; right:30px; top:30px; background:#fff; border:5px solid #111; border-radius:36px; padding:22px 26px; font-size:44px; font-weight:900; line-height:1.35; color:#111; text-align:center; }
+    .mpanel .sfx { position:absolute; left:30px; bottom:300px; font-size:64px; font-weight:900; color:#111; transform: rotate(-8deg); }
+    .mpanel .impact { position:absolute; right:20px; bottom:20px; font-size:92px; font-weight:900; color:#facc15; -webkit-text-stroke: 4px #111; text-shadow: 6px 6px 0 #111; transform: rotate(-6deg); animation: impact .35s cubic-bezier(.2,1.6,.4,1); white-space:nowrap; }
+    .mpanel.down .impact { color:#94a3b8; }
+    .mpanel.short .sfx { display:none; }
+    .mpanel.short .chara { width:300px; left:28%; }
+    .mpanel.short .bubble { font-size:38px; padding:16px 20px; }
+    .mpanel.short .impact { font-size:80px; }
+    .mpanel.down .lines { opacity:.35; }
     .manga .koma { position:relative; width:min(760px, 94vw); height:340px; background:#fff; border:5px solid #111; border-radius:4px; overflow:hidden; box-shadow: 8px 8px 0 #111; animation: komaIn .18s ease-out; }
     @keyframes komaIn { from { transform:scale(.6) rotate(-3deg); } to { transform:scale(1) rotate(0); } }
     /* 集中線 */
@@ -266,7 +280,7 @@
 
 
         <!-- 忍者AdMax / nend / i-mobile 用追加枠 -->
-        <div style="margin-top: 20px; text-align: center; border: 1px dashed #ccc; padding: 10px; background: #f9f9f9;">
+        <div id="slotLT" style="margin-top: 20px; text-align: center; border: 1px dashed #ccc; padding: 10px; background: #f9f9f9;">
           <p style="font-size: 12px; color: #666; margin-bottom: 5px;">スポンサーリンク</p>
           <!-- ここに忍者AdMax等のタグを貼る -->
           <div id="ad-space-left-bottom">
@@ -277,7 +291,7 @@
         </div>
 
         <!-- Amazonアソシエイト（左） -->
-        <div style="text-align:left;border:1.5px solid #d1d5db;border-radius:8px;padding:14px;background:#fff;">
+        <div id="slotLB" style="text-align:left;border:1.5px solid #d1d5db;border-radius:8px;padding:14px;background:#fff;">
           <p style="font-size:12px;color:#666;margin:0 0 8px;text-align:center;">冬のパソコン作業を快適に</p>
           <div style="font-weight:bold;color:#333;font-size:15px;margin-bottom:6px;">電気ブランケット（ひざ掛け・肩掛け兼用）</div>
           <p style="font-size:13px;color:#555;line-height:1.6;margin:0 0 10px;">手や肩が冷えると指が動きにくくなります。座ったまま温かく練習できます。3段階の温度調整、USB給電、丸洗いOK。</p>
@@ -402,7 +416,7 @@
 
 
         <!-- 忍者AdMax / nend / i-mobile 用追加枠 -->
-        <div style="margin-top: 20px; text-align: center; border: 1px dashed #ccc; padding: 10px; background: #f9f9f9;">
+        <div id="slotRT" style="margin-top: 20px; text-align: center; border: 1px dashed #ccc; padding: 10px; background: #f9f9f9;">
           <p style="font-size: 12px; color: #666; margin-bottom: 5px;">スポンサーリンク</p>
           <!-- ここに忍者AdMax等のタグを貼る -->
           <div id="ad-space-right-bottom">
@@ -411,6 +425,16 @@
             <!-- admax -->
           </div>
         </div>
+
+        <!-- Amazonアソシエイト（右）：4つ目の枠 -->
+        <div id="slotRB" style="text-align:left;margin-top:12px;border:1.5px solid #d1d5db;border-radius:8px;padding:14px;background:#fff;">
+          <p style="font-size:12px;color:#666;margin:0 0 8px;text-align:center;">冬のパソコン作業を快適に</p>
+          <div style="font-weight:bold;color:#333;font-size:15px;margin-bottom:6px;">電気ブランケット（ひざ掛け・肩掛け兼用）</div>
+          <p style="font-size:13px;color:#555;line-height:1.6;margin:0 0 10px;">手や肩が冷えると指が動きにくくなります。座ったまま温かく練習できます。3段階の温度調整、USB給電、丸洗いOK。</p>
+          <div style="text-align:center;"><a href="https://link.amazon/B083NRXLk" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;padding:8px 18px;border:1.5px solid #00796b;border-radius:6px;color:#00796b;font-weight:bold;text-decoration:none;font-size:14px;">Amazonで見る</a></div>
+          <p style="font-size:10px;color:#999;margin:8px 0 0;text-align:center;">※当サイトはAmazonアソシエイト・プログラムの参加者です</p>
+        </div>
+
       </div>
 
   </div>
@@ -428,7 +452,7 @@
 
   <script src="keyboard.js?v=42"></script>
   <script src="romaji.js?v=2"></script>
-  <script src="game.js?v=36"></script>
+  <script src="game.js?v=38"></script>
   <script src="start.js"></script>
 </body>
 </html>
