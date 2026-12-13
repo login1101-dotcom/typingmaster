@@ -238,6 +238,8 @@
     .k-red { color:#111; font-weight:700; padding:0 5px; margin:0 2px; border-radius:4px; box-shadow:0 0 0 2px #e11d48; background:#fff; }
     .k-yel { background:#ffeb3b; color:#111; font-weight:700; padding:0 5px; margin:0 2px; border-radius:4px; border:1px solid #d6c200; }
     .panel .step { font-size:16px; font-weight:700; color:#334155; margin-top:6px; }
+    .step-out { margin-left:12px; font-size:16px; font-weight:700; color:#334155; }
+    .game-wrap:has(#startPanel[style*="none"]) .step-out { visibility:hidden; }  /* ゲーム中は出さない */
   </style>
 </head>
 <body>
@@ -284,7 +286,7 @@
     <div class="gtitle"><h1>タイピングマスターNEO　〜無職から神へ〜</h1></div>
     <div class="status">
       <div class="setwrap">
-        <button type="button" id="setBtn" aria-expanded="false">⚙ 設定 <span class="arr">▼</span></button>
+        <button type="button" id="setBtn" aria-expanded="false">⚙ 設定 <span class="arr">▼</span></button><span class="step-out">① 使う指を選ぶ</span>
         <div class="setpanel" id="setPanel" hidden>
           <div class="toggles">
             <button type="button" id="tglGuide" title="次に押すキーに赤い枠を出す">ガイド：ON</button>
@@ -309,7 +311,6 @@
       <div class="timebar"><i id="bar"></i></div>
 
       <div class="panel" id="startPanel">
-        <p class="step">① レベルを選ぶ</p>
         <div class="levels" id="levels"></div>
         <div class="space" style="margin-top:6px">② スペースキーでスタート</div>
       </div>
