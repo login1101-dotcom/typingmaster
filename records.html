@@ -29,7 +29,7 @@
     .tried b { font-size:30px; font-weight:900; color:#111; margin-right:2px; }
     .levels { flex-wrap:nowrap !important; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
     .levels button { font-size:15px; font-weight:700; padding:8px 14px; border-radius:8px; border:2px solid #94a3b8; background:#fff; cursor:pointer; }
-    .levels button.on { border-color:#111; background:#111; color:#fff; }
+    .levels button.on { border-color:#2563eb; }
     .levels button { display:flex; align-items:center; gap:10px; text-align:left; padding-left:7px; padding-right:7px; width:191px; flex:0 0 191px; justify-content:space-between; }
     .levels button .fin { display:block; font-size:13px; font-weight:700; margin-top:2px; }
     .levels button .cnt { font-size:15px; font-weight:700; white-space:nowrap; }
@@ -178,7 +178,7 @@
   <script src="keyboard.js?v=36"></script>
   <script>
   (function () {
-    const LEVELS = [["syokyu", "初級1", "人差指のみ"], ["syokyu2", "初級2", "人＋中"], ["cyukyu1", "中級", "人＋中＋薬＋小少"], ["jyokyu1", "上級", "人＋中＋薬＋小"], ["programming", "プログラミング", ".txtなど"], ["eitango", "英単語", "よく使う言葉"]];
+    const LEVELS = [["syokyu", "初級1", "人差指のみ"], ["syokyu2", "初級2", "人中"], ["cyukyu1", "中級", "人中薬小少"], ["jyokyu1", "上級", "人中薬小"], ["programming", "プログラミング", ".txtなど"], ["eitango", "英単語", "よく使う言葉"]];
     const all = JSON.parse(localStorage.getItem("neoRecords") || "{}");
     const $ = id => document.getElementById(id);
     let level = new URLSearchParams(location.search).get("level") || "";
