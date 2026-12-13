@@ -74,6 +74,9 @@
     /* はじめ・おわりの画面 */
     .panel { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; background:#fff; text-align:center; padding:10px; }
     .panel h1 { font-size:30px; margin:0; color:#111; }
+    .gtitle { text-align:center; margin:0 0 6px; }
+    .gtitle h1 { font-size:26px; margin:0; color:#111; line-height:1.2; }
+    .gtitle .catch { font-size:16px; font-weight:900; color:#b45309; }
     .panel .catch { font-size:18px; font-weight:900; color:#b45309; }
     .panel p { margin:0; font-size:15px; color:#334155; line-height:1.5; }
     .panel .space { font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:6px 16px; }
@@ -272,6 +275,7 @@
 
       <div class="game-center">
   <div class="game-wrap">
+    <div class="gtitle"><h1>タイピングマスターNEO</h1><div class="catch">無職から神へ。言葉が通りすぎる前に打て</div></div>
     <div class="status">
       <div class="setwrap">
         <button type="button" id="setBtn" aria-expanded="false">⚙ 設定 <span class="arr">▼</span></button>
@@ -299,8 +303,6 @@
       <div class="timebar"><i id="bar"></i></div>
 
       <div class="panel" id="startPanel">
-        <h1>タイピングマスターNEO</h1>
-        <div class="catch">無職から神へ。言葉が通りすぎる前に打て</div>
         <p class="step">① レベルを選ぶ</p>
         <div class="levels" id="levels"></div>
         <div class="space" style="margin-top:6px">② スペースキーでスタート</div>
