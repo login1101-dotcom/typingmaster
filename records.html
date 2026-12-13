@@ -105,6 +105,12 @@
     .ads4-layout .side-ad { flex: 0 1 352px; min-width: 150px; width: auto; overflow: hidden; }
     .ads4-layout .ads4-center { flex: 0 1 auto; min-width: 0; }
     @media (max-width: 1100px) { .ads4-layout .side-ad { display: none; } }
+    /* 横はばをTopと同じに（左右の広告330px・すきま16px・まん中740px） */
+    .ads4-layout { max-width: none !important; }
+    .ads4-layout .three-col { gap: 16px !important; }
+    .ads4-layout .side-ad { flex: 0 1 330px !important; }
+    .ads4-layout .ads4-center { flex: 0 1 740px; min-width: 680px; }
+    .ads4-center > .wrap { max-width: none; padding: 0; }
   </style>
 </head>
 <body>
