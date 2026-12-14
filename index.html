@@ -306,6 +306,8 @@
     .levels button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
     .levels[data-grp="tango"] button { width:190px; justify-content:space-between; }
     .levels button .cnt { visibility:hidden; }   /* 回数は出さない（ボタンの大きさはそのまま） */
+    .levels button .cnt { display:inline-block; width:50px; text-align:right; }   /* 回数の桁がふえてもボタンの大きさが変わらないように（3けたまで） */
+    .levels button .cntL { text-align:left; }
     .levels button { justify-content:space-between; }   /* 左にも同じ空き（見えない回数）を置いて、名前をまん中に */
   </style>
 </head>

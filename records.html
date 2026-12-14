@@ -66,6 +66,8 @@
     .rbox .levels[data-grp="tango"] button { width:190px; justify-content:space-between; }
     .rbox .levels button { justify-content:space-between; }
     .rbox .levels button .cntL { visibility:hidden; }   /* 左にも回数と同じ空きを置いて、名前をまん中に */
+    .rbox .levels button .cnt { display:inline-block; width:50px; text-align:right; }   /* 回数の桁がふえてもボタンの大きさが変わらないように（3けたまで） */
+    .rbox .levels button .cntL { text-align:left; }
 
     /* 何回目を見るか */
     .pager { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:4px; }
