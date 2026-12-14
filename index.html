@@ -269,11 +269,14 @@
     /* 上の3つのボタンを、箱のタブにする（箱とのすきまなし） */
     .status { margin:6px 0 0 !important; align-items:flex-end; }
     .status .lives { align-self:center; }
-    .leftbtns { gap:4px; align-items:flex-end; }
+    .leftbtns { gap:0; align-items:flex-end; background:#dee1e6; border-radius:10px 10px 0 0; }  /* Chromeのタブのように、すきまなく並べる */
     .stage { border-top-left-radius:0; }
-    .grpBtn, #setBtn { position:relative; z-index:2; margin:0; padding:7px 16px 8px; border:2px solid #1e293b; border-bottom:none; border-radius:10px 10px 0 0; background:#e2e8f0; color:#475569; }
-    .grpBtn:hover, #setBtn:hover { background:#f1f5f9; }
-    .grpBtn.on, #setBtn[aria-expanded="true"] { background:#fff; color:#1e293b; border-color:#1e293b; margin-bottom:-2px; padding-bottom:10px; }
+    .grpBtn, #setBtn { position:relative; z-index:2; margin:0; padding:9px 18px 8px; border:none; border-radius:10px 10px 0 0; background:transparent; color:#475569; }
+    .grpBtn + .grpBtn::before, .setwrap::before { content:""; position:absolute; left:0; top:9px; bottom:8px; width:1px; background:#9aa0a6; }  /* タブの区切り線 */
+    .setwrap { position:relative; }
+    .grpBtn:hover, #setBtn:hover { background:#eceef1; }
+    .grpBtn.on, #setBtn[aria-expanded="true"] { background:#fff; color:#1e293b; border:2px solid #1e293b; border-bottom:none; padding:7px 16px 10px; margin-bottom:-2px; z-index:3; }
+    .grpBtn.on::before, .grpBtn.on + .grpBtn::before, .grpBtn.on + .setwrap::before, .setwrap:has(#setBtn[aria-expanded="true"])::before { display:none; }  /* 白いタブのとなりは線を消す */
   </style>
 </head>
 <body>
