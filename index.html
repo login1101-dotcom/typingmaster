@@ -271,12 +271,18 @@
     .status .lives { align-self:center; }
     .leftbtns { gap:0; align-items:flex-end; background:#dee1e6; border-radius:10px 10px 0 0; }  /* Chromeのタブのように、すきまなく並べる */
     .stage { border-top-left-radius:0; }
-    .grpBtn, #setBtn { position:relative; z-index:2; margin:0; padding:9px 18px 8px; border:none; border-radius:10px 10px 0 0; background:transparent; color:#475569; }
+    .grpBtn, #setBtn { position:relative; z-index:2; margin:0; padding:9px 18px 8px; border:none; border-radius:10px 10px 0 0; background:transparent; color:#1e293b; }
     .grpBtn + .grpBtn::before, .setwrap::before { content:""; position:absolute; left:0; top:9px; bottom:8px; width:1px; background:#9aa0a6; }  /* タブの区切り線 */
     .setwrap { position:relative; }
     .grpBtn:hover, #setBtn:hover { background:#eceef1; }
     .grpBtn.on, #setBtn[aria-expanded="true"] { background:#fff; color:#1e293b; border:2px solid #1e293b; border-bottom:none; padding:7px 16px 10px; margin-bottom:-2px; z-index:3; }
-    .grpBtn.on::before, .grpBtn.on + .grpBtn::before, .grpBtn.on + .setwrap::before, .setwrap:has(#setBtn[aria-expanded="true"])::before { display:none; }  /* 白いタブのとなりは線を消す */
+    .grpBtn.on + .grpBtn::before, .grpBtn.on + .setwrap::before, .setwrap:has(#setBtn[aria-expanded="true"])::before { display:none; }  /* 白いタブのとなりは線を消す */
+    /* 白いタブの下の角を、Chromeのように外へなめらかに広げる */
+    .grpBtn.on::before, .grpBtn.on::after, #setBtn[aria-expanded="true"]::before, #setBtn[aria-expanded="true"]::after { content:""; display:block; position:absolute; top:auto; bottom:0; width:12px; height:12px; background:transparent; border:0 solid #1e293b; }
+    .grpBtn.on::before, #setBtn[aria-expanded="true"]::before { left:-14px; border-right-width:2px; border-bottom-width:2px; border-bottom-right-radius:10px; box-shadow:6px 6px 0 #fff; }
+    .grpBtn.on::after, #setBtn[aria-expanded="true"]::after { left:auto; right:-14px; border-left-width:2px; border-bottom-width:2px; border-bottom-left-radius:10px; box-shadow:-6px 6px 0 #fff; }
+    .leftbtns > .grpBtn:first-child.on::before { display:none; }  /* 箱の左はしのタブは、左に広げない */
+    .grpBtn.on:has(+ .setwrap #setBtn[aria-expanded="true"])::after, .grpBtn.on + .setwrap #setBtn[aria-expanded="true"]::before { display:none; }  /* 白いタブ同士がとなりのときは広げない */
   </style>
 </head>
 <body>
