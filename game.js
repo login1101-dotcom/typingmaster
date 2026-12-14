@@ -584,7 +584,7 @@
   window.addEventListener("DOMContentLoaded", async () => {
     renderToggles();
     $("setBtn").onclick = e => { e.currentTarget.blur(); if (state === "play") return; if (state === "end") { backToStart(); showSettings(true); return; } showSettings($("setPanel").hidden); };
-    document.addEventListener("click", e => { if (!e.target.isConnected || e.target.closest(".setwrap, #startPanel")) return; showSettings(false); });
+    document.addEventListener("click", e => { if (!e.target.isConnected || e.target.closest(".setwrap, #startPanel, .grpBtn")) return; showSettings(false); });
     $("tglSound").onclick = e => { soundOn = !soundOn; localStorage.setItem("scoutGameSound", soundOn ? "1" : "0"); renderToggles(); e.currentTarget.blur(); };
     $("tglGuide").onclick = e => {
       guideOn = !guideOn; localStorage.setItem("scoutGameGuide", guideOn ? "1" : "0"); renderToggles(); e.currentTarget.blur();
