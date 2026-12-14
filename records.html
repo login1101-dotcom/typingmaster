@@ -304,6 +304,8 @@
     const lastOf = g => { const v = localStorage.getItem("neoRec_" + g); if (okLv(v) && grpOfLv(v) === g) return v;
       const m = LEVELS.filter(l => grpOfLv(l[0]) === g); return (m.find(l => (all[l[0]] || []).length) || m[0])[0]; };
     let level = new URLSearchParams(location.search).get("level") || "";
+    // トップで遊んだあとに開いたときは、最後に遊んだレベルを出す（このページで選び直したほうが新しければ、そちら）
+    if (!okLv(level)) { try { const lp = JSON.parse(localStorage.getItem("neoLastPlayed") || "null"); if (lp && okLv(lp.lv) && lp.t > Number(localStorage.getItem("neoRecPickAt") || 0)) level = lp.lv; } catch (e) {} }
     if (!okLv(level)) { const g = localStorage.getItem("neoRecTab"); level = (g === "yubi" || g === "tango") ? lastOf(g) : (LEVELS.find(l => (all[l[0]] || []).length) || LEVELS[0])[0]; }
     window.rGrp = grpOfLv(level);
     const remember = () => { try { localStorage.setItem("neoRec_" + grpOfLv(level), level); localStorage.setItem("neoRecTab", grpOfLv(level)); } catch (e) {} };
@@ -420,7 +422,7 @@
         t.classList.toggle("on", t.dataset.grp === window.rGrp);
         t.onclick = () => {   // タブを切りかえたら、そのタブで前に選んでいたボタンにもどし、下の記録もそれに切りかえる
           if (t.dataset.grp === window.rGrp) return;
-          stop(); window.rGrp = t.dataset.grp; level = lastOf(window.rGrp); history.replaceState(null, "", "?level=" + level);
+          stop(); try { localStorage.setItem("neoRecPickAt", Date.now()); } catch (e) {} window.rGrp = t.dataset.grp; level = lastOf(window.rGrp); history.replaceState(null, "", "?level=" + level);
           idx = Math.max(0, list().length - 1); renderLevels(); show();
         };
       });
@@ -429,7 +431,7 @@
       $("levels").dataset.grp = window.rGrp;
       $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => ROW[id] === r).map(btn).join("")}</div>`).join("");
       $("levels").querySelectorAll("button").forEach(b => b.onclick = () => {
-        stop(); level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
+        stop(); try { localStorage.setItem("neoRecPickAt", Date.now()); } catch (e) {} level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
         idx = Math.max(0, list().length - 1); renderLevels(); show();
       });
     }

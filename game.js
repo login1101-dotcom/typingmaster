@@ -351,6 +351,7 @@
       keys: keys,
       practice: practice ? practice.join(",") : undefined
     });
+    try { localStorage.setItem("neoLastPlayed", JSON.stringify({ lv: level, t: Date.now() })); } catch (e) {}   // 成長記録を開いたとき、最後に遊んだレベルを出すため
     try { localStorage.setItem("neoRecords", JSON.stringify(all)); } catch (e) { /* いっぱいのときは保存しない（ゲームは止めない） */ }
   }
 
