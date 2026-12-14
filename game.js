@@ -527,7 +527,9 @@
     document.querySelectorAll(".grpBtn[data-grp]").forEach(b => b.classList.toggle("on", !settingsOpen && b.dataset.grp === grp));
     // 3段に分けて並べる（使う指：初級／中級／上級、使う単語：日本語／英語／プログラミング・記号）
     const ROW = { syokyu: 0, syokyu2: 0, cyukyu1: 1, jyokyu1: 2, nihongo: 0, bunsho: 0, eitango: 1, eibun: 1, programming: 2, kigou: 2 };
-    const btn = ([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}</button>`;
+    // 成長記録（案B）と同じ：ボタンの中に挑戦した回数
+    let recs = {}; try { recs = JSON.parse(localStorage.getItem("neoRecords") || "{}"); } catch (e) {}
+    const btn = ([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}<span class="cnt"><b>${(recs[id] || []).length}</b>回</span></button>`;
     const mine = LEVELS.filter(([id]) => grpOf(id) === grp);
     $("levels").dataset.grp = grp;
     $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => (ROW[id] ?? 0) === r).map(btn).join("")}</div>`).join("");
