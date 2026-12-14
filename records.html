@@ -80,6 +80,7 @@
     /* 回を切りかえても文字が動かないように、5つの場所の幅を決めておく */
     .info { display:grid; align-items:center; grid-template-columns: repeat(5, 1fr); font-size:15px; color:#334155; font-weight:700; margin-top:6px; font-variant-numeric: tabular-nums; }
     .info span { text-align:center; white-space:nowrap; line-height:30px; }
+    .info { min-height:32px; }   /* 記録がないときも同じ高さ（下がずれないように） */
     /* 数字のけた数が変わっても、文字の位置が動かないように数字の幅を決めておく */
     /* 言葉と数字のすき間はどれも6px。数字の場所の幅は決めておくので、言葉と数字の書き始めは動かない */
     .info i.val { font-style:normal; display:inline-block; margin-left:6px; text-align:left; }
@@ -395,12 +396,18 @@
         chart("speedBody", L.map(r => r.speed), " キー/秒", "#2563eb", 0, SPEED_REF);
         chart("accBody", L.map(r => r.acc), " %", "#00796b", 100, ACC_REF);
       }
-      $("viewer").style.display = has ? "" : "none";
-      $("kbCard").style.display = has ? "" : "none";
-      $("empty").style.display = has ? "none" : "";
+      // 記録がないレベルでも、見返す箱とキーボードは同じ場所に出したまま（ボタンを押しても下がずれないように）
+      $("viewer").style.display = "";
+      $("kbCard").style.display = "";
+      $("empty").style.display = "none";
+      $("play").disabled = !has; $("slider").disabled = !has;
       if (!has) {
-        const lv = LEVELS.find(l => l[0] === level), name = lv[1] + " " + lv[2];
-        $("empty").innerHTML = `「${name}」の記録は、まだありません。<br>遊ぶと、1回ごとにここにたまっていきます。<br><a href="/?level=${level}">遊びに行く</a>`;
+        const lv = LEVELS.find(l => l[0] === level), name = (lv[1] + " " + lv[2]).trim();
+        $("now").innerHTML = `0回目 <small>／ 全0回</small>`;
+        $("slider").max = 1; $("slider").value = 1;
+        $("prev").disabled = true; $("next").disabled = true;
+        $("info").innerHTML = `<span style="grid-column:1 / -1">「${name}」の記録は、まだありません。　<a href="/?level=${level}">遊びに行く</a></span>`;
+        paint({});
         return;
       }
       idx = Math.min(Math.max(idx, 0), L.length - 1);
