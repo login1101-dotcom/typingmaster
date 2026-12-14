@@ -439,8 +439,8 @@
       });
     });
     $("missLegend").innerHTML = weak.length
-      ? `数字＝まちがえた回数/打った回数　色＝まちがえた回数：<span><i style="background:#fed7aa"></i>1回</span><span><i style="background:#fb923c"></i>2回</span><span><i style="background:#dc2626"></i>3回以上</span>`
-      : "数字＝まちがえた回数/打った回数　まちがえたキーはありません！";
+      ? `数字＝まちがえた回数 / 打った回数　色＝まちがえた回数：<span><i style="background:#fed7aa"></i>1回</span><span><i style="background:#fb923c"></i>2回</span><span><i style="background:#dc2626"></i>3回以上</span>`
+      : "数字＝まちがえた回数 / 打った回数　まちがえたキーはありません！";
     $("missLegend").style.display = "flex";
   }
 
