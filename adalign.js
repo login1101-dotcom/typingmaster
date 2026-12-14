@@ -43,7 +43,7 @@
         const base = parseFloat(getComputedStyle(first).marginTop) || 0;
         const diff = target.getBoundingClientRect().top - first.getBoundingClientRect().top;
         if (Math.abs(diff) > 300) return;  // 広告が下に回っている（せまい画面）ときは何もしない
-        first.style.marginTop = (base + diff) + "px";
+        first.style.marginTop = Math.round(base + diff) + "px";   // 小数を切って、ページによる 1px のずれをなくす
       });
     });
   }

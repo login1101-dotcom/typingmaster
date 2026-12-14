@@ -256,3 +256,6 @@ h1.pagetitle:not(.three-col h1.pagetitle) { margin-top:5px !important; }
 /* 広告の上はしを、読み込みの最初から箱の上はし（名前31px＋すきま3px＝34px下）に置く（あとから動かない） */
 .three-col:has(h1.pagetitle) > .side-ad > :first-child,
 .game-three > .side-ad > :first-child { margin-top:34px !important; }
+
+/* 広告どうしのすきまを全ページで同じに（ページを移っても2つ目の広告が動かないように） */
+.side-ad > * + * { margin-top:12px !important; }
