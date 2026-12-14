@@ -117,7 +117,9 @@
     .pager .play { width:auto; padding:0 14px; font-size:15px; white-space:nowrap; }
     .pager { gap:8px; }
     .pager .now { min-width:150px; }
-    input[type=range] { width:100%; margin:8px 0 6px; }   /* キーボードのすぐ下の進みぐあいのバー */
+    input[type=range] { width:100%; margin:8px 0 6px; }
+    #slider { display:none; }   /* 進みぐあいのバーは出さない */
+    #viewer { margin-top:5px; }   /* キーボードのすぐ下に「記録を連続で見返す」 */
     /* 回を切りかえても文字が動かないように、5つの場所の幅を決めておく */
     .info { display:grid; align-items:center; grid-template-columns: repeat(5, 1fr); font-size:15px; color:#334155; font-weight:700; margin-top:6px; font-variant-numeric: tabular-nums; }
     .info span { text-align:center; white-space:nowrap; line-height:30px; }
@@ -217,7 +219,7 @@
     <div class="card" id="kbCard">
       <div class="legend"><span id="lgName">まちがえた回数：</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span><span class="lghint">キーを押すと、くわしい数が出ます</span></div>
       <div id="keyboardBox"></div>
-      <input type="range" id="slider" min="1" max="1" value="1">
+      <input type="range" id="slider" min="1" max="1" value="1" hidden>
       <div class="keydetail" id="keyDetail">キーを押すと、そのキーのくわしい数が出ます。</div>
 
     <div id="viewer">
