@@ -246,10 +246,6 @@
 
     /* 設定：ボタン1つにまとめ、押すと箱が開く */
     .setwrap { position:relative; }
-    #setBtn { font-size:15px; font-weight:700; padding:5px 14px; border-radius:10px; border:2px solid #94a3b8; background:#fff; color:#334155; cursor:pointer; font-family:inherit; }
-    #setBtn:hover { background:#f1f5f9; }
-    #setBtn .arr { font-size:11px; }
-    #setBtn[aria-expanded="true"] { border-color:#2563eb; color:#2563eb; }
     .setpanel { align-self:stretch; margin-top:10px; background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; align-items:center; gap:10px; }  /* 箱の中、スタートの下に出す */
     .setpanel .setnote { text-align:center; }
     .setpanel[hidden] { display:none; }
@@ -269,7 +265,9 @@
     /* 上の3つのボタンを、箱のタブにする（箱とのすきまなし） */
     .status { margin:6px 0 0 !important; align-items:flex-end; }
     .status .lives { align-self:center; }
-    .rightbtns { display:flex; align-items:center; gap:12px; align-self:center; }  /* 設定ボタンと♥（タブとは別） */
+    .rightbtns { display:flex; align-items:center; gap:12px; align-self:center; }
+    #startPanel.setmode > .levels, #startPanel.setmode > .space { display:none; }  /* 設定タブのときは、箱の中は設定だけ */
+    #startPanel.setmode .setpanel { margin-top:0; border:none; }
     .leftbtns { gap:0; align-items:flex-end; background:#dee1e6; border-radius:10px 10px 0 0; }  /* Chromeのタブのように、すきまなく並べる */
     .stage { border-top-left-radius:0; }
     .grpBtn { position:relative; z-index:2; margin:0; padding:9px 18px 8px; border:none; border-radius:10px 10px 0 0; background:transparent; color:#1e293b; }
@@ -322,11 +320,9 @@
       <div class="leftbtns">
       <button type="button" class="grpBtn" data-grp="yubi">使う指を決めて練習</button>
       <button type="button" class="grpBtn" data-grp="tango">使う単語を決めて練習</button>
+      <button type="button" class="grpBtn" id="setBtn" aria-selected="false">⚙ 設定</button>
       </div>
       <div class="rightbtns">
-      <div class="setwrap">
-        <button type="button" id="setBtn" aria-expanded="false">⚙ 設定 <span class="arr">▼</span></button>
-      </div>
       <div class="lives" id="lives" title="押すとライフをへらせます（1〜3）">♥♥♥</div>
       </div>
     </div>
@@ -455,7 +451,7 @@
 
   <script src="keyboard.js?v=42"></script>
   <script src="romaji.js?v=2"></script>
-  <script src="game.js?v=48"></script>
+  <script src="game.js?v=49"></script>
   <script src="start.js"></script>
 </body>
 </html>

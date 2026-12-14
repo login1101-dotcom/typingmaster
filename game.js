@@ -511,9 +511,10 @@
   const TANGO = ["programming", "eitango", "nihongo", "bunsho", "kigou"];
   const grpOf = lv => TANGO.includes(lv) ? "tango" : "yubi";
   let grp = grpOf(level);
-  document.querySelectorAll(".grpBtn").forEach(b => b.onclick = async () => {
+  document.querySelectorAll(".grpBtn[data-grp]").forEach(b => b.onclick = async () => {
     b.blur(); if (state === "play") return;
     if (state === "end") backToStart();   // 結果画面から押したら、スタートの箱にもどす
+    showSettings(false);                  // 設定タブから、練習のタブにもどる
     grp = b.dataset.grp;
     if (grpOf(level) !== grp) {   // ちがう組に切りかえたら、その組の最初のレベルにする
       level = LEVELS.find(l => grpOf(l[0]) === grp)[0]; history.replaceState(null, "", "?level=" + level);
@@ -522,7 +523,7 @@
     renderLevels();
   });
   function renderLevels() {
-    document.querySelectorAll(".grpBtn").forEach(b => b.classList.toggle("on", b.dataset.grp === grp));
+    document.querySelectorAll(".grpBtn[data-grp]").forEach(b => b.classList.toggle("on", !settingsOpen && b.dataset.grp === grp));
     $("levels").innerHTML = LEVELS.filter(([id]) => grpOf(id) === grp).map(([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}</button>`).join("");
     $("levels").querySelectorAll("button").forEach(b => b.onclick = async () => {
       level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
@@ -576,15 +577,19 @@
   }
 
   // 設定の箱：ボタンで開け閉め、外を押すと閉じる、ゲーム中は開かない
+  // 設定タブ：選ぶと、箱の中は設定だけになる（レベルとスタートの案内はかくす）
+  let settingsOpen = false;
   function showSettings(open) {
     const p = $("setPanel"), b = $("setBtn"); if (!p || !b) return;
-    p.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
+    settingsOpen = !!open;
+    p.hidden = !open; b.classList.toggle("on", settingsOpen); b.setAttribute("aria-selected", settingsOpen ? "true" : "false");
+    $("startPanel").classList.toggle("setmode", settingsOpen);
+    document.querySelectorAll(".grpBtn[data-grp]").forEach(x => x.classList.toggle("on", !settingsOpen && x.dataset.grp === grp));
   }
 
   window.addEventListener("DOMContentLoaded", async () => {
     renderToggles();
-    $("setBtn").onclick = e => { e.currentTarget.blur(); if (state === "play") return; if (state === "end") { backToStart(); showSettings(true); return; } showSettings($("setPanel").hidden); };
-    document.addEventListener("click", e => { if (!e.target.isConnected || e.target.closest(".setwrap, #startPanel, .grpBtn")) return; showSettings(false); });
+    $("setBtn").onclick = e => { e.currentTarget.blur(); if (state === "play") return; if (state === "end") backToStart(); showSettings(true); };
     $("tglSound").onclick = e => { soundOn = !soundOn; localStorage.setItem("scoutGameSound", soundOn ? "1" : "0"); renderToggles(); e.currentTarget.blur(); };
     $("tglGuide").onclick = e => {
       guideOn = !guideOn; localStorage.setItem("scoutGameGuide", guideOn ? "1" : "0"); renderToggles(); e.currentTarget.blur();
