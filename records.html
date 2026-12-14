@@ -80,14 +80,15 @@
     .rbox .vbtn:hover { background:#f1f5f9; }
     .rbox .vbtn.on { background:#111; color:#fff; }
     .vbox { margin-top:12px; border:2px solid #1e293b; border-radius:12px; background:#fff; padding:6px; margin-bottom:5px; }
-    .vbox > .card { margin-bottom:6px; }
+    .vbox > .card { margin-bottom:5px; }
     .vbox > .card:last-child { margin-bottom:0; }
-    #kbCard { padding-bottom:6px; padding-top:1px; }   /* 色の目安の上下を同じ10に（外の枠2＋余白6＋線1＋1） */   /* 「記録を連続で見返す」を上へ寄せる */
+    #kbCard { position:relative; padding-bottom:9px; padding-top:1px; }   /* キーボードの下10（余白9＋線1） */   /* 色の目安の上下を同じ10に（外の枠2＋余白6＋線1＋1） */   /* 「記録を連続で見返す」を上へ寄せる */
     #totalBtn.on { background:#2563eb; border-color:#2563eb; color:#fff; }
     #keyboardBox .key { cursor:pointer; }
     #keyboardBox .key.sel { outline:3px solid #2563eb; outline-offset:1px; }
-    .keydetail { margin-top:6px; text-align:center; font-size:14px; font-weight:700; color:#334155; line-height:1.5; height:45px; overflow:hidden; white-space:nowrap; }   /* 2行ぶんで固定（下が動かないように） */
-    .keydetail b { font-size:16px; color:#111; margin:0 2px; }
+    .keydetail { position:absolute; z-index:5; display:none; text-align:left; font-size:13px; font-weight:700; color:#334155; line-height:1.6; white-space:nowrap; background:#fff; border:2px solid #1e293b; border-radius:8px; padding:6px 12px; box-shadow:0 4px 14px rgba(0,0,0,.18); }   /* キーを押すと、そのキーの上に小さく出る（下の並びは動かない） */
+    .keydetail b { font-size:15px; color:#111; margin:0 2px; }
+    .legend .lghint { font-size:12px; color:#64748b; }
     .keydetail > div { overflow:hidden; text-overflow:ellipsis; }
     .keydetail .kname { display:inline-block; min-width:30px; padding:0 6px; border:2px solid #111; border-radius:6px; margin-right:6px; }
     table.kt { width:100%; border-collapse:collapse; font-size:14px; }
@@ -136,7 +137,7 @@
     #keyboardBox .key.m2 { background:#fb923c !important; }
     #keyboardBox .key.m3 { background:#dc2626 !important; color:#fff; }
     #keyboardBox .key .mc { position:absolute; right:2px; top:0; font-size:11px; font-weight:900; }
-    .legend { margin:0 0 10px; display:flex; justify-content:center; align-items:center; gap:14px; font-size:14px; font-weight:700; color:#334155; }
+    .legend { margin:0 0 5px; display:flex; justify-content:center; align-items:center; gap:14px; font-size:14px; font-weight:700; color:#334155; }
     .legend .grad { display:inline-block; width:220px; height:16px; border:1px solid #ccc; border-radius:3px; }
     .legend i { display:inline-block; width:16px; height:16px; border:1px solid #ccc; border-radius:3px; vertical-align:-3px; margin-right:4px; }
     .empty { text-align:center; font-size:17px; color:#334155; padding:30px 10px; line-height:1.8; }
@@ -214,7 +215,7 @@
     </div>
     <div class="vbox" id="viewKb">
     <div class="card" id="kbCard">
-      <div class="legend"><span id="lgName">まちがえた回数：</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span></div>
+      <div class="legend"><span id="lgName">まちがえた回数：</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span><span class="lghint">キーを押すと、くわしい数が出ます</span></div>
       <div id="keyboardBox"></div>
       <div class="keydetail" id="keyDetail">キーを押すと、そのキーのくわしい数が出ます。</div>
     </div>
@@ -500,7 +501,7 @@
     function renderKeyDetail() {
       document.querySelectorAll("#keyboardBox .key.sel").forEach(k => k.classList.remove("sel"));
       const el = $("keyDetail");
-      if (!selKey) { el.innerHTML = list().length ? "キーを押すと、そのキーのくわしい数が出ます。" : ""; return; }
+      if (!selKey) { el.innerHTML = ""; el.style.display = "none"; return; }
       document.querySelectorAll(`#keyboardBox .key[data-key="${selKey}"]`).forEach(k => k.classList.add("sel"));
       const L = list(), recs = mode === "total" ? keyRecs() : (L[idx] && L[idx].keys ? [L[idx]] : []);
       const where = mode === "total" ? `通算（${recs.length}回分）` : `${idx + 1}回目`;
@@ -511,6 +512,21 @@
       el.innerHTML = `<div><span class="kname">${selKey}</span>${where}：出た<b>${v.req}</b> ／ 1回で打てた<b>${v.first}</b> ／ まちがえてから打てた<b>${v.after}</b> ／ 打てなかった<b>${v.timeout}</b></div>` +
         `<div>まちがえた割合<b>${Math.round(rateOf(v))}</b>%　まちがえて押したキー：${wl ? `<b>${wl}</b>` : "なし"}</div>`;
     }
+
+    // くわしい数を、押したキーのすぐ上に出す（はみ出すときは下）
+    function placeDetail() {
+      const el = $("keyDetail");
+      if (!selKey || !el.innerHTML) { el.style.display = "none"; return; }
+      const key = document.querySelector(`#keyboardBox .key[data-key="${selKey}"]`);
+      el.style.display = "block";
+      if (!key) return;
+      const card = $("kbCard").getBoundingClientRect(), kr = key.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+      let top = kr.top - card.top - h - 6; if (top < 0) top = kr.bottom - card.top + 6;
+      const left = Math.max(4, Math.min(card.width - w - 4, kr.left - card.left + kr.width / 2 - w / 2));
+      el.style.top = top + "px"; el.style.left = left + "px";
+    }
+    const _renderKeyDetail = renderKeyDetail;
+    renderKeyDetail = function () { _renderKeyDetail(); placeDetail(); };
 
     /* ---------- 数値データで確認 ---------- */
     let showAllKeys = false;
