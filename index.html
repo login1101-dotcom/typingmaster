@@ -265,6 +265,15 @@
     .grpBtn:hover { background:#f1f5f9; }
     .grpBtn.on { border-color:#2563eb; background:#2563eb; color:#fff; }
     .game-wrap:has(#startPanel[style*="none"]):has(#endPanel[style*="none"]) .grpBtn { visibility:hidden; }  /* ゲーム中だけ出さない（結果画面では出す） */
+
+    /* 上の3つのボタンを、箱のタブにする（箱とのすきまなし） */
+    .status { margin:6px 0 0 !important; align-items:flex-end; }
+    .status .lives { align-self:center; }
+    .leftbtns { gap:4px; align-items:flex-end; }
+    .stage { border-top-left-radius:0; }
+    .grpBtn, #setBtn { position:relative; z-index:2; margin:0; padding:7px 16px 8px; border:2px solid #1e293b; border-bottom:none; border-radius:10px 10px 0 0; background:#e2e8f0; color:#475569; }
+    .grpBtn:hover, #setBtn:hover { background:#f1f5f9; }
+    .grpBtn.on, #setBtn[aria-expanded="true"] { background:#fff; color:#1e293b; border-color:#1e293b; margin-bottom:-2px; padding-bottom:10px; }
   </style>
 </head>
 <body>
