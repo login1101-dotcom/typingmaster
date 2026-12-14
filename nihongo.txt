@@ -1,0 +1,30 @@
+電話,de n wa
+会議,ka i gi
+資料,shi ryo u
+確認,ka ku ni n
+連絡,re n ra ku
+予定,yo te i
+返信,he n shi n
+お願い,o ne ga i
+ありがとう,a ri ga to u
+大丈夫,da i jo u bu
+今日,kyo u
+明日,a shi ta
+天気,te n ki
+時間,ji ka n
+会社,ka i sha
+仕事,shi go to
+学校,ga kko u
+友達,to mo da chi
+家族,ka zo ku
+映画,e i ga
+音楽,o n ga ku
+料理,ryo u ri
+旅行,ryo ko u
+写真,sha shi n
+練習,re n shu u
+毎日,ma i ni chi
+新聞,shi n bu n
+病院,byo u i n
+買い物,ka i mo no
+コーヒー,ko - hi -

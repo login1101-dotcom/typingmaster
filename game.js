@@ -28,14 +28,15 @@
   const LEVELS = [
     ["syokyu", "初級1 人差指のみ"], ["syokyu2", "初級2 人差指＋中指"],
     ["cyukyu1", "中級 人差指＋中指＋薬指（＋小指少）"], ["jyokyu1", "上級 全ての指"],
-    ["programming", "プログラミング .txtなど"], ["eitango", "英単語 よく使う言葉"]
+    ["programming", "プログラミング .txtなど"], ["eitango", "英単語 よく使う言葉"],
+    ["nihongo", "日本語単語 よく使う言葉"], ["bunsho", "日本語文章 短い文"], ["kigou", "記号を多め 、。「」！？"]
   ];
   const NEED = 3;      // 何回続けて打てたら肩書きが上がるか
   const LIVES = 3;   // ライフの最大
   // ライフの数（1〜3）と、1語の時間の倍率（0.5〜2.0）は、遊ぶ人が決められる
   let maxLives = Math.min(3, Math.max(1, Number(localStorage.getItem("scoutGameLives")) || 3));
   // スピード＝「神」になるときに必要な速さ（かな文字/分）。レベルごとにおすすめがあり、自分で変えられる
-  const SPEED_DEF = { syokyu: 50, syokyu2: 50, cyukyu1: 50, jyokyu1: 50, programming: 50, eitango: 50 };
+  const SPEED_DEF = { syokyu: 50, syokyu2: 50, cyukyu1: 50, jyokyu1: 50, programming: 50, eitango: 50, nihongo: 50, bunsho: 50, kigou: 50 };
   let cpm = 90;
   // ゲーム全体の時間（秒）。0 = なし（神になるか♥がなくなるまで）
   const savedTime = localStorage.getItem("scoutGameTime");   // 最初は1分
@@ -189,7 +190,7 @@
     // 次に押すキー：枠に色（押したキーの黄色は今まで通り keyboard.js が光らせる）
     document.querySelectorAll("#keyboardBox .key.next").forEach(k => k.classList.remove("next"));
     const nk = matcher.isDone() ? "" : matcher.nextKey();
-    if (nk && guideOn) document.querySelectorAll(`#keyboardBox .key[data-key="${nk.toUpperCase()}"]`).forEach(k => k.classList.add("next"));
+    if (nk && guideOn) document.querySelectorAll(`#keyboardBox .key[data-key="${cap(nk)}"]`).forEach(k => k.classList.add("next"));
   }
 
   function nextWord() {
@@ -470,11 +471,11 @@
     prev = null;
     const target = matcher.nextKey();
     if (matcher.press(key)) {
-      typed += key; okKeys++; hitMap[key.toUpperCase()] = (hitMap[key.toUpperCase()] || 0) + 1; SND.key(); maxCombo = Math.max(maxCombo, combo);
+      typed += key; okKeys++; hitMap[cap(key)] = (hitMap[cap(key)] || 0) + 1; SND.key(); maxCombo = Math.max(maxCombo, combo);
       if (matcher.isDone()) { cancelAnimationFrame(raf); wordClear(); }
       else renderWord();
     } else {
-      streak = 0; wordRun = 0; missKeys++; if (target) { missMap[target.toUpperCase()] = (missMap[target.toUpperCase()] || 0) + 1; hitMap[target.toUpperCase()] = (hitMap[target.toUpperCase()] || 0) + 1; }
+      streak = 0; wordRun = 0; missKeys++; if (target) { missMap[cap(target)] = (missMap[cap(target)] || 0) + 1; hitMap[cap(target)] = (hitMap[cap(target)] || 0) + 1; }
       SND.miss(); SND.resetCombo();
       const s = $("stage"); s.classList.remove("miss"); void s.offsetWidth; s.classList.add("miss");
     }
@@ -493,16 +494,21 @@
   /* ---------- 準備 ---------- */
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
+  // Shiftで打つ記号は、キーボードのもとのキーで数える・光らせる（！→1、？→/ など）
+  const SHIFT_BASE = { "!": "1", "\"": "2", "#": "3", "$": "4", "%": "5", "&": "6", "'": "7", "(": "8", ")": "9", "=": "-", "?": "/", "<": ",", ">": ".", "+": ";", "*": ":" };
+  const cap = k => { const u = String(k).toUpperCase(); return SHIFT_BASE[u] || u; };
+
   async function loadWords() {
     try {
       const res = await fetch(`${level}.txt`);
       const text = await res.text();
-      words = text.trim().split("\n").map(l => { const [h, r] = l.split(","); return { hira: (h || "").trim(), roma: (r || "").trim() }; }).filter(w => w.hira && w.roma);
+      words = text.trim().split("\n").map(l => { const i = l.indexOf(","); const h = i < 0 ? l : l.slice(0, i), r = i < 0 ? "" : l.slice(i + 1);   // ローマ字に「,」（、）が入っていてもよいように、最初の「,」で分ける
+        return { hira: (h || "").trim(), roma: (r || "").trim() }; }).filter(w => w.hira && w.roma);
     } catch (e) { words = [{ hira: "ふゆ", roma: "fu yu" }]; }
   }
 
   // ①使う指で練習（初級〜上級）／②使う単語で練習（プログラミング・英単語）
-  const TANGO = ["programming", "eitango"];
+  const TANGO = ["programming", "eitango", "nihongo", "bunsho", "kigou"];
   const grpOf = lv => TANGO.includes(lv) ? "tango" : "yubi";
   let grp = grpOf(level);
   document.querySelectorAll(".grpBtn").forEach(b => b.onclick = async () => {
