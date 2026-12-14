@@ -64,6 +64,8 @@
     .rbox .levels button .cnt b { font-size:18px; font-weight:900; margin-right:1px; }
     .rbox .levels button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
     .rbox .levels[data-grp="tango"] button { width:190px; justify-content:space-between; }
+    .rbox .levels button { justify-content:space-between; }
+    .rbox .levels button .cntL { visibility:hidden; }   /* 左にも回数と同じ空きを置いて、名前をまん中に */
 
     /* 何回目を見るか */
     .pager { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:4px; }
@@ -354,7 +356,7 @@
         t.onclick = () => { window.rGrp = t.dataset.grp; try { localStorage.setItem("neoRecTab", window.rGrp); } catch (e) {} renderLevels(); };
       });
       const mine = LEVELS.filter(([id]) => (window.rGrp === "yubi") === YUBI.includes(id));
-      const btn = ([id]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${NAME[id] || id}<span class="cnt"><b>${(all[id] || []).length}</b>回</span></button>`;
+      const btn = ([id]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="cnt cntL" aria-hidden="true"><b>${(all[id] || []).length}</b>回</span>${NAME[id] || id}<span class="cnt"><b>${(all[id] || []).length}</b>回</span></button>`;
       $("levels").dataset.grp = window.rGrp;
       $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => ROW[id] === r).map(btn).join("")}</div>`).join("");
       $("levels").querySelectorAll("button").forEach(b => b.onclick = () => {
