@@ -556,12 +556,14 @@
   }
 
   function renderToggles() {
-    $("tglSound").textContent = "音声：" + (soundOn ? "ON" : "OFF");
-    $("tglManga").textContent = "漫画：" + (mangaOn ? "ON" : "OFF");
+    // ON／OFFの部分は同じはばにして、押してもボタンの大きさが変わらないようにする
+    const st = on => `<span class="st">${on ? "ON" : "OFF"}</span>`;
+    $("tglSound").innerHTML = "音声：" + st(soundOn);
+    $("tglManga").innerHTML = "漫画：" + st(mangaOn);
     $("tglSound").classList.toggle("off", !soundOn);
     $("tglManga").classList.toggle("off", !mangaOn);
-    $("tglGuide").textContent = "キーガイドの色：" + (guideOn ? "ON" : "OFF");
-    $("tglBg").textContent = "キーボード背景の色：" + (bgOn ? "ON" : "OFF");
+    $("tglGuide").innerHTML = "キーガイドの色：" + st(guideOn);
+    $("tglBg").innerHTML = "キーボード背景の色：" + st(bgOn);
     $("tglGuide").classList.toggle("off", !guideOn);
     $("tglBg").classList.toggle("off", !bgOn);
   }
