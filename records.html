@@ -44,16 +44,26 @@
     .levels button .fin { font-size:11px; white-space:nowrap; }
     .levels button .cnt { font-size:12px; }
     .levels button .cnt b { font-size:22px; margin-right:1px; }
-    /* 案A：2段に分ける（1段目＝使う指、2段目＝使う単語）。名前の下に回数 */
-    .levels { flex-direction:column !important; gap:5px !important; }
-    .levels .lvrow { display:flex; gap:6px; align-items:stretch; }
-    .levels .rowlbl { flex:0 0 58px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#64748b; white-space:nowrap; }
-    .levels button { flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:0 !important; padding:4px 4px !important; }
-    .levels button .nm { font-size:13px; white-space:nowrap; }
-    .levels button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
-    .tried { width:66px !important; flex:0 0 66px !important; font-size:15px !important; }
-    .levels .rowlbl { flex:0 0 50px; }
-    .levels .lvrow:last-child button .nm { font-size:12px; }
+    /* 案B：トップと同じタブとボタン */
+    .rtabs { display:flex; align-items:flex-end; gap:0; background:#dee1e6; border-radius:10px 10px 0 0; width:fit-content; max-width:100%; }
+    .rtabs .rtabnote { align-self:center; font-size:12px; font-weight:700; color:#64748b; padding:0 12px; white-space:nowrap; }
+    .rtabs .grpBtn { position:relative; z-index:2; margin:0; font-size:15px; font-weight:700; padding:9px 18px 8px; border:none; border-radius:10px 10px 0 0; background:transparent; color:#1e293b; cursor:pointer; font-family:inherit; white-space:nowrap; }
+    .rtabs .grpBtn + .grpBtn::before { content:""; position:absolute; left:0; top:9px; bottom:8px; width:1px; background:#9aa0a6; }
+    .rtabs .grpBtn:hover { background:#eceef1; }
+    .rtabs .grpBtn.on { background:#fff; border:2px solid #1e293b; border-bottom:none; padding:7px 16px 10px; margin-bottom:-2px; z-index:3; }
+    .rtabs .grpBtn.on + .grpBtn::before { display:none; }
+    .rtabs .grpBtn.on::before, .rtabs .grpBtn.on::after { content:""; display:block; position:absolute; top:auto; bottom:0; width:12px; height:12px; background:transparent; border:0 solid #1e293b; }
+    .rtabs .grpBtn.on::before { left:-14px; border-right-width:2px; border-bottom-width:2px; border-bottom-right-radius:10px; box-shadow:6px 6px 0 #fff; }
+    .rtabs .grpBtn.on::after { left:auto; right:-14px; border-left-width:2px; border-bottom-width:2px; border-bottom-left-radius:10px; box-shadow:-6px 6px 0 #fff; }
+    .rtabs .grpBtn:first-child.on::before { display:none; }
+    .card.rbox { border:2px solid #1e293b; border-top-left-radius:0; padding:10px !important; display:block; }
+    .rbox .levels { display:flex; flex-direction:column !important; gap:8px !important; align-items:center; }
+    .rbox .levels .lvrow { display:flex; gap:8px; justify-content:center; }
+    .rbox .levels button { all:unset; box-sizing:border-box; display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:700; padding:6px 10px; border-radius:8px; border:2px solid #94a3b8; background:#fff; color:#111; cursor:pointer; white-space:nowrap; }
+    .rbox .levels button .cnt { font-size:13px; font-weight:700; }
+    .rbox .levels button .cnt b { font-size:18px; font-weight:900; margin-right:1px; }
+    .rbox .levels button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
+    .rbox .levels[data-grp="tango"] button { width:190px; justify-content:space-between; }
 
     /* 何回目を見るか */
     .pager { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:4px; }
@@ -153,8 +163,8 @@
   <div class="wrap">
     <h1>あなたの成長記録</h1>
 
-    <div class="card topbar" style="padding:5px;margin-bottom:5px">
-      <div class="tried">挑戦した<br>回数</div>
+    <div class="rtabs"><button type="button" class="grpBtn" data-grp="yubi">使う指を決めて練習</button><button type="button" class="grpBtn" data-grp="tango">使う単語を決めて練習</button><span class="rtabnote">ボタンの数字＝挑戦した回数</span></div>
+    <div class="card topbar rbox" style="margin-bottom:5px">
       <div class="levels" id="levels"></div>
     </div>
 
@@ -333,13 +343,20 @@
     }
 
     function renderLevels() {
-      // 案A：1段目＝使う指（4つ）、2段目＝使う単語（6つ）
+      // 案B：トップと同じタブ（使う指／使う単語）と、同じ名前・同じ並びのボタン。ボタンに挑戦した回数
+      const NAME = { syokyu: "初級1 人差し指だけを使う", syokyu2: "初級2 人差し指と中指を使う", cyukyu1: "中級 人差し指と中指と薬指を使う（小指も少し）", jyokyu1: "上級 すべての指を使う",
+        nihongo: "日本語 単語", bunsho: "日本語 文章", eitango: "英語 単語", eibun: "英語 文章", programming: "プログラミング", kigou: "記号" };
+      const ROW = { syokyu: 0, syokyu2: 0, cyukyu1: 1, jyokyu1: 2, nihongo: 0, bunsho: 0, eitango: 1, eibun: 1, programming: 2, kigou: 2 };
       const YUBI = ["syokyu", "syokyu2", "cyukyu1", "jyokyu1"];
-      const btn = ([id, name, fin]) =>
-        `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="nm">${name}${fin ? " " + fin : ""}</span><span class="cnt"><b>${(all[id] || []).length}</b>回</span></button>`;
-      $("levels").innerHTML =
-        `<div class="lvrow"><span class="rowlbl">使う指</span>${LEVELS.filter(l => YUBI.includes(l[0])).map(btn).join("")}</div>` +
-        `<div class="lvrow"><span class="rowlbl">使う単語</span>${LEVELS.filter(l => !YUBI.includes(l[0])).map(btn).join("")}</div>`;
+      if (!window.rGrp) window.rGrp = YUBI.includes(level) ? "yubi" : "tango";
+      document.querySelectorAll(".rtabs .grpBtn").forEach(t => {
+        t.classList.toggle("on", t.dataset.grp === window.rGrp);
+        t.onclick = () => { window.rGrp = t.dataset.grp; renderLevels(); };
+      });
+      const mine = LEVELS.filter(([id]) => (window.rGrp === "yubi") === YUBI.includes(id));
+      const btn = ([id]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${NAME[id] || id}<span class="cnt"><b>${(all[id] || []).length}</b>回</span></button>`;
+      $("levels").dataset.grp = window.rGrp;
+      $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => ROW[id] === r).map(btn).join("")}</div>`).join("");
       $("levels").querySelectorAll("button").forEach(b => b.onclick = () => {
         stop(); level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
         idx = Math.max(0, list().length - 1); renderLevels(); show();
