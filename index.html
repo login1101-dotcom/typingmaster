@@ -293,6 +293,10 @@
     .grpBtn.on::before { left:-14px; border-right-width:2px; border-bottom-width:2px; border-bottom-right-radius:10px; box-shadow:6px 6px 0 #fff; }
     .grpBtn.on::after { left:auto; right:-14px; border-left-width:2px; border-bottom-width:2px; border-bottom-left-radius:10px; box-shadow:-6px 6px 0 #fff; }
     .leftbtns > .grpBtn:first-child.on::before { display:none; }  /* 箱の左はしのタブは、左に広げない */
+    /* 成長記録と同じ見え方を試す：スタート画面・設定は、箱を中身の高さに。上下の余白をつめる */
+    .stage:has(#startPanel:not([style*="none"])) { height:auto; }
+    #startPanel:not([style*="none"]) { position:relative; inset:auto; padding:10px; gap:10px; justify-content:flex-start; }
+    #startPanel > .levels, #startPanel > .setpanel { margin:0; }
   </style>
 </head>
 <body>
