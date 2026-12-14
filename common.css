@@ -253,3 +253,6 @@ h1.pagetitle { text-align:center !important; font-size:26px !important; line-hei
 @media (max-width: 1100px) { .three-col:has(h1.pagetitle) > :not(.side-ad) { min-width:0 !important; } }
 /* 広告のないページでも、名前の高さをそろえる */
 h1.pagetitle:not(.three-col h1.pagetitle) { margin-top:5px !important; }
+/* 広告の上はしを、読み込みの最初から箱の上はし（名前31px＋すきま3px＝34px下）に置く（あとから動かない） */
+.three-col:has(h1.pagetitle) > .side-ad > :first-child,
+.game-three > .side-ad > :first-child { margin-top:34px !important; }
