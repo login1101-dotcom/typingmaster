@@ -305,6 +305,8 @@
     .levels button .cnt b { font-size:18px; font-weight:900; margin-right:1px; }
     .levels button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
     .levels[data-grp="tango"] button { width:190px; justify-content:space-between; }
+    .practice-note { font-size:14px; font-weight:700; color:#b45309; background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:4px 12px; }
+    #startPanel.setmode > .practice-note { display:none; }
     .levels button .cnt { visibility:hidden; }   /* 回数は出さない（ボタンの大きさはそのまま） */
     .levels button .cnt { display:inline-block; width:50px; text-align:right; }   /* 回数の桁がふえてもボタンの大きさが変わらないように（3けたまで） */
     .levels button .cntL { text-align:left; }
@@ -363,6 +365,7 @@
 
       <div class="panel" id="startPanel">
         <div class="levels" id="levels"></div>
+        <div class="practice-note" id="practiceNote" hidden></div>
         <div class="setpanel" id="setPanel" hidden>
           <div class="toggles">
             <button type="button" id="tglGuide" title="次に押すキーに赤い枠を出す">キーガイドの色：ON</button>
@@ -480,7 +483,7 @@
 
   <script src="keyboard.js?v=42"></script>
   <script src="romaji.js?v=3"></script>
-  <script src="game.js?v=60"></script>
+  <script src="game.js?v=62"></script>
   <script src="start.js"></script>
 <script src="adalign.js?v=1"></script>
 </body>

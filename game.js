@@ -49,6 +49,9 @@
   if (!LEVELS.some(l => l[0] === level)) level = "syokyu";
 
   let words = [], order = [], wi = 0;
+  // まちがえやすい組み合わせの練習（成長記録の「この組み合わせで練習する」から ?practice=Y,U で来る）
+  let practice = (new URLSearchParams(location.search).get("practice") || "").split(",").map(x => x.trim()).filter(Boolean).slice(0, 2);
+  if (!practice.length) practice = null;
   let state = "idle"; // idle / play / show / end
   let rank = 0, best = 0, streak = 0, lives = maxLives, cleared = 0;
   let shareText = "";
@@ -57,6 +60,11 @@
   // 結果画面の分析用
   let gameStart = 0, mangaMs = 0, godMs = 0;
   let okKeys = 0, missKeys = 0, missMap = {}, hitMap = {}, typeMs = 0, wordRun = 0, maxWordRun = 0, maxCombo = 0, timeouts = 0;
+  /* キーごとのくわしい数（成長記録の「キーボードで確認」「数値データで確認」で使う）
+     req＝そのキーを打つ番が来た回数、first＝1回で打てた、after＝まちがえてから打てた、timeout＝その番のまま時間切れ、
+     wrong＝その番のときにまちがえて押したキーの内訳 */
+  let keyStats = {}, pendKey = null, pendMiss = 0;
+  const ks = k => keyStats[k] || (keyStats[k] = { req: 0, first: 0, after: 0, timeout: 0, wrong: {} });
 
   const $ = id => document.getElementById(id);
 
@@ -224,6 +232,9 @@
     state = "show";
     $("word").className = "word pass";
     timeouts++; wordRun = 0;
+    if (pendKey) ks(pendKey).timeout++;
+    else if (matcher && !matcher.isDone() && matcher.nextKey()) { const st = ks(cap(matcher.nextKey())); st.req++; st.timeout++; }
+    pendKey = null; pendMiss = 0;
     SND.miss(); SND.resetCombo();
     streak = 0; lives--;
     const wasRank = rank;
@@ -321,6 +332,9 @@
     const all = JSON.parse(localStorage.getItem("neoRecords") || "{}");
     if (!all[level]) all[level] = [];
     const sec = typeMs / 1000;
+    if (pendKey) { ks(pendKey).req--; pendKey = null; }   // 打っている途中でゲームが終わったキーは数えない
+    const keys = {};
+    Object.entries(keyStats).forEach(([k, v]) => { if (v.req > 0 || Object.keys(v.wrong).length) keys[k] = v; });
     all[level].push({
       date: new Date().toISOString(),
       best: RANKS[best].t,
@@ -333,7 +347,9 @@
       lives: maxLives,
       cpm: cpm,
       time: gameSec,
-      miss: missMap
+      miss: missMap,
+      keys: keys,
+      practice: practice ? practice.join(",") : undefined
     });
     try { localStorage.setItem("neoRecords", JSON.stringify(all)); } catch (e) { /* いっぱいのときは保存しない（ゲームは止めない） */ }
   }
@@ -452,6 +468,7 @@
     order = shuffle(words.map((_, i) => i)); wi = 0;
     gameStart = performance.now(); mangaMs = 0; godMs = 0;
     okKeys = 0; missKeys = 0; missMap = {}; hitMap = {}; typeMs = 0; wordRun = 0; maxWordRun = 0; maxCombo = 0; timeouts = 0;
+    keyStats = {}; pendKey = null; pendMiss = 0;
     $("startPanel").style.display = "none"; $("endPanel").style.display = "none";
     resetSlots();
     showSettings(false);
@@ -472,11 +489,17 @@
     if (RomaMatcher.isExtraN(prev, matcher, key)) { prev = null; return; }
     prev = null;
     const target = matcher.nextKey();
+    const tk = target ? cap(target) : null;
+    if (tk && pendKey !== tk) { if (pendKey) ks(pendKey).req--; pendKey = tk; ks(tk).req++; }   // このキーの番が来た
     if (matcher.press(key)) {
+      const pk = cap(key);
+      if (pendKey) { if (pk !== pendKey) { ks(pendKey).req--; ks(pk).req++; } const st = ks(pk); if (pendMiss) st.after++; else st.first++; }   // 別の打ち方（hu など）で進んだときは、押したキーの番として数える
+      pendKey = null; pendMiss = 0;
       typed += key; okKeys++; hitMap[cap(key)] = (hitMap[cap(key)] || 0) + 1; SND.key(); maxCombo = Math.max(maxCombo, combo);
       if (matcher.isDone()) { cancelAnimationFrame(raf); wordClear(); }
       else renderWord();
     } else {
+      if (pendKey) { const w = ks(pendKey).wrong, pk = cap(key); w[pk] = (w[pk] || 0) + 1; pendMiss++; }
       streak = 0; wordRun = 0; missKeys++; if (target) { missMap[cap(target)] = (missMap[cap(target)] || 0) + 1; hitMap[cap(target)] = (hitMap[cap(target)] || 0) + 1; }
       SND.miss(); SND.resetCombo();
       const s = $("stage"); s.classList.remove("miss"); void s.offsetWidth; s.classList.add("miss");
@@ -507,6 +530,28 @@
       words = text.trim().split("\n").map(l => { const i = l.indexOf(","); const h = i < 0 ? l : l.slice(0, i), r = i < 0 ? "" : l.slice(i + 1);   // ローマ字に「,」（、）が入っていてもよいように、最初の「,」で分ける
         return { hira: (h || "").trim(), roma: (r || "").trim() }; }).filter(w => w.hira && w.roma);
     } catch (e) { words = [{ hira: "ふゆ", roma: "fu yu" }]; }
+    practiceWords = 0;
+    if (practice) {   // その組み合わせのキーが入っている言葉だけにする（両方入っている言葉が少なければ、どちらかが入っている言葉）
+      const chars = w => [...w.roma.replace(/\s+/g, "").replace(/_/g, " ")].map(c => cap(c));
+      const has = w => { const k = new Set(chars(w)); return practice.filter(p => k.has(p)).length; };
+      const hits = w => chars(w).filter(c => practice.includes(c)).length;
+      const both = words.filter(w => has(w) === practice.length);
+      // 両方入っている言葉を先に、足りなければ、その2つのキーをたくさん使う言葉で10語まで足す
+      const rest = words.filter(w => has(w) > 0 && has(w) < practice.length).sort((a, b) => hits(b) - hits(a));
+      const pick = both.length >= 10 ? both : both.concat(rest.slice(0, 10 - both.length));
+      if (pick.length >= 3) { words = pick; practiceWords = pick.length; }
+    }
+    renderPractice();
+  }
+
+  let practiceWords = 0;
+  function renderPractice() {
+    const el = $("practiceNote"); if (!el) return;
+    if (practice && practiceWords) {
+      el.hidden = false;
+      el.innerHTML = `練習中：「${practice.join("」と「")}」をまちがえやすい言葉だけ（${practiceWords}語）　<a href="#" id="practiceOff">ふつうにもどす</a>`;
+      $("practiceOff").onclick = async ev => { ev.preventDefault(); practice = null; history.replaceState(null, "", "?level=" + level); await loadWords(); };
+    } else { el.hidden = true; el.innerHTML = ""; }
   }
 
   // ①使う指で練習（初級〜上級）／②使う単語で練習（プログラミング・英単語）
@@ -520,7 +565,7 @@
     grp = b.dataset.grp;
     if (grpOf(level) !== grp) {   // ちがう組に切りかえたら、その組で前に選んでいたレベル（なければ最初）にする
       const saved = localStorage.getItem("neoTop_" + grp);
-      level = (LEVELS.some(l => l[0] === saved) && grpOf(saved) === grp) ? saved : LEVELS.find(l => grpOf(l[0]) === grp)[0]; history.replaceState(null, "", "?level=" + level);
+      level = (LEVELS.some(l => l[0] === saved) && grpOf(saved) === grp) ? saved : LEVELS.find(l => grpOf(l[0]) === grp)[0]; practice = null; history.replaceState(null, "", "?level=" + level);
       loadSpeed(); renderSpeed(); applyBg(); await loadWords();
     }
     renderLevels();
@@ -537,7 +582,7 @@
     $("levels").dataset.grp = grp;
     $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => (ROW[id] ?? 0) === r).map(btn).join("")}</div>`).join("");
     $("levels").querySelectorAll("button").forEach(b => b.onclick = async () => {
-      level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
+      level = b.dataset.lv; practice = null; history.replaceState(null, "", "?level=" + level);
       loadSpeed(); renderSpeed(); renderLevels(); applyBg(); await loadWords();
       b.blur();
     });

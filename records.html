@@ -65,7 +65,30 @@
     .rbox .levels button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
     .rbox .levels[data-grp="tango"] button { width:190px; justify-content:space-between; }
     .rbox .levels button { justify-content:space-between; }
-    .rbox .levels button .cntL { visibility:hidden; }   /* 左にも回数と同じ空きを置いて、名前をまん中に */
+    .rbox .levels button .cntL { visibility:hidden; }
+    /* キーボードで確認／数値データで確認 */
+    .vtabs { margin-top:5px; }
+    .vbox { border:2px solid #1e293b; border-radius:0 12px 12px 12px; background:#fff; padding:6px; margin-bottom:5px; }
+    .vbox > .card { margin-bottom:6px; }
+    .vbox > .card:last-child { margin-bottom:0; }
+    #totalBtn.on { background:#2563eb; border-color:#2563eb; color:#fff; }
+    #keyboardBox .key { cursor:pointer; }
+    #keyboardBox .key.sel { outline:3px solid #2563eb; outline-offset:1px; }
+    .keydetail { margin-top:10px; text-align:center; font-size:15px; font-weight:700; color:#334155; line-height:1.7; min-height:52px; }
+    .keydetail b { font-size:18px; color:#111; }
+    .keydetail .kname { display:inline-block; min-width:30px; padding:0 6px; border:2px solid #111; border-radius:6px; margin-right:6px; }
+    table.kt { width:100%; border-collapse:collapse; font-size:14px; }
+    table.kt th, table.kt td { border-bottom:1px solid #e2e8f0; padding:5px 4px; text-align:center; white-space:nowrap; }
+    table.kt th { color:#64748b; font-size:12px; }
+    table.kt td.k { font-weight:900; font-size:16px; }
+    table.kt td.rt { font-weight:900; color:#b91c1c; }
+    .morebtn { display:block; margin:8px auto 0; font-size:14px; font-weight:700; padding:4px 14px; border:2px solid #94a3b8; border-radius:8px; background:#fff; cursor:pointer; font-family:inherit; }
+    .pairs { display:flex; flex-direction:column; gap:6px; }
+    .pair { display:grid; grid-template-columns:90px 1fr 50px 150px; align-items:center; gap:8px; font-weight:700; font-size:14px; }
+    .pair .nm { text-align:right; font-size:16px; font-weight:900; }
+    .pair .bar { height:18px; background:#fca5a5; border-radius:4px; }
+    .pair .go { white-space:nowrap; font-size:13px; font-weight:700; padding:3px 8px; border:2px solid #2563eb; border-radius:8px; color:#2563eb; text-decoration:none; text-align:center; }
+    .pair .go:hover { background:#eff6ff; }   /* 左にも回数と同じ空きを置いて、名前をまん中に */
     .rbox .levels button .cnt { display:inline-block; width:50px; text-align:right; }   /* 回数の桁がふえてもボタンの大きさが変わらないように（3けたまで） */
     .rbox .levels button .cntL { text-align:left; }
 
@@ -77,7 +100,9 @@
     .pager .now small { font-size:15px; color:#64748b; font-weight:700; }
     .pager .spd { font-size:15px; font-weight:700; color:#334155; white-space:nowrap; }
     .pager .spd select { height:40px; box-sizing:border-box; font-size:18px; font-weight:900; padding:0 8px; border:2px solid #111; border-radius:8px; background:#fff; vertical-align:middle; cursor:pointer; }
-    .pager .play { width:auto; padding:0 14px; font-size:15px; }
+    .pager .play { width:auto; padding:0 14px; font-size:15px; white-space:nowrap; }
+    .pager { gap:8px; }
+    .pager .now { min-width:150px; }
     input[type=range] { width:100%; margin:12px 0 4px; }
     /* 回を切りかえても文字が動かないように、5つの場所の幅を決めておく */
     .info { display:grid; align-items:center; grid-template-columns: repeat(5, 1fr); font-size:15px; color:#334155; font-weight:700; margin-top:6px; font-variant-numeric: tabular-nums; }
@@ -174,9 +199,12 @@
       <div class="levels" id="levels"></div>
     </div>
 
+    <div class="rtabs vtabs"><button type="button" class="grpBtn" data-view="kb">キーボードで確認</button><button type="button" class="grpBtn" data-view="data">数値データで確認</button></div>
+    <div class="vbox" id="viewKb">
     <div class="card" id="viewer" style="padding-top:10px;padding-bottom:10px">
       <div class="viewer-title">記録を連続で見返す（キーボードの色がうすくなれば成長しています）</div>
       <div class="pager">
+        <button type="button" class="play" id="totalBtn">通算</button>
         <button type="button" id="prev">◀</button>
         <div class="now" id="now"></div>
         <button type="button" id="next">▶</button>
@@ -189,14 +217,24 @@
 
     <div class="card" id="kbCard">
       <div id="keyboardBox"></div>
-      <div class="legend">まちがえた回数：<span>1回</span><span class="grad" id="grad"></span><span>10回以上</span></div>
+      <div class="legend"><span id="lgName">まちがえた回数：</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span></div>
+      <div class="keydetail" id="keyDetail">キーを押すと、そのキーのくわしい数が出ます。</div>
+    </div>
     </div>
 
-    <div class="card" id="secCount">
-      <div id="countBody"></div>
-      <div class="quote" id="quote"></div>
+    <div class="vbox" id="viewData" style="display:none">
+    <div class="card" id="secTable">
+      <h2>苦手なキーの順位（まちがえた割合が高い順）</h2>
+      <div id="tableBody"></div>
     </div>
-
+    <div class="card" id="secPairs">
+      <h2>まちがえやすい組み合わせ</h2>
+      <div id="pairsBody"></div>
+    </div>
+    <div class="card chart" id="secRate">
+      <h2>まちがえた割合はどう変わったか</h2>
+      <div id="rateBody"></div>
+    </div>
     <div class="card" id="secWeak">
       <h2>何ができないか</h2>
       <div id="weakBody"></div>
@@ -215,6 +253,14 @@
     <div class="card chart" id="secAcc">
       <h2>正確さはどう変わったか</h2>
       <div id="accBody"></div>
+    </div>
+
+    </div>
+
+
+    <div class="card" id="secCount">
+      <div id="countBody"></div>
+      <div class="quote" id="quote"></div>
     </div>
 
     <div class="card empty" id="empty" style="display:none"></div>
@@ -363,7 +409,7 @@
       const ROW = { syokyu: 0, syokyu2: 0, cyukyu1: 1, jyokyu1: 2, nihongo: 0, bunsho: 0, eitango: 1, eibun: 1, programming: 2, kigou: 2 };
       const YUBI = ["syokyu", "syokyu2", "cyukyu1", "jyokyu1"];
       remember();
-      document.querySelectorAll(".rtabs .grpBtn").forEach(t => {
+      document.querySelectorAll(".rtabs:not(.vtabs) .grpBtn").forEach(t => {
         t.classList.toggle("on", t.dataset.grp === window.rGrp);
         t.onclick = () => {   // タブを切りかえたら、そのタブで前に選んでいたボタンにもどし、下の記録もそれに切りかえる
           if (t.dataset.grp === window.rGrp) return;
@@ -401,6 +447,86 @@
       });
     }
 
+    /* ---------- キーごとのくわしい数（新しい記録だけに入っている） ---------- */
+    let mode = "total";        // "total"＝通算、"one"＝1回ずつ
+    let view = localStorage.getItem("neoRecView") === "data" ? "data" : "kb";   // キーボードで確認／数値データで確認
+    let selKey = null;         // キーボードで押したキー
+    const keyRecs = () => list().filter(r => r.keys);
+    function aggKeys(recs) {
+      const A = {};
+      recs.forEach(r => Object.entries(r.keys || {}).forEach(([k, v]) => {
+        const a = A[k] || (A[k] = { req: 0, first: 0, after: 0, timeout: 0, wrong: {} });
+        a.req += v.req || 0; a.first += v.first || 0; a.after += v.after || 0; a.timeout += v.timeout || 0;
+        Object.entries(v.wrong || {}).forEach(([x, n]) => a.wrong[x] = (a.wrong[x] || 0) + n);
+      }));
+      return A;
+    }
+    const badOf = v => v.after + v.timeout;                       // 1回で打てなかった数
+    const rateOf = v => v.req ? badOf(v) / v.req * 100 : 0;          // まちがえた割合（%）
+    const rateLevel = r => Math.min(10, Math.max(1, Math.ceil(r / 3)));   // 3%ごとに1段（30%以上はいちばんこい色）
+    function setLegend(kind) {
+      if (kind === "rate") { $("lgName").textContent = "まちがえた割合："; $("lgLo").textContent = "3%"; $("lgHi").textContent = "30%以上"; }
+      else { $("lgName").textContent = "まちがえた回数："; $("lgLo").textContent = "1回"; $("lgHi").textContent = "10回以上"; }
+    }
+    // キーの色と数字（割合で）：数字は「1回で打てなかった数 / 出た回数」
+    function paintRate(A) {
+      paint({});
+      Object.entries(A).forEach(([key, v]) => {
+        if (!v.req) return;
+        const bad = badOf(v);
+        document.querySelectorAll(`#keyboardBox .key[data-key="${key}"]`).forEach(el => {
+          if (bad) { const n = rateLevel(rateOf(v)); el.style.setProperty("background", missColor(n), "important"); el.style.setProperty("color", n >= 6 ? "#fff" : "#111", "important"); }
+          const c = document.createElement("span"); c.className = "mc"; c.textContent = `${bad}/${v.req}`; el.appendChild(c);
+        });
+      });
+    }
+    function wrongList(v) {
+      return Object.entries(v.wrong || {}).sort((a, b) => b[1] - a[1]).map(([x, n]) => `${x} ${n}回`).join("、");
+    }
+    function renderKeyDetail() {
+      document.querySelectorAll("#keyboardBox .key.sel").forEach(k => k.classList.remove("sel"));
+      const el = $("keyDetail");
+      if (!selKey) { el.innerHTML = list().length ? "キーを押すと、そのキーのくわしい数が出ます。" : ""; return; }
+      document.querySelectorAll(`#keyboardBox .key[data-key="${selKey}"]`).forEach(k => k.classList.add("sel"));
+      const L = list(), recs = mode === "total" ? keyRecs() : (L[idx] && L[idx].keys ? [L[idx]] : []);
+      const where = mode === "total" ? `通算（${recs.length}回分）` : `${idx + 1}回目`;
+      if (!recs.length) { el.innerHTML = `<span class="kname">${selKey}</span>${where}：くわしい数は、これから遊んだ分から記録されます。`; return; }
+      const v = aggKeys(recs)[selKey];
+      if (!v || !v.req) { el.innerHTML = `<span class="kname">${selKey}</span>${where}：このキーを打つ番はありませんでした。`; return; }
+      const wl = wrongList(v);
+      el.innerHTML = `<span class="kname">${selKey}</span>${where}：出た <b>${v.req}</b>回 ／ 1回で打てた <b>${v.first}</b> ／ まちがえてから打てた <b>${v.after}</b> ／ 打てなかった <b>${v.timeout}</b> ／ まちがえた割合 <b>${Math.round(rateOf(v))}</b>%` +
+        `<br>まちがえて押したキー：${wl ? `<b>${wl}</b>` : "なし"}`;
+    }
+
+    /* ---------- 数値データで確認 ---------- */
+    let showAllKeys = false;
+    function renderData() {
+      const recs = keyRecs(), A = aggKeys(recs);
+      const few = recs.length && recs.length < 10 ? `<p class="note">まだ${recs.length}回分なので、目安です（10回分くらいたまると、はっきりします）。</p>` : "";
+      if (!recs.length) {
+        const msg = `<p class="note">くわしい数は、これから遊んだ分から記録されます（この機能を入れる前の記録には入っていません）。</p>`;
+        $("tableBody").innerHTML = msg; $("pairsBody").innerHTML = msg; $("rateBody").innerHTML = msg; return;
+      }
+      // 表
+      const rows = Object.entries(A).filter(([, v]) => v.req > 0).sort((a, b) => rateOf(b[1]) - rateOf(a[1]) || b[1].req - a[1].req);
+      const shown = showAllKeys ? rows : rows.slice(0, 10);
+      $("tableBody").innerHTML = few + `<table class="kt"><tr><th>順位</th><th>キー</th><th>出た</th><th>1回で打てた</th><th>まちがえてから打てた</th><th>打てなかった</th><th>まちがえた割合</th><th>よくまちがえる相手</th></tr>` +
+        shown.map(([k, v], i) => `<tr><td>${i + 1}</td><td class="k">${k}</td><td>${v.req}</td><td>${v.first}</td><td>${v.after}</td><td>${v.timeout}</td><td class="rt">${Math.round(rateOf(v))}%</td><td>${Object.entries(v.wrong).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([x, n]) => `${x}（${n}）`).join(" ") || "-"}</td></tr>`).join("") + `</table>` +
+        (rows.length > 10 ? `<button type="button" class="morebtn" id="moreKeys">${showAllKeys ? "上位10個だけ見る" : `すべて見る（${rows.length}個）`}</button>` : "");
+      if ($("moreKeys")) $("moreKeys").onclick = () => { showAllKeys = !showAllKeys; renderData(); };
+      // 組み合わせ
+      const pairs = [];
+      Object.entries(A).forEach(([k, v]) => Object.entries(v.wrong).forEach(([x, n]) => pairs.push([k, x, n])));
+      pairs.sort((a, b) => b[2] - a[2]);
+      const top = pairs.slice(0, 8), mx = top.length ? top[0][2] : 1;
+      $("pairsBody").innerHTML = top.length ? `<p class="note" style="margin:0 0 8px">「Y→U」は、Y を打つ番に U を押してしまった回数です。</p><div class="pairs">` +
+        top.map(([k, x, n]) => `<div class="pair"><span class="nm">${k} → ${x}</span><span><span class="bar" style="display:block;width:${Math.max(4, n / mx * 100)}%"></span></span><span>${n}回</span><a class="go" href="/?level=${level}&practice=${encodeURIComponent(k + "," + x)}">この2つで練習する</a></div>`).join("") + `</div>`
+        : `<p class="note">まちがえて押したキーは、まだありません。</p>`;
+      // うつりかわり
+      const vals = recs.map(r => { const a = aggKeys([r]); let req = 0, bad = 0; Object.values(a).forEach(v => { req += v.req; bad += badOf(v); }); return req ? r1(bad / req * 100) : 0; });
+      chart("rateBody", vals, " %", "#dc2626", 0, null);
+    }
+
     function show() {
       const L = list();
       const has = L.length > 0;
@@ -423,9 +549,31 @@
         $("prev").disabled = true; $("next").disabled = true;
         // 名前の長さが変わっても「の記録は、まだありません。」が動かないように、名前は決まった幅の箱に右寄せ
         $("info").innerHTML = `<span style="grid-column:1 / -1"><i class="emname">「${name}」</i>の記録は、まだありません。</span>`;
-        paint({});
+        paint({}); setLegend("count"); $("totalBtn").classList.remove("on"); renderKeyDetail();
+        if (view === "data") renderData();
         return;
       }
+      $("totalBtn").classList.toggle("on", mode === "total");
+      if (view === "data") renderData();
+      if (mode === "total") {   // 通算：このレベルの全部の回を合わせて見る
+        const recs = keyRecs();
+        $("now").innerHTML = `通算 <small>／ 全${L.length}回</small>`;
+        $("slider").max = L.length; $("slider").value = L.length;
+        $("prev").disabled = false; $("next").disabled = true;
+        if (recs.length) {
+          const A = aggKeys(recs); let req = 0, bad = 0, to = 0;
+          Object.values(A).forEach(v => { req += v.req; bad += badOf(v); to += v.timeout; });
+          $("info").innerHTML = `<span style="grid-column:1 / -1">${recs.length}回分の合計　まちがえた割合 <b>${req ? r1(bad / req * 100) : 0}</b>%（${req}キー中 ${bad}）　打てなかった <b>${to}</b>回</span>`;
+          setLegend("rate"); paintRate(A);
+        } else {
+          const sum = {}; L.forEach(r => Object.entries(r.miss || {}).forEach(([k, n]) => sum[k] = (sum[k] || 0) + n));
+          $("info").innerHTML = `<span style="grid-column:1 / -1">${L.length}回分のまちがえた回数の合計（くわしい数は、これから遊んだ分から記録されます）</span>`;
+          setLegend("count"); paint(sum);
+        }
+        renderKeyDetail();
+        return;
+      }
+      setLegend("count");
       idx = Math.min(Math.max(idx, 0), L.length - 1);
       const r = L[idx], d = new Date(r.date);
       $("now").innerHTML = `${idx + 1}回目 <small>／ 全${L.length}回</small>`;
@@ -439,12 +587,13 @@
         `<span>正確さ<i class="val" style="width:58px"><b>${r.acc}</b> %</i></span>` +
         `<span>まちがい<i class="val" style="width:58px"><b>${total}</b> 回</i></span>`;
       paint(r.miss);
+      renderKeyDetail();
     }
 
     function stop() { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶ 1回目から順に再生"; } }
     $("play").onclick = () => {
       if (timer) return stop();
-      idx = 0; show(); $("play").textContent = "■ 止める";
+      mode = "one"; idx = 0; show(); $("play").textContent = "■ 止める";
       timer = setInterval(() => { if (idx >= list().length - 1) return stop(); idx++; show(); }, Number($("spd").value) * 1000);
     };
     // 記録をファイルに保存（パソコンの「ダウンロード」に入る）
@@ -483,15 +632,27 @@
 
     $("spd").value = localStorage.getItem("neoReplaySec") || "1";
     $("spd").onchange = () => { localStorage.setItem("neoReplaySec", $("spd").value); if (timer) { stop(); } $("spd").blur(); };
-    $("prev").onclick = () => { stop(); idx--; show(); };
-    $("next").onclick = () => { stop(); idx++; show(); };
-    $("slider").oninput = e => { stop(); idx = Number(e.target.value) - 1; show(); };
+    $("prev").onclick = () => { stop(); if (mode === "total") { mode = "one"; idx = list().length - 1; } else idx--; show(); };
+    $("next").onclick = () => { stop(); mode = "one"; idx++; show(); };
+    $("slider").oninput = e => { stop(); mode = "one"; idx = Number(e.target.value) - 1; show(); };
+    $("totalBtn").onclick = () => { stop(); mode = "total"; show(); $("totalBtn").blur(); };
+    // キーボードのキーを押すと、そのキーのくわしい数
+    $("keyboardBox").addEventListener("click", e => { const k = e.target.closest(".key"); if (!k) return; selKey = selKey === k.dataset.key ? null : k.dataset.key; renderKeyDetail(); });
+    // キーボードで確認／数値データで確認
+    function renderView() {
+      document.querySelectorAll(".vtabs .grpBtn").forEach(t => t.classList.toggle("on", t.dataset.view === view));
+      $("viewKb").style.display = view === "kb" ? "" : "none";
+      $("viewData").style.display = view === "data" ? "" : "none";
+      if (view === "data") renderData();
+    }
+    document.querySelectorAll(".vtabs .grpBtn").forEach(t => t.onclick = () => { view = t.dataset.view; try { localStorage.setItem("neoRecView", view); } catch (e) {} renderView(); });
+    renderView();
     // このページは打つ場所ではないので、キーを押してもキーボードを光らせない（Cmd などが黄色く残らないように）
     ["keydown", "keyup"].forEach(t => window.addEventListener(t, e => {
       e.stopImmediatePropagation();
       if (t !== "keydown") return;
-      if (e.key === "ArrowLeft" && idx > 0) { stop(); idx--; show(); }
-      if (e.key === "ArrowRight" && idx < list().length - 1) { stop(); idx++; show(); }
+      if (e.key === "ArrowLeft" && (mode === "total" || idx > 0)) { stop(); if (mode === "total") { mode = "one"; idx = list().length - 1; } else idx--; show(); }
+      if (e.key === "ArrowRight" && mode === "one" && idx < list().length - 1) { stop(); idx++; show(); }
     }, true));
 
     window.addEventListener("DOMContentLoaded", () => {
