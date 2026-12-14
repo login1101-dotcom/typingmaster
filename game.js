@@ -432,9 +432,15 @@
         const c = document.createElement("span"); c.className = "mc"; c.textContent = n + "/" + (hitMap[k] || n); el.appendChild(c);
       });
     });
+    Object.entries(hitMap).forEach(([k, n]) => {   // まちがえなかったキーも「0/打った回数」を出す（色はつけない）
+      if (missMap[k]) return;
+      document.querySelectorAll(`#keyboardBox .key[data-key="${k}"]`).forEach(el => {
+        const c = document.createElement("span"); c.className = "mc"; c.textContent = "0/" + n; el.appendChild(c);
+      });
+    });
     $("missLegend").innerHTML = weak.length
       ? `数字＝まちがえた回数/打った回数　色＝まちがえた回数：<span><i style="background:#fed7aa"></i>1回</span><span><i style="background:#fb923c"></i>2回</span><span><i style="background:#dc2626"></i>3回以上</span>`
-      : "まちがえたキーはありません！";
+      : "数字＝まちがえた回数/打った回数　まちがえたキーはありません！";
     $("missLegend").style.display = "flex";
   }
 
