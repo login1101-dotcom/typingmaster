@@ -248,6 +248,7 @@
     .setpanel .setnote { text-align:center; }
     .setpanel[hidden] { display:none; }
     .setpanel .toggles { margin:0; }
+    .setpanel .toggles button, .setpanel #tglGuide { width:auto; padding:4px 12px; }  /* 名前が長いので、はばは文字に合わせる */
     .setrow { display:flex; gap:24px; }
     .setpanel .tscale { margin:0; }
     .setnote { margin:0; text-align:left; font-size:13px; font-weight:400; color:#475569; }
@@ -264,8 +265,15 @@
     .status { margin:6px 0 0 !important; align-items:flex-end; }
     .status .lives { align-self:center; }
     .rightbtns { display:flex; align-items:center; gap:12px; align-self:center; }
-    #startPanel.setmode > .levels, #startPanel.setmode > .space { display:none; }  /* 設定タブのときは、箱の中は設定だけ */
-    #startPanel.setmode .setpanel { margin-top:0; border:none; }
+    #startPanel.setmode > .levels { display:none; }
+    /* スタートボタンは、3つのタブとも箱のいちばん下の同じ位置。中身はその上のまん中 */
+    #startPanel { justify-content:flex-start; padding:12px 10px 14px; }
+    #startPanel > .levels, #startPanel > .setpanel { margin:auto 0; }
+    #startPanel > .startkey { flex:none; }
+    .levels { flex-direction:column; align-items:center; gap:8px; }
+    .lvrow { display:flex; gap:8px; justify-content:center; }
+    .lvrow:empty { display:none; }  /* 設定タブのときは、箱の中は設定だけ */
+    #startPanel.setmode .setpanel { margin-top:0; border:none; padding:2px 14px; gap:7px; }
     .leftbtns { gap:0; align-items:flex-end; background:#dee1e6; border-radius:10px 10px 0 0; }  /* Chromeのタブのように、すきまなく並べる */
     .stage { border-top-left-radius:0; }
     .grpBtn { position:relative; z-index:2; margin:0; padding:9px 18px 8px; border:none; border-radius:10px 10px 0 0; background:transparent; color:#1e293b; }
@@ -332,21 +340,21 @@
 
       <div class="panel" id="startPanel">
         <div class="levels" id="levels"></div>
-        <div class="space" style="margin-top:6px">② スペースキーでスタート</div>
         <div class="setpanel" id="setPanel" hidden>
           <div class="toggles">
-            <button type="button" id="tglGuide" title="次に押すキーに赤い枠を出す">ガイド：ON</button>
-            <button type="button" id="tglBg" title="使う指ごとにキーに色をつける">背景：ON</button>
+            <button type="button" id="tglGuide" title="次に押すキーに赤い枠を出す">キーガイドの色：ON</button>
+            <button type="button" id="tglBg" title="使う指ごとにキーに色をつける">キーボード背景の色：ON</button>
             <button type="button" id="tglSound" class="off">音声：OFF</button>
             <button type="button" id="tglManga" class="off">漫画：OFF</button>
           </div>
-          <p class="setnote">ガイド：次に押すキーは<span class="k-red">赤い枠</span>、押したキーは<span class="k-yel">黄色</span>に光ります</p>
+          <p class="setnote">キーガイドの色：次に押すキーは<span class="k-red">赤い枠</span>、押したキーは<span class="k-yel">黄色</span>に光ります</p>
           <div class="setrow">
             <label class="tscale" title="「神」になるときに必要な速さ（1分間に打つかな文字の数）。無職のときはこの6割から始まります"><span class="trow">1問の速さ <b><span id="speedVal">50</span>文字/分</b></span><input type="range" id="speedSel" min="30" max="300" step="10" value="90"></label>
             <label class="tscale ttime" title="ゲーム全体の制限時間。∞＝神になるか♥が尽きるまで"><span class="trow">制限時間 <b><span id="timeVal">1分</span></b></span><input type="range" id="timeSel" min="0" max="5" step="1" value="3"></label>
           </div>
           <p class="setnote">♥が尽きたら終了。♥を押すと数を減らせます</p>
         </div>
+        <div class="space startkey">② スペースキーでスタート</div>
       </div>
 
       <div class="panel end" id="endPanel" style="display:none">
@@ -449,7 +457,7 @@
 
   <script src="keyboard.js?v=42"></script>
   <script src="romaji.js?v=2"></script>
-  <script src="game.js?v=49"></script>
+  <script src="game.js?v=51"></script>
   <script src="start.js"></script>
 </body>
 </html>

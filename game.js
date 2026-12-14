@@ -524,7 +524,11 @@
   });
   function renderLevels() {
     document.querySelectorAll(".grpBtn[data-grp]").forEach(b => b.classList.toggle("on", !settingsOpen && b.dataset.grp === grp));
-    $("levels").innerHTML = LEVELS.filter(([id]) => grpOf(id) === grp).map(([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}</button>`).join("");
+    // 3段に分けて並べる（使う指：初級／中級／上級、使う単語：日本語／英語／プログラミング・記号）
+    const ROW = { syokyu: 0, syokyu2: 0, cyukyu1: 1, jyokyu1: 2, nihongo: 0, bunsho: 0, eitango: 1, programming: 2, kigou: 2 };
+    const btn = ([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}</button>`;
+    const mine = LEVELS.filter(([id]) => grpOf(id) === grp);
+    $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => (ROW[id] ?? 0) === r).map(btn).join("")}</div>`).join("");
     $("levels").querySelectorAll("button").forEach(b => b.onclick = async () => {
       level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
       loadSpeed(); renderSpeed(); renderLevels(); applyBg(); await loadWords();
@@ -556,8 +560,8 @@
     $("tglManga").textContent = "漫画：" + (mangaOn ? "ON" : "OFF");
     $("tglSound").classList.toggle("off", !soundOn);
     $("tglManga").classList.toggle("off", !mangaOn);
-    $("tglGuide").textContent = "ガイド：" + (guideOn ? "ON" : "OFF");
-    $("tglBg").textContent = "背景：" + (bgOn ? "ON" : "OFF");
+    $("tglGuide").textContent = "キーガイドの色：" + (guideOn ? "ON" : "OFF");
+    $("tglBg").textContent = "キーボード背景の色：" + (bgOn ? "ON" : "OFF");
     $("tglGuide").classList.toggle("off", !guideOn);
     $("tglBg").classList.toggle("off", !bgOn);
   }
