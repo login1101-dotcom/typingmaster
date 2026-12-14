@@ -239,3 +239,17 @@ body {
 h1.pagetitle { text-align:center !important; font-size:26px !important; line-height:1.2 !important; margin:0 0 3px !important; padding:0 !important; color:#111 !important; border:none !important; background:none !important; font-weight:bold !important; }
 /* 記事の本文を白い箱に入れる */
 .content.boxed { background:#fff; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,.1); padding:16px 24px !important; margin-top:0 !important; text-align:left; }
+
+/* ページを移ってもずれないように：名前つきページの並びをトップ・成長記録と同じにそろえる
+   （左右の広告330px・すきま16px・まん中740px、名前はメニューの下5px） */
+.index-layout:has(h1.pagetitle), .ads4-layout:has(h1.pagetitle) { max-width:none !important; width:auto !important; margin:5px auto 0 !important; padding:0 !important; }
+.three-col:has(h1.pagetitle) { gap:16px !important; margin:0 !important; justify-content:center !important; }
+.three-col:has(h1.pagetitle) > .side-ad { flex:0 1 330px !important; width:auto !important; min-width:150px !important; overflow:hidden; }
+.three-col:has(h1.pagetitle) > :not(.side-ad) { gap:0 !important; flex:0 1 740px !important; width:auto !important; min-width:680px !important; max-width:none !important; margin:0 !important; padding:0 !important; }
+.three-col:has(h1.pagetitle) > :not(.side-ad) > .content-card,
+.three-col:has(h1.pagetitle) > :not(.side-ad) > .wrap,
+.three-col:has(h1.pagetitle) > :not(.side-ad) > .content { width:auto !important; max-width:none !important; margin:0 !important; }
+.three-col:has(h1.pagetitle) > :not(.side-ad) > .wrap > .card { margin:0 !important; }
+@media (max-width: 1100px) { .three-col:has(h1.pagetitle) > :not(.side-ad) { min-width:0 !important; } }
+/* 広告のないページでも、名前の高さをそろえる */
+h1.pagetitle:not(.three-col h1.pagetitle) { margin-top:5px !important; }
