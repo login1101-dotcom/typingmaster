@@ -28,15 +28,15 @@
   const LEVELS = [
     ["syokyu", "初級1 人差し指だけを使う"], ["syokyu2", "初級2 人差し指と中指を使う"],
     ["cyukyu1", "中級 人差し指と中指と薬指を使う（小指も少し）"], ["jyokyu1", "上級 すべての指を使う"],
-    ["programming", "プログラミング .txtなど"], ["eitango", "英単語 よく使う言葉"],
-    ["nihongo", "日本語単語 よく使う言葉"], ["bunsho", "日本語文章 短い文"], ["kigou", "記号を多め 、。「」！？"]
+    ["nihongo", "日本語 単語"], ["bunsho", "日本語 文章"], ["eitango", "英語 単語"], ["eibun", "英語 文章"],
+    ["programming", "プログラミング"], ["kigou", "記号"]
   ];
   const NEED = 3;      // 何回続けて打てたら肩書きが上がるか
   const LIVES = 3;   // ライフの最大
   // ライフの数（1〜3）と、1語の時間の倍率（0.5〜2.0）は、遊ぶ人が決められる
   let maxLives = Math.min(3, Math.max(1, Number(localStorage.getItem("scoutGameLives")) || 3));
   // スピード＝「神」になるときに必要な速さ（かな文字/分）。レベルごとにおすすめがあり、自分で変えられる
-  const SPEED_DEF = { syokyu: 50, syokyu2: 50, cyukyu1: 50, jyokyu1: 50, programming: 50, eitango: 50, nihongo: 50, bunsho: 50, kigou: 50 };
+  const SPEED_DEF = { syokyu: 50, syokyu2: 50, cyukyu1: 50, jyokyu1: 50, programming: 50, eitango: 50, eibun: 50, nihongo: 50, bunsho: 50, kigou: 50 };
   let cpm = 90;
   // ゲーム全体の時間（秒）。0 = なし（神になるか♥がなくなるまで）
   const savedTime = localStorage.getItem("scoutGameTime");   // 最初は1分
@@ -186,7 +186,7 @@
 
   function renderWord() {
     const rest = matcher.display().replace(/\s+/g, "");
-    $("roma").innerHTML = `<span class="done">${typed}</span><span class="rest">${rest}</span>`;
+    $("roma").innerHTML = `<span class="done">${typed.replace(/ /g, "\u2423")}</span><span class="rest">${rest}</span>`;
     // 次に押すキー：枠に色（押したキーの黄色は今まで通り keyboard.js が光らせる）
     document.querySelectorAll("#keyboardBox .key.next").forEach(k => k.classList.remove("next"));
     const nk = matcher.isDone() ? "" : matcher.nextKey();
@@ -395,7 +395,8 @@
       else if (old > 0) $("resultSub").innerHTML += `　自己ベスト：「${RANKS[old].t}」`;
     }
     // Xにポストする文（ボタンを押すとXの投稿画面が開く。投稿するかは本人が決める）
-    const lvName = (LEVELS.find(l => l[0] === level) || ["", ""])[1].split(" ")[0];
+    const lvLabel = (LEVELS.find(l => l[0] === level) || ["", ""])[1];
+    const lvName = TANGO.includes(level) ? lvLabel : lvLabel.split(" ")[0];
     shareText = clear === true
       ? `タイピングマスターNEO（${lvName}）で、${cpm}文字/分で「神」になりました！神まで ${fmtTime(godMs)}`
       : `タイピングマスターNEO（${lvName}）で、${cpm}文字/分で「${RANKS[best].t}」まで行きました！`;
@@ -496,7 +497,7 @@
 
   // Shiftで打つ記号は、キーボードのもとのキーで数える・光らせる（！→1、？→/ など）
   const SHIFT_BASE = { "!": "1", "\"": "2", "#": "3", "$": "4", "%": "5", "&": "6", "'": "7", "(": "8", ")": "9", "=": "-", "?": "/", "<": ",", ">": ".", "+": ";", "*": ":" };
-  const cap = k => { const u = String(k).toUpperCase(); return SHIFT_BASE[u] || u; };
+  const cap = k => { if (k === " ") return "Space"; const u = String(k).toUpperCase(); return SHIFT_BASE[u] || u; };
 
   async function loadWords() {
     try {
@@ -508,7 +509,7 @@
   }
 
   // ①使う指で練習（初級〜上級）／②使う単語で練習（プログラミング・英単語）
-  const TANGO = ["programming", "eitango", "nihongo", "bunsho", "kigou"];
+  const TANGO = ["programming", "eitango", "eibun", "nihongo", "bunsho", "kigou"];
   const grpOf = lv => TANGO.includes(lv) ? "tango" : "yubi";
   let grp = grpOf(level);
   document.querySelectorAll(".grpBtn[data-grp]").forEach(b => b.onclick = async () => {
@@ -525,7 +526,7 @@
   function renderLevels() {
     document.querySelectorAll(".grpBtn[data-grp]").forEach(b => b.classList.toggle("on", !settingsOpen && b.dataset.grp === grp));
     // 3段に分けて並べる（使う指：初級／中級／上級、使う単語：日本語／英語／プログラミング・記号）
-    const ROW = { syokyu: 0, syokyu2: 0, cyukyu1: 1, jyokyu1: 2, nihongo: 0, bunsho: 0, eitango: 1, programming: 2, kigou: 2 };
+    const ROW = { syokyu: 0, syokyu2: 0, cyukyu1: 1, jyokyu1: 2, nihongo: 0, bunsho: 0, eitango: 1, eibun: 1, programming: 2, kigou: 2 };
     const btn = ([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${name}</button>`;
     const mine = LEVELS.filter(([id]) => grpOf(id) === grp);
     $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => (ROW[id] ?? 0) === r).map(btn).join("")}</div>`).join("");

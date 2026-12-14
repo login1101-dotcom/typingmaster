@@ -25,6 +25,7 @@
 
   // 1つのかなのまとまり（スペースで区切った1つ）の、正解にする打ち方の一覧。元の書き方を先頭に
   function alternatives(tok) {
+    if (tok === "_") return [" "];   // 「_」はスペースキー（英語の文章）
     if (tok === "n" || tok === "nn") return uniq([tok, "n", "nn"]);
     // 小さい「っ」：先頭の子音が2つ重なっている（sshi、kko など）
     if (tok.length > 2 && tok[0] === tok[1] && !"aiueon".includes(tok[0])) {
@@ -91,7 +92,8 @@
   RomaMatcher.prototype.display = function () {
     const rest = this.tokens.slice(this.ti + 1);
     const cur = this._currentRest();
-    return (cur ? [cur] : []).concat(rest).join(" ");
+    const vis = t => (t === " " || t === "_") ? "\u2423" : t;   // スペースは「␣」で見せる
+    return (cur ? [cur] : []).concat(rest).map(vis).join(" ");
   };
 
   // 次に押すキー（光らせる場所）

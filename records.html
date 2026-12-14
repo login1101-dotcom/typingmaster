@@ -215,7 +215,7 @@
   <script src="keyboard.js?v=42"></script>
   <script>
   (function () {
-    const LEVELS = [["syokyu", "初級1", "人差指のみ"], ["syokyu2", "初級2", "人中"], ["cyukyu1", "中級", "人中薬小少"], ["jyokyu1", "上級", "人中薬小"], ["programming", "プログラミング", ".txtなど"], ["eitango", "英単語", "よく使う言葉"], ["nihongo", "日本語単語", "よく使う言葉"], ["bunsho", "日本語文章", "短い文"], ["kigou", "記号を多め", "、。「」！？"]];
+    const LEVELS = [["syokyu", "初級1", "人差指のみ"], ["syokyu2", "初級2", "人中"], ["cyukyu1", "中級", "人中薬小少"], ["jyokyu1", "上級", "人中薬小"], ["programming", "プログラミング", ".txtなど"], ["nihongo", "日本語", "単語"], ["bunsho", "日本語", "文章"], ["eitango", "英語", "単語"], ["eibun", "英語", "文章"], ["kigou", "記号", ""]];
     const all = JSON.parse(localStorage.getItem("neoRecords") || "{}");
     const $ = id => document.getElementById(id);
     let level = new URLSearchParams(location.search).get("level") || "";

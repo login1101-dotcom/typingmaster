@@ -1,0 +1,30 @@
+お元気ですか？,how _ are _ you?
+ありがとう。,thank _ you.
+はじめまして。,nice _ to _ meet _ you.
+また明日。,see _ you _ tomorrow.
+おはようございます。,good _ morning.
+少し待ってください。,please _ wait _ a _ moment.
+わかりました。,i _ see.
+もう一度お願いします。,one _ more _ time, _ please.
+これはいくらですか？,how _ much _ is _ this?
+駅はどこですか？,where _ is _ the _ station?
+手伝ってくれますか？,can _ you _ help _ me?
+ゆっくり話してください。,please _ speak _ slowly.
+コーヒーをください。,coffee, _ please.
+今日は暑いです。,it _ is _ hot _ today.
+今何時ですか？,what _ time _ is _ it?
+お名前は何ですか？,what _ is _ your _ name?
+英語を勉強しています。,i _ am _ learning _ english.
+あとで電話します。,i _ will _ call _ you _ later.
+会議は3時です。,the _ meeting _ is _ at _ three.
+メールを確認してください。,please _ check _ your _ email.
+いい一日を。,have _ a _ nice _ day.
+気をつけて。,take _ care.
+大丈夫ですか？,are _ you _ ok?
+おなかがすきました。,i _ am _ hungry.
+道に迷いました。,i _ am _ lost.
+ここに座ってもいいですか？,can _ i _ sit _ here?
+もうすぐ着きます。,i _ will _ be _ there _ soon.
+それはいい考えです。,that _ is _ a _ good _ idea.
+楽しかったです。,i _ had _ a _ good _ time.
+おやすみなさい。,good _ night.
