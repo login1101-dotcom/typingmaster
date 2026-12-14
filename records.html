@@ -117,7 +117,7 @@
     .pager .play { width:auto; padding:0 14px; font-size:15px; white-space:nowrap; }
     .pager { gap:8px; }
     .pager .now { min-width:150px; }
-    input[type=range] { width:100%; margin:12px 0 4px; }
+    input[type=range] { width:100%; margin:8px 0 6px; }   /* キーボードのすぐ下の進みぐあいのバー */
     /* 回を切りかえても文字が動かないように、5つの場所の幅を決めておく */
     .info { display:grid; align-items:center; grid-template-columns: repeat(5, 1fr); font-size:15px; color:#334155; font-weight:700; margin-top:6px; font-variant-numeric: tabular-nums; }
     .info span { text-align:center; white-space:nowrap; line-height:30px; }
@@ -217,10 +217,10 @@
     <div class="card" id="kbCard">
       <div class="legend"><span id="lgName">まちがえた回数：</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span><span class="lghint">キーを押すと、くわしい数が出ます</span></div>
       <div id="keyboardBox"></div>
+      <input type="range" id="slider" min="1" max="1" value="1">
       <div class="keydetail" id="keyDetail">キーを押すと、そのキーのくわしい数が出ます。</div>
-    </div>
 
-    <div class="card" id="viewer" style="padding-top:4px;padding-bottom:10px">
+    <div id="viewer">
       <div class="viewer-title">記録を連続で見返す（キーボードの色がうすくなれば成長しています）</div>
       <div class="pager">
         <button type="button" class="play" id="totalBtn">通算</button>
@@ -230,8 +230,8 @@
         <button type="button" class="play" id="play">▶ 1回目から順に再生</button>
         <label class="spd">1回 <select id="spd"><option value="0.5">0.5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select> 秒ずつ</label>
       </div>
-      <input type="range" id="slider" min="1" max="1" value="1">
       <div class="info" id="info"></div>
+    </div>
     </div>
     </div>
 
