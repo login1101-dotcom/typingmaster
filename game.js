@@ -557,13 +557,14 @@
 
   function renderToggles() {
     // ON／OFFの部分は同じはばにして、押してもボタンの大きさが変わらないようにする
-    const st = on => `<span class="st">${on ? "ON" : "OFF"}</span>`;
-    $("tglSound").innerHTML = "音声：" + st(soundOn);
-    $("tglManga").innerHTML = "漫画：" + st(mangaOn);
+    // 「〜：ON」と「〜：OFF」を同じ場所に重ねて、見えている方だけ出す（ボタンのはばはOFFに合わせ、文字はいつもまん中）
+    const tg = (name, on) => `<span class="tg"><span${on ? "" : ' class="hid"'}>${name}：ON</span><span${on ? ' class="hid"' : ""}>${name}：OFF</span></span>`;
+    $("tglSound").innerHTML = tg("音声", soundOn);
+    $("tglManga").innerHTML = tg("漫画", mangaOn);
     $("tglSound").classList.toggle("off", !soundOn);
     $("tglManga").classList.toggle("off", !mangaOn);
-    $("tglGuide").innerHTML = "キーガイドの色：" + st(guideOn);
-    $("tglBg").innerHTML = "キーボード背景の色：" + st(bgOn);
+    $("tglGuide").innerHTML = tg("キーガイドの色", guideOn);
+    $("tglBg").innerHTML = tg("キーボード背景の色", bgOn);
     $("tglGuide").classList.toggle("off", !guideOn);
     $("tglBg").classList.toggle("off", !bgOn);
   }
