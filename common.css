@@ -235,3 +235,7 @@ body {
     align-items: center;
   }
 }
+/* ページの名前は箱の外の上（トップ・成長記録と同じ） */
+h1.pagetitle { text-align:center !important; font-size:26px !important; line-height:1.2 !important; margin:0 0 3px !important; padding:0 !important; color:#111 !important; border:none !important; background:none !important; font-weight:bold !important; }
+/* 記事の本文を白い箱に入れる */
+.content.boxed { background:#fff; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,.1); padding:16px 24px !important; margin-top:0 !important; text-align:left; }
