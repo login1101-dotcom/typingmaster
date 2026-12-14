@@ -68,6 +68,9 @@
     .rbox .levels button .cntL { visibility:hidden; }
     /* キーボードで確認／数値データで確認 */
     .vtabs { margin-top:5px; }
+    /* キーボードはレベルの箱のすぐ下。トップのキーボードと同じ位置（箱 129〜337、キーボードの枠は 12 あけて 349 から） */
+    .card.rbox { box-sizing:border-box; height:208px; margin-bottom:0; display:flex; flex-direction:column; justify-content:center; }
+    .card.kbtop { margin:12px 0 0; padding:12px; }
     .vbox { border:2px solid #1e293b; border-radius:0 12px 12px 12px; background:#fff; padding:6px; margin-bottom:5px; }
     .vbox > .card { margin-bottom:6px; }
     .vbox > .card:last-child { margin-bottom:0; }
@@ -195,8 +198,13 @@
     <h1>あなたの成長記録</h1>
 
     <div class="rtabs"><button type="button" class="grpBtn" data-grp="yubi">使う指を決めて練習する</button><button type="button" class="grpBtn" data-grp="tango">使う単語を決めて練習する</button><span class="rtabnote">ボタンの数字＝挑戦した回数</span></div>
-    <div class="card topbar rbox" style="margin-bottom:5px">
+    <div class="card topbar rbox">
       <div class="levels" id="levels"></div>
+    </div>
+    <div class="card kbtop" id="kbCard">
+      <div id="keyboardBox"></div>
+      <div class="legend"><span id="lgName">まちがえた回数：</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span></div>
+      <div class="keydetail" id="keyDetail">キーを押すと、そのキーのくわしい数が出ます。</div>
     </div>
 
     <div class="rtabs vtabs"><button type="button" class="grpBtn" data-view="kb">キーボードで確認</button><button type="button" class="grpBtn" data-view="data">数値データで確認</button></div>
@@ -215,11 +223,6 @@
       <div class="info" id="info"></div>
     </div>
 
-    <div class="card" id="kbCard">
-      <div id="keyboardBox"></div>
-      <div class="legend"><span id="lgName">まちがえた回数：</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span></div>
-      <div class="keydetail" id="keyDetail">キーを押すと、そのキーのくわしい数が出ます。</div>
-    </div>
     </div>
 
     <div class="vbox" id="viewData" style="display:none">
