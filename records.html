@@ -63,7 +63,7 @@
     .rbox .levels button .cnt { font-size:13px; font-weight:700; }
     .rbox .levels button .cnt b { font-size:18px; font-weight:900; margin-right:1px; }
     .rbox .levels button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
-    .rbox .levels[data-grp="tango"] button { width:190px; justify-content:space-between; }
+    .rbox .levels[data-grp="tango"] button { width:222px; justify-content:space-between; }
     .rbox .levels button { justify-content:space-between; }
     .rbox .levels button .cntL { visibility:hidden; }
     /* キーボードで確認／数値データで確認 */
@@ -95,7 +95,7 @@
     .pair .bar { height:18px; background:#fca5a5; border-radius:4px; }
     .pair .go { white-space:nowrap; font-size:13px; font-weight:700; padding:3px 8px; border:2px solid #2563eb; border-radius:8px; color:#2563eb; text-decoration:none; text-align:center; }
     .pair .go:hover { background:#eff6ff; }   /* 左にも回数と同じ空きを置いて、名前をまん中に */
-    .rbox .levels button .cnt { display:inline-block; width:50px; text-align:right; }   /* 回数の桁がふえてもボタンの大きさが変わらないように（3けたまで） */
+    .rbox .levels button .cnt { display:inline-block; width:66px; text-align:right; }   /* 回数の桁がふえてもボタンの大きさが変わらないように（3けたまで） */
     .rbox .levels button .cntL { text-align:left; }
 
     /* 何回目を見るか */
@@ -200,7 +200,7 @@
   <div class="wrap">
     <h1>あなたの成長記録</h1>
 
-    <div class="rtabs"><button type="button" class="grpBtn" data-grp="yubi">指を決めて練習した結果</button><button type="button" class="grpBtn" data-grp="tango">単語を決めて練習した結果</button><span class="rtabnote">ボタンの数字＝挑戦した回数</span></div>
+    <div class="rtabs"><button type="button" class="grpBtn" data-grp="yubi">指を決めて練習した結果</button><button type="button" class="grpBtn" data-grp="tango">単語を決めて練習した結果</button></div>
     <div class="card topbar rbox">
       <div class="levels" id="levels"></div>
       <a class="totop" href="/">Topに戻る</a>
@@ -426,7 +426,7 @@
         };
       });
       const mine = LEVELS.filter(([id]) => (window.rGrp === "yubi") === YUBI.includes(id));
-      const btn = ([id]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="cnt cntL" aria-hidden="true"><b>${(all[id] || []).length}</b>回</span>${NAME[id] || id}<span class="cnt"><b>${(all[id] || []).length}</b>回</span></button>`;
+      const btn = ([id]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="cnt cntL" aria-hidden="true"><b>${(all[id] || []).length}</b>回分</span>${NAME[id] || id}<span class="cnt"><b>${(all[id] || []).length}</b>回分</span></button>`;
       $("levels").dataset.grp = window.rGrp;
       $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => ROW[id] === r).map(btn).join("")}</div>`).join("");
       $("levels").querySelectorAll("button").forEach(b => b.onclick = () => {
