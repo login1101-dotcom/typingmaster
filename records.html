@@ -44,6 +44,16 @@
     .levels button .fin { font-size:11px; white-space:nowrap; }
     .levels button .cnt { font-size:12px; }
     .levels button .cnt b { font-size:22px; margin-right:1px; }
+    /* 案A：2段に分ける（1段目＝使う指、2段目＝使う単語）。名前の下に回数 */
+    .levels { flex-direction:column !important; gap:5px !important; }
+    .levels .lvrow { display:flex; gap:6px; align-items:stretch; }
+    .levels .rowlbl { flex:0 0 58px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#64748b; white-space:nowrap; }
+    .levels button { flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:0 !important; padding:4px 4px !important; }
+    .levels button .nm { font-size:13px; white-space:nowrap; }
+    .levels button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
+    .tried { width:66px !important; flex:0 0 66px !important; font-size:15px !important; }
+    .levels .rowlbl { flex:0 0 50px; }
+    .levels .lvrow:last-child button .nm { font-size:12px; }
 
     /* 何回目を見るか */
     .pager { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:4px; }
@@ -215,7 +225,7 @@
   <script src="keyboard.js?v=42"></script>
   <script>
   (function () {
-    const LEVELS = [["syokyu", "初級1", "人差指のみ"], ["syokyu2", "初級2", "人中"], ["cyukyu1", "中級", "人中薬小少"], ["jyokyu1", "上級", "人中薬小"], ["programming", "プログラミング", ".txtなど"], ["nihongo", "日本語", "単語"], ["bunsho", "日本語", "文章"], ["eitango", "英語", "単語"], ["eibun", "英語", "文章"], ["kigou", "記号", ""]];
+    const LEVELS = [["syokyu", "初級1", "人差指のみ"], ["syokyu2", "初級2", "人中"], ["cyukyu1", "中級", "人中薬小少"], ["jyokyu1", "上級", "人中薬小"], ["nihongo", "日本語", "単語"], ["bunsho", "日本語", "文章"], ["eitango", "英語", "単語"], ["eibun", "英語", "文章"], ["programming", "プログラミング", ""], ["kigou", "記号", ""]];
     const all = JSON.parse(localStorage.getItem("neoRecords") || "{}");
     const $ = id => document.getElementById(id);
     let level = new URLSearchParams(location.search).get("level") || "";
@@ -323,8 +333,13 @@
     }
 
     function renderLevels() {
-      $("levels").innerHTML = LEVELS.map(([id, name, fin]) =>
-        `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="nm">${name}<span class="fin">${fin}</span></span><span class="cnt"><b>${(all[id] || []).length}</b>回</span></button>`).join("");
+      // 案A：1段目＝使う指（4つ）、2段目＝使う単語（6つ）
+      const YUBI = ["syokyu", "syokyu2", "cyukyu1", "jyokyu1"];
+      const btn = ([id, name, fin]) =>
+        `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="nm">${name}${fin ? " " + fin : ""}</span><span class="cnt"><b>${(all[id] || []).length}</b>回</span></button>`;
+      $("levels").innerHTML =
+        `<div class="lvrow"><span class="rowlbl">使う指</span>${LEVELS.filter(l => YUBI.includes(l[0])).map(btn).join("")}</div>` +
+        `<div class="lvrow"><span class="rowlbl">使う単語</span>${LEVELS.filter(l => !YUBI.includes(l[0])).map(btn).join("")}</div>`;
       $("levels").querySelectorAll("button").forEach(b => b.onclick = () => {
         stop(); level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
         idx = Math.max(0, list().length - 1); renderLevels(); show();
