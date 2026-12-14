@@ -606,6 +606,8 @@
 
   function renderRule() {
     const el = $("ruleLives"); if (el) el.textContent = maxLives;
+    const b = $("tglLives");   // 設定の「ライフ」ボタン：♥＝使える数、♡＝へらした分（いつも3つ並べて、はばが変わらないように）
+    if (b) b.innerHTML = "ライフ：" + [0, 1, 2].map(i => i < maxLives ? "♥" : '<span class="lv-off">♡</span>').join("");
   }
 
   function renderToggles() {
@@ -668,6 +670,13 @@
       maxLives = i < maxLives ? Math.max(1, i) : i + 1;
       lives = maxLives; localStorage.setItem("scoutGameLives", maxLives); renderStatus(); renderRule();
     };
+    // 設定の「ライフ」：押すたびに 3→2→1→3
+    $("tglLives").onclick = e => {
+      if (!(state === "idle" || state === "end")) return;
+      maxLives = maxLives <= 1 ? 3 : maxLives - 1;
+      lives = maxLives; localStorage.setItem("scoutGameLives", maxLives); renderStatus(); renderRule(); e.currentTarget.blur();
+    };
+    renderRule();
     // 1語の時間
     const sp = $("speedSel");
     loadSpeed(); renderSpeed();
