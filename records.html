@@ -67,7 +67,7 @@
     .rbox .levels button { justify-content:space-between; }
     .rbox .levels button .cntL { visibility:hidden; }
     /* キーボードで確認／数値データで確認 */
-    .vtabs { margin-top:5px; }
+    .vtabs { margin-top:12px; }
     /* キーボードはレベルの箱のすぐ下。トップのキーボードと同じ位置（箱 129〜337、キーボードの枠は 12 あけて 349 から） */
     .card.rbox { box-sizing:border-box; height:208px; margin-bottom:0; display:flex; flex-direction:column; justify-content:flex-start; }   /* ボタンはトップと同じく上から並べる（スタートの分は下が空く） */
     .card.kbtop { margin:12px 0 0; padding:12px; }
@@ -205,13 +205,7 @@
       <div class="levels" id="levels"></div>
       <a class="totop" href="/">Topに戻る</a>
     </div>
-    <div class="card kbtop" id="kbCard">
-      <div id="keyboardBox"></div>
-      <div class="legend"><span id="lgName">まちがえた回数：</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span></div>
-      <div class="keydetail" id="keyDetail">キーを押すと、そのキーのくわしい数が出ます。</div>
-    </div>
-
-    <div class="rtabs vtabs"><button type="button" class="grpBtn" data-view="kb">キーボードで確認</button><button type="button" class="grpBtn" data-view="data">数値データで確認</button></div>
+    <div class="rtabs vtabs"><button type="button" class="grpBtn" data-view="kb">キーボードで確認する</button><button type="button" class="grpBtn" data-view="data">詳細データを確認する</button></div>
     <div class="vbox" id="viewKb">
     <div class="card" id="viewer" style="padding-top:10px;padding-bottom:10px">
       <div class="viewer-title">記録を連続で見返す（キーボードの色がうすくなれば成長しています）</div>
@@ -227,6 +221,11 @@
       <div class="info" id="info"></div>
     </div>
 
+    <div class="card" id="kbCard">
+      <div id="keyboardBox"></div>
+      <div class="legend"><span id="lgName">まちがえた回数：</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span></div>
+      <div class="keydetail" id="keyDetail">キーを押すと、そのキーのくわしい数が出ます。</div>
+    </div>
     </div>
 
     <div class="vbox" id="viewData" style="display:none">
