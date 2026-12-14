@@ -518,14 +518,15 @@
     if (state === "end") backToStart();   // 結果画面から押したら、スタートの箱にもどす
     showSettings(false);                  // 設定タブから、練習のタブにもどる
     grp = b.dataset.grp;
-    if (grpOf(level) !== grp) {   // ちがう組に切りかえたら、その組の最初のレベルにする
-      level = LEVELS.find(l => grpOf(l[0]) === grp)[0]; history.replaceState(null, "", "?level=" + level);
+    if (grpOf(level) !== grp) {   // ちがう組に切りかえたら、その組で前に選んでいたレベル（なければ最初）にする
+      const saved = localStorage.getItem("neoTop_" + grp);
+      level = (LEVELS.some(l => l[0] === saved) && grpOf(saved) === grp) ? saved : LEVELS.find(l => grpOf(l[0]) === grp)[0]; history.replaceState(null, "", "?level=" + level);
       loadSpeed(); renderSpeed(); applyBg(); await loadWords();
     }
     renderLevels();
   });
   function renderLevels() {
-    try { localStorage.setItem("neoLastLevel", level); } catch (e) {}
+    try { localStorage.setItem("neoLastLevel", level); localStorage.setItem("neoTop_" + grpOf(level), level); } catch (e) {}
     document.querySelectorAll(".grpBtn[data-grp]").forEach(b => b.classList.toggle("on", !settingsOpen && b.dataset.grp === grp));
     // 3段に分けて並べる（使う指：初級／中級／上級、使う単語：日本語／英語／プログラミング・記号）
     const ROW = { syokyu: 0, syokyu2: 0, cyukyu1: 1, jyokyu1: 2, nihongo: 0, bunsho: 0, eitango: 1, eibun: 1, programming: 2, kigou: 2 };

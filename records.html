@@ -244,8 +244,16 @@
     const LEVELS = [["syokyu", "初級1", "人差指のみ"], ["syokyu2", "初級2", "人中"], ["cyukyu1", "中級", "人中薬小少"], ["jyokyu1", "上級", "人中薬小"], ["nihongo", "日本語", "単語"], ["bunsho", "日本語", "文章"], ["eitango", "英語", "単語"], ["eibun", "英語", "文章"], ["programming", "プログラミング", ""], ["kigou", "記号", ""]];
     const all = JSON.parse(localStorage.getItem("neoRecords") || "{}");
     const $ = id => document.getElementById(id);
+    // タブごとに、最後に選んだボタン（レベル）を覚える。開いたときは前のタブの、前のボタンのまま
+    const YUBI_IDS = ["syokyu", "syokyu2", "cyukyu1", "jyokyu1"];
+    const grpOfLv = id => YUBI_IDS.includes(id) ? "yubi" : "tango";
+    const okLv = id => LEVELS.some(l => l[0] === id);
+    const lastOf = g => { const v = localStorage.getItem("neoRec_" + g); if (okLv(v) && grpOfLv(v) === g) return v;
+      const m = LEVELS.filter(l => grpOfLv(l[0]) === g); return (m.find(l => (all[l[0]] || []).length) || m[0])[0]; };
     let level = new URLSearchParams(location.search).get("level") || "";
-    if (!LEVELS.some(l => l[0] === level)) level = (LEVELS.find(l => (all[l[0]] || []).length) || LEVELS[0])[0];
+    if (!okLv(level)) { const g = localStorage.getItem("neoRecTab"); level = (g === "yubi" || g === "tango") ? lastOf(g) : (LEVELS.find(l => (all[l[0]] || []).length) || LEVELS[0])[0]; }
+    window.rGrp = grpOfLv(level);
+    const remember = () => { try { localStorage.setItem("neoRec_" + grpOfLv(level), level); localStorage.setItem("neoRecTab", grpOfLv(level)); } catch (e) {} };
     let idx = 0, timer = null;
 
     function list() { return all[level] || []; }
@@ -354,10 +362,14 @@
         nihongo: "日本語 単語", bunsho: "日本語 文章", eitango: "英語 単語", eibun: "英語 文章", programming: "プログラミング", kigou: "記号" };
       const ROW = { syokyu: 0, syokyu2: 0, cyukyu1: 1, jyokyu1: 2, nihongo: 0, bunsho: 0, eitango: 1, eibun: 1, programming: 2, kigou: 2 };
       const YUBI = ["syokyu", "syokyu2", "cyukyu1", "jyokyu1"];
-      if (!window.rGrp) window.rGrp = localStorage.getItem("neoRecTab") || (YUBI.includes(level) ? "yubi" : "tango");   // ページを移っても、前のタブのまま
+      remember();
       document.querySelectorAll(".rtabs .grpBtn").forEach(t => {
         t.classList.toggle("on", t.dataset.grp === window.rGrp);
-        t.onclick = () => { window.rGrp = t.dataset.grp; try { localStorage.setItem("neoRecTab", window.rGrp); } catch (e) {} renderLevels(); };
+        t.onclick = () => {   // タブを切りかえたら、そのタブで前に選んでいたボタンにもどし、下の記録もそれに切りかえる
+          if (t.dataset.grp === window.rGrp) return;
+          stop(); window.rGrp = t.dataset.grp; level = lastOf(window.rGrp); history.replaceState(null, "", "?level=" + level);
+          idx = Math.max(0, list().length - 1); renderLevels(); show();
+        };
       });
       const mine = LEVELS.filter(([id]) => (window.rGrp === "yubi") === YUBI.includes(id));
       const btn = ([id]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="cnt cntL" aria-hidden="true"><b>${(all[id] || []).length}</b>回</span>${NAME[id] || id}<span class="cnt"><b>${(all[id] || []).length}</b>回</span></button>`;
