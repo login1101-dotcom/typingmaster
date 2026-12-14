@@ -259,3 +259,6 @@ h1.pagetitle:not(.three-col h1.pagetitle) { margin-top:5px !important; }
 
 /* 広告どうしのすきまを全ページで同じに（ページを移っても2つ目の広告が動かないように） */
 .side-ad > * + * { margin-top:12px !important; }
+
+/* メニューの「NEW!」（新着があるとき、右上に小さく。メニューの並びは動かさない） */
+.nav a .newbadge { position:absolute; top:-11px; right:-22px; background:#e11d48; color:#fff; font-size:10px; font-weight:900; line-height:1; padding:3px 5px; border-radius:8px; pointer-events:none; letter-spacing:.02em; }

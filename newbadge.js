@@ -1,0 +1,25 @@
+// 上のメニューの「新着更新情報を見る」の右上に、まだ見ていない新着があれば小さく「NEW!」を出す
+(function () {
+  var a = document.querySelector('.nav a[href="/news"]');
+  if (!a) return;
+  function count(t) { return (t.match(/<span>\d{4}\.\d{1,2}\.\d{1,2}<\/span>/g) || []).length; }
+  var path = location.pathname.replace(/\.html$/, "");
+  if (path === "/news") {   // 新着ページを開いたら「見た」ことにする
+    try { localStorage.setItem("neoNewsSeen", String(count(document.documentElement.innerHTML))); } catch (e) {}
+    return;
+  }
+  fetch("/news", { cache: "no-cache" }).then(function (r) { return r.ok ? r : fetch("/news.html", { cache: "no-cache" }); }).then(function (r) { return r.text(); }).then(function (t) {
+    var n = count(t); if (!n) return;
+    var seen = localStorage.getItem("neoNewsSeen");
+    var show;
+    if (seen === null) {   // 初めての人：いちばん新しいお知らせが14日以内なら出す
+      var m = t.match(/<span>(\d{4})\.(\d{1,2})\.(\d{1,2})<\/span>/);
+      show = m && (Date.now() - new Date(+m[1], +m[2] - 1, +m[3]).getTime()) < 14 * 86400000;
+    } else show = n > Number(seen);
+    if (!show) return;
+    a.style.position = "relative";
+    var b = document.createElement("span");
+    b.className = "newbadge"; b.textContent = "NEW!";
+    a.appendChild(b);
+  }).catch(function () {});
+})();
