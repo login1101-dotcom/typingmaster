@@ -80,7 +80,8 @@
     /* 回を切りかえても文字が動かないように、5つの場所の幅を決めておく */
     .info { display:grid; align-items:center; grid-template-columns: repeat(5, 1fr); font-size:15px; color:#334155; font-weight:700; margin-top:6px; font-variant-numeric: tabular-nums; }
     .info span { text-align:center; white-space:nowrap; line-height:30px; }
-    .info { min-height:32px; }   /* 記録がないときも同じ高さ（下がずれないように） */
+    .info { min-height:32px; }
+    .info .emname { display:inline-block; width:200px; text-align:right; font-style:normal; }   /* 記録がないときも同じ高さ（下がずれないように） */
     /* 数字のけた数が変わっても、文字の位置が動かないように数字の幅を決めておく */
     /* 言葉と数字のすき間はどれも6px。数字の場所の幅は決めておくので、言葉と数字の書き始めは動かない */
     .info i.val { font-style:normal; display:inline-block; margin-left:6px; text-align:left; }
@@ -406,7 +407,8 @@
         $("now").innerHTML = `0回目 <small>／ 全0回</small>`;
         $("slider").max = 1; $("slider").value = 1;
         $("prev").disabled = true; $("next").disabled = true;
-        $("info").innerHTML = `<span style="grid-column:1 / -1">「${name}」の記録は、まだありません。　<a href="/?level=${level}">遊びに行く</a></span>`;
+        // 名前の長さが変わっても「の記録は、まだありません。」が動かないように、名前は決まった幅の箱に右寄せ
+        $("info").innerHTML = `<span style="grid-column:1 / -1"><i class="emname">「${name}」</i>の記録は、まだありません。</span>`;
         paint({});
         return;
       }
