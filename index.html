@@ -249,7 +249,7 @@
     .setpanel[hidden] { display:none; }
     .setpanel .toggles { margin:0; }
     .setpanel .toggles button, .setpanel #tglGuide { width:auto; padding:4px 12px; }
-    .toggles .tg { display:inline-grid; justify-items:center; }
+    .toggles .tg { display:inline-grid; justify-items:start; }  /* 文字の書き出しをそろえる（ONでもOFFでも同じ位置） */
     .toggles .tg > span { grid-area:1 / 1; }
     .toggles .tg > .hid { visibility:hidden; }  /* 名前が長いので、はばは文字に合わせる */
     .setrow { display:flex; gap:24px; }
@@ -277,7 +277,8 @@
     .lvrow { display:flex; gap:8px; justify-content:center; }
     .lvrow:empty { display:none; }  /* 設定タブのときは、箱の中は設定だけ */
     #startPanel.setmode .setpanel { margin-top:0; border:none; padding:2px 14px; gap:7px; align-self:center; width:fit-content; }
-    .setpanel .toggles, .setpanel .guidenote { align-self:flex-start; }  /* 説明の書き出しを、ボタンの左はしにそろえる */
+    .setpanel .toggles, .setpanel .guidenote { align-self:flex-start; }
+    .setpanel .guidenote { padding-left:14px; }  /* 説明の「キ」を、ボタンの中の「キ」と同じ位置に（枠2px＋内側12px） */  /* 説明の書き出しを、ボタンの左はしにそろえる */
     .leftbtns { gap:0; align-items:flex-end; background:#dee1e6; border-radius:10px 10px 0 0; }  /* Chromeのタブのように、すきまなく並べる */
     .stage { border-top-left-radius:0; }
     .grpBtn { position:relative; z-index:2; margin:0; padding:9px 18px 8px; border:none; border-radius:10px 10px 0 0; background:transparent; color:#1e293b; }
