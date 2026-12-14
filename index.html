@@ -275,6 +275,7 @@
     #startPanel { justify-content:flex-start; padding:12px 10px 14px; }
     #startPanel > .levels, #startPanel > .setpanel { margin:auto 0; }
     #startPanel > .startkey { flex:none; }
+    #startPanel > .startkey { box-sizing:border-box; width:240px; text-align:center; }   /* 成長記録の「Topに戻る」と同じ大きさ */
     .levels { flex-direction:column; align-items:center; gap:8px; }
     .lvrow { display:flex; gap:8px; justify-content:center; }
     .lvrow:empty { display:none; }  /* 設定タブのときは、箱の中は設定だけ */
@@ -380,7 +381,7 @@
           </div>
           <p class="setnote">♥が尽きたら終了。♥を押すと数を減らせます</p>
         </div>
-        <div class="space startkey">② スペースキーでスタート</div>
+        <div class="space startkey">スペースキーでスタート</div>
       </div>
 
       <div class="panel end" id="endPanel" style="display:none">
