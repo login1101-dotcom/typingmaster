@@ -44,7 +44,8 @@
   let clock = null;
   function loadSpeed() { cpm = Math.min(300, Math.max(30, Number(localStorage.getItem("neoSpeed_" + level)) || SPEED_DEF[level])); }
 
-  let level = new URLSearchParams(location.search).get("level") || "syokyu";
+  // ページを移っても、前に選んでいたレベル（＝タブ）を覚えておく
+  let level = new URLSearchParams(location.search).get("level") || localStorage.getItem("neoLastLevel") || "syokyu";
   if (!LEVELS.some(l => l[0] === level)) level = "syokyu";
 
   let words = [], order = [], wi = 0;
@@ -524,6 +525,7 @@
     renderLevels();
   });
   function renderLevels() {
+    try { localStorage.setItem("neoLastLevel", level); } catch (e) {}
     document.querySelectorAll(".grpBtn[data-grp]").forEach(b => b.classList.toggle("on", !settingsOpen && b.dataset.grp === grp));
     // 3段に分けて並べる（使う指：初級／中級／上級、使う単語：日本語／英語／プログラミング・記号）
     const ROW = { syokyu: 0, syokyu2: 0, cyukyu1: 1, jyokyu1: 2, nihongo: 0, bunsho: 0, eitango: 1, eibun: 1, programming: 2, kigou: 2 };
@@ -593,6 +595,7 @@
   function showSettings(open) {
     const p = $("setPanel"), b = $("setBtn"); if (!p || !b) return;
     settingsOpen = !!open;
+    try { localStorage.setItem("neoSetOpen", settingsOpen ? "1" : "0"); } catch (e) {}
     p.hidden = !open; b.classList.toggle("on", settingsOpen); b.setAttribute("aria-selected", settingsOpen ? "true" : "false");
     $("startPanel").classList.toggle("setmode", settingsOpen);
     document.querySelectorAll(".grpBtn[data-grp]").forEach(x => x.classList.toggle("on", !settingsOpen && x.dataset.grp === grp));
@@ -601,6 +604,7 @@
   window.addEventListener("DOMContentLoaded", async () => {
     renderToggles();
     $("setBtn").onclick = e => { e.currentTarget.blur(); if (state === "play") return; if (state === "end") backToStart(); showSettings(true); };
+    if (localStorage.getItem("neoSetOpen") === "1") showSettings(true);   // 設定タブを開いたまま移ったら、開いたままにする
     $("tglSound").onclick = e => { soundOn = !soundOn; localStorage.setItem("scoutGameSound", soundOn ? "1" : "0"); renderToggles(); e.currentTarget.blur(); };
     $("tglGuide").onclick = e => {
       guideOn = !guideOn; localStorage.setItem("scoutGameGuide", guideOn ? "1" : "0"); renderToggles(); e.currentTarget.blur();

@@ -348,10 +348,10 @@
         nihongo: "日本語 単語", bunsho: "日本語 文章", eitango: "英語 単語", eibun: "英語 文章", programming: "プログラミング", kigou: "記号" };
       const ROW = { syokyu: 0, syokyu2: 0, cyukyu1: 1, jyokyu1: 2, nihongo: 0, bunsho: 0, eitango: 1, eibun: 1, programming: 2, kigou: 2 };
       const YUBI = ["syokyu", "syokyu2", "cyukyu1", "jyokyu1"];
-      if (!window.rGrp) window.rGrp = YUBI.includes(level) ? "yubi" : "tango";
+      if (!window.rGrp) window.rGrp = localStorage.getItem("neoRecTab") || (YUBI.includes(level) ? "yubi" : "tango");   // ページを移っても、前のタブのまま
       document.querySelectorAll(".rtabs .grpBtn").forEach(t => {
         t.classList.toggle("on", t.dataset.grp === window.rGrp);
-        t.onclick = () => { window.rGrp = t.dataset.grp; renderLevels(); };
+        t.onclick = () => { window.rGrp = t.dataset.grp; try { localStorage.setItem("neoRecTab", window.rGrp); } catch (e) {} renderLevels(); };
       });
       const mine = LEVELS.filter(([id]) => (window.rGrp === "yubi") === YUBI.includes(id));
       const btn = ([id]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}">${NAME[id] || id}<span class="cnt"><b>${(all[id] || []).length}</b>回</span></button>`;
