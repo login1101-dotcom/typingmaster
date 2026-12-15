@@ -29,16 +29,22 @@
 
   <style>
     .index-layout { max-width: 1412px !important; margin: 10px auto !important; box-sizing: border-box; }
+    /* 全体の画面にはスクロールバーを出さない（下の余白をなくす） */
+    html { overflow-y: auto !important; scrollbar-gutter: stable; }   /* バーは出さず、すき間だけ残す（ほかのページと位置をそろえるため） */
+    @media (min-width: 769px) { body { margin-bottom: 0 !important; padding-bottom: 0 !important; } .index-layout { margin-bottom: 0 !important; padding-bottom: 0 !important; } .content-card { margin-bottom: 0 !important; padding-bottom: 8px !important; } }
     .content-card { width: 660px !important; margin: 0 auto !important; box-sizing: border-box; text-align: left; position: relative; }
     .content-card #visit-counter.bcounter { position: absolute; top: auto; bottom: 12px; right: 16px; min-width: 0 !important; margin-left: 0 !important; text-align: right !important; font-size: 12px; color: #64748b; }
     .content-card h1 { text-align: center; color: #00796b !important; margin-bottom: 6px; }
     .lead { text-align: center; color: #334155; margin: 0 0 18px; line-height: 1.7; }
 
     /* 書き込み欄 */
-    .bform { margin-top: 12px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 16px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+    .bform { margin-top: 12px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
     .bform label { font-weight: 700; font-size: 14px; color: #334155; }
     .bform input[type=text], .bform textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
-    .bform textarea { height: 72px; resize: vertical; }
+    .bform textarea { height: 56px; resize: none; flex: 1; min-width: 0; }
+    .bform #bname { width: 230px; padding: 5px 10px; }
+    .bform #bsend { height: 56px; }
+    .bform .msg { flex: 1; font-size: 13px; margin: 0 !important; min-height: 0; }
     .bform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .bform .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .bform .count { font-size: 12px; color: #64748b; }
@@ -57,7 +63,7 @@
     .filters button { font: inherit; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 14px; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; }
     .filters button.on { background: #1e293b; border-color: #1e293b; color: #fff; }
     /* チャット：左が管理人、右がお客さん */
-    .chat { border: 1px solid #cbd5e1; border-radius: 10px; background: #eef4fb; padding: 16px 14px 6px; height: 440px; overflow-y: auto; box-sizing: border-box; }
+    .chat { border: 1px solid #cbd5e1; border-radius: 10px; background: #eef4fb; padding: 16px 14px 6px; height: 300px; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; }
     .ln { display: flex; gap: 8px; margin-bottom: 14px; align-items: flex-start; }
     .ln.me { justify-content: flex-end; }
     .ava { flex: 0 0 36px; height: 36px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
@@ -133,20 +139,21 @@
           <div class="chat" id="list"><p class="empty">読みこみ中…</p></div>
 
           <form class="bform" id="bform" autocomplete="off">
-            <label for="bname">お名前（なくてもOK）</label>
-            <input type="text" id="bname" maxlength="20" placeholder="名無しさん">
-            <label for="bbody">メッセージ</label>
-            <textarea id="bbody" maxlength="500" placeholder="例：英語の単語でも練習したいです"></textarea>
-            <div class="hp" aria-hidden="true"><input type="text" id="bweb" tabindex="-1"></div>
             <div class="row">
+              <label for="bname">お名前</label>
+              <input type="text" id="bname" maxlength="20" placeholder="なくてもOK（名無しさん）">
               <p class="msg" id="bmsg"></p>
               <span class="count" id="bcount">0 / 500</span>
+            </div>
+            <div class="hp" aria-hidden="true"><input type="text" id="bweb" tabindex="-1"></div>
+            <div class="row">
+              <textarea id="bbody" maxlength="500" aria-label="メッセージ" placeholder="メッセージ（例：英語の単語でも練習したいです）"></textarea>
               <button class="bb" type="submit" id="bsend">送る</button>
             </div>
             <p class="note">チャットは、このページでだれでも読めます。お返事は、管理人が読んでからになります。URLは書けません。ルールに合わない書き込みは、管理人が消すことがあります。</p>
           </form>
 
-          <div class="back-link" style="margin-top: 30px; text-align: center;">
+          <div class="back-link" style="margin-top: 8px; text-align: center;">
             <a href="/">TOPに戻る</a>
           </div>
         </div>
@@ -270,6 +277,19 @@
       } catch (err) { $("bmsg").className = "msg ng"; $("bmsg").textContent = "送れませんでした。時間をおいてもう一度どうぞ"; }
       $("bsend").disabled = false;
     };
+
+    // 送る欄まで1画面に入るように、チャットの高さを画面に合わせる（動くのはチャットの中だけ）
+    function fit() {
+      const l = $("list"), card = document.querySelector(".content-card"), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 4;
+      const other = card.getBoundingClientRect().bottom + scrollY - l.offsetHeight;
+      l.style.height = Math.max(180, Math.floor(innerHeight - other - 10)) + "px";
+      if (atEnd) l.scrollTop = l.scrollHeight;
+    }
+    addEventListener("resize", fit);
+    addEventListener("load", fit);
+    new ResizeObserver(fit).observe($("bform"));
+    new ResizeObserver(fit).observe($("adminBar"));
+    fit();
 
     load();
   })();
