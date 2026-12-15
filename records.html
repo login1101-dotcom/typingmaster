@@ -45,6 +45,11 @@
     .levels button .cnt { font-size:12px; }
     .levels button .cnt b { font-size:22px; margin-right:1px; }
     /* 案B：トップと同じタブとボタン */
+    .rthead { display:flex; justify-content:space-between; align-items:flex-end; }
+    /* タブの右はし：最高到達点（このレベルでいちばん上まで行った肩書き）と、そこに初めて着いた日時 */
+    .best { text-align:right; white-space:nowrap; line-height:1.3; padding:0 4px 3px 0; font-size:14px; font-weight:700; color:#334155; font-variant-numeric:tabular-nums; }
+    .best b { font-size:17px; font-weight:900; color:#e11d48; margin-left:6px; }
+    .best small { display:block; font-size:12px; color:#64748b; }
     .rtabs { display:flex; align-items:flex-end; gap:0; background:#dee1e6; border-radius:10px 10px 0 0; width:fit-content; max-width:100%; }
     .rtabs .rtabnote { align-self:center; font-size:12px; font-weight:700; color:#64748b; padding:0 12px; white-space:nowrap; }
     .rtabs .grpBtn { position:relative; z-index:2; margin:0; font-size:15px; font-weight:700; padding:9px 18px 8px; border:none; border-radius:10px 10px 0 0; background:transparent; color:#1e293b; cursor:pointer; font-family:inherit; white-space:nowrap; }
@@ -153,7 +158,10 @@
     .pager .spd select { height:40px; box-sizing:border-box; font-size:18px; font-weight:900; padding:0 8px; border:2px solid #111; border-radius:8px; background:#fff; vertical-align:middle; cursor:pointer; }
     .pager .play { width:auto; padding:0 14px; font-size:15px; white-space:nowrap; }
     .pager { gap:8px; }
-    .pager .now { min-width:150px; }
+    .pager { gap:6px; }
+    .pager .play { padding:0 8px; }
+    .pager .now { min-width:156px; font-size:20px; white-space:nowrap; }   /* 回数が3けたでも折り返さない */
+    .pager .now small { font-size:13px; }
     input[type=range] { width:100%; margin:8px 0 6px; }
     #slider { display:none; }   /* 進みぐあいのバーは出さない */
     #viewer { margin-top:5px; }
@@ -161,7 +169,7 @@
     #viewer .pager { margin-top:0; }
     #viewer .info { margin-top:3px; }   /* 通算の行の上下すきまを半分に（8→4、6→3） */   /* キーボードのすぐ下に「記録を連続で見返す」 */
     /* 回を切りかえても文字が動かないように、5つの場所の幅を決めておく */
-    .info { display:grid; align-items:center; grid-template-columns: repeat(5, 1fr); font-size:15px; color:#334155; font-weight:700; margin-top:6px; font-variant-numeric: tabular-nums; }
+    .info { display:grid; align-items:center; grid-template-columns: repeat(4, 1fr); font-size:15px; color:#334155; font-weight:700; margin-top:6px; font-variant-numeric: tabular-nums; }
     .info span { text-align:center; white-space:nowrap; line-height:30px; }
     .info { min-height:32px; }
     .info .emname { display:inline-block; width:200px; text-align:right; font-style:normal; }   /* 記録がないときも同じ高さ（下がずれないように） */
@@ -252,7 +260,10 @@
   <div class="wrap">
     <h1>あなたの成長記録</h1>
 
+    <div class="rthead">
     <div class="rtabs"><button type="button" class="grpBtn" data-grp="yubi">指を決めて練習した結果</button><button type="button" class="grpBtn" data-grp="tango">単語を決めて練習した結果</button></div>
+    <div class="best" id="bestBox"></div>
+    </div>
     <div class="card topbar rbox">
       <div class="levels" id="levels"></div>
       <div class="viewbtns"><span class="viewhint">記録をみる→</span><button type="button" class="vbtn" data-view="kb">キーボードで確認する</button><button type="button" class="vbtn" data-view="data">データで確認する</button></div>
@@ -267,7 +278,7 @@
     <div id="viewer">
       <div class="viewer-title">記録を連続で見返す（キーボードの色がうすくなれば成長しています）</div>
       <div class="pager">
-        <button type="button" class="play" id="totalBtn">通算</button>
+        <button type="button" class="play" id="totalBtn">通算を表示</button>
         <button type="button" id="prev">◀</button>
         <div class="now" id="now"></div>
         <button type="button" id="next">▶</button>
@@ -385,6 +396,13 @@
       const lv = LEVELS.find(l => l[0] === level), name = lv[1] + " " + lv[2];
       $("countBody").innerHTML =
         `<div class="sub">「${name}」で　今日 ${today}回 ／ 遊んだ日 ${days}日</div>`;
+    }
+
+    function renderBest() {
+      let b = null; list().forEach(x => { if (!b || rankOf(x) > rankOf(b)) b = x; });   // 同じ肩書きなら、初めて着いた回
+      if (!b) { $("bestBox").innerHTML = ""; return; }
+      const d = new Date(b.date), p = n => String(n).padStart(2, "0");
+      $("bestBox").innerHTML = `最高到達点<b>${RANKS[rankOf(b)]}</b><small>${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${d.getHours()}:${p(d.getMinutes())}</small>`;
     }
 
     // 何ができないか：最近5回でまちがいが多いキー
@@ -610,7 +628,7 @@
     function show() {
       const L = list();
       const has = L.length > 0;
-      renderCount();
+      renderCount(); renderBest();
       ["secWeak", "secGood", "secSpeed", "secAcc"].forEach(id => $(id).style.display = has ? "" : "none");
       if (has) {
         renderWeak(); renderGood();
@@ -637,7 +655,7 @@
       if (view === "data") renderData();
       if (mode === "total") {   // 通算：このレベルの全部の回を合わせて見る
         const recs = keyRecs();
-        $("now").innerHTML = `通算 <small>／ 全${L.length}回</small>`;
+        $("now").innerHTML = `全${L.length}回`;   // 「◀ ▶」の並びには通算を入れない
         $("slider").max = L.length; $("slider").value = L.length;
         $("prev").disabled = false; $("next").disabled = true;
         if (recs.length) {
@@ -662,7 +680,6 @@
       const total = Object.values(r.miss || {}).reduce((a, b) => a + b, 0);
       $("info").innerHTML =
         `<span><i class="dt"><i class="d2">${d.getMonth() + 1}</i>月<i class="d2">${d.getDate()}</i>日 <i class="d2">${d.getHours()}</i>:${String(d.getMinutes()).padStart(2, "0")}</i></span>` +
-        `<span>肩書き<i class="val" style="width:64px"><b>${r.clear ? "神" : r.best}</b></i></span>` +
         `<span>速さ<i class="val" style="width:104px"><b>${Number(r.speed).toFixed(1)}</b> キー/秒</i></span>` +
         `<span>正確さ<i class="val" style="width:58px"><b>${r.acc}</b> %</i></span>` +
         `<span>まちがい<i class="val" style="width:58px"><b>${total}</b> 回</i></span>`;
