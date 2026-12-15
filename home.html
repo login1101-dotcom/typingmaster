@@ -142,7 +142,7 @@
     .mkb-row:nth-child(3) span:nth-child(5)::before { width: 21px; }
     .mkb-row:nth-child(4) span:nth-child(5)::before { display: none; }
     /* 中央の2列（5 6・T Y・G H・B N）をはさむ赤い線2本。真ん中の線は出さない。いちばん上のキーボードだけ */
-    .mid2 .mkb-row:nth-child(3) span:nth-child(5), .mid2 .mkb-row:nth-child(3) span:nth-child(6) { background: #fff; }   /* GとHは枠だけ色つき */
+    .mid2 .mkb-row:nth-child(3) span:nth-child(5), .mid2 .mkb-row:nth-child(3) span:nth-child(6), .mid2 .mkb-row:nth-child(3) span:nth-child(11) { background: #fff; }   /* G・H・: は枠だけ色つき（指を置かないキー） */
     .mid2 .mkb-row span:nth-child(5)::after, .mid2 .mkb-row span:nth-child(5)::before { display: none !important; }
     .mid2 .mkb-row span:nth-child(4)::after, .mid2 .mkb-row span:nth-child(6)::after { content: ""; position: absolute; top: -3px; right: -4px; width: 5px; height: calc(100% + 6px); background: red; pointer-events: none; z-index: 1; }
     .mid2 .mkb-row span:nth-child(4)::before, .mid2 .mkb-row span:nth-child(6)::before { content: ""; position: absolute; left: calc(100% - 1px); bottom: -4px; height: 5px; background: red; pointer-events: none; z-index: 1; }
