@@ -208,6 +208,11 @@
     .big small { font-size:18px; color:#64748b; margin-left:4px; }
     .sub { text-align:center; font-size:15px; color:#475569; font-weight:700; margin-top:6px; }
     .quote { text-align:center; font-size:17px; color:#334155; margin:14px auto 2px; max-width:640px; line-height:1.7; font-weight:700; }
+    /* 今日の回数と名言の箱：上・間・下・上の箱とのすき間を全部5に */
+    #secCount { padding:5px 10px !important; }
+    .vbox[style*="none"] + .vbox[style*="none"] ~ #secCount { margin-top:5px; }   /* キーボードもデータも閉じているとき */
+    #secCount .sub { margin:0; line-height:18px; }
+    #secCount .quote { margin:5px auto 0; line-height:20px; }
     .lines { list-style:none; margin:0; padding:0; font-size:17px; line-height:1.8; color:#1e293b; text-align:left; max-width:640px; margin:0 auto; }
     .lines li { padding:6px 0; border-bottom:1px dashed #e2e8f0; }
     .lines li:last-child { border-bottom:none; }
