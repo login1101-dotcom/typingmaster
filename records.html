@@ -677,9 +677,10 @@
       if (view === "data") renderData();
       if (mode === "total") {   // 通算：このレベルの全部の回を合わせて見る
         const recs = keyRecs();
-        $("now").innerHTML = `全${L.length}回`;   // 「◀ ▶」の並びには通算を入れない
-        $("slider").max = L.length; $("slider").value = L.length;
-        $("prev").disabled = false; $("next").disabled = true;
+        idx = Math.min(Math.max(idx, 0), L.length - 1);
+        $("now").innerHTML = `${idx + 1}回目 <small>／ 全${L.length}回</small>`;   // 通算のときも、今の回の表示はそのまま
+        $("slider").max = L.length; $("slider").value = idx + 1;
+        $("prev").disabled = idx === 0; $("next").disabled = idx === L.length - 1;
         if (recs.length) {
           const A = aggKeys(recs); let req = 0, bad = 0, to = 0;
           Object.values(A).forEach(v => { req += v.req; bad += badOf(v); to += v.timeout; });
@@ -751,10 +752,10 @@
 
     $("spd").value = localStorage.getItem("neoReplaySec") || "1";
     $("spd").onchange = () => { localStorage.setItem("neoReplaySec", $("spd").value); if (timer) { stop(); } $("spd").blur(); };
-    $("prev").onclick = () => { stop(); if (mode === "total") { mode = "one"; idx = list().length - 1; } else idx--; show(); };
+    $("prev").onclick = () => { stop(); mode = "one"; idx--; show(); };
     $("next").onclick = () => { stop(); mode = "one"; idx++; show(); };
     $("slider").oninput = e => { stop(); mode = "one"; idx = Number(e.target.value) - 1; show(); };
-    $("totalBtn").onclick = () => { stop(); mode = "total"; show(); $("totalBtn").blur(); };
+    $("totalBtn").onclick = () => { stop(); mode = mode === "total" ? "one" : "total"; show(); $("totalBtn").blur(); };
     // キーボードのキーを押すと、そのキーのくわしい数
     $("keyboardBox").addEventListener("click", e => { const k = e.target.closest(".key"); if (!k) return; selKey = selKey === k.dataset.key ? null : k.dataset.key; renderKeyDetail(); });
     // キーボードで確認／数値データで確認
@@ -771,8 +772,8 @@
     ["keydown", "keyup"].forEach(t => window.addEventListener(t, e => {
       e.stopImmediatePropagation();
       if (t !== "keydown") return;
-      if (e.key === "ArrowLeft" && (mode === "total" || idx > 0)) { stop(); if (mode === "total") { mode = "one"; idx = list().length - 1; } else idx--; show(); }
-      if (e.key === "ArrowRight" && mode === "one" && idx < list().length - 1) { stop(); idx++; show(); }
+      if (e.key === "ArrowLeft" && idx > 0) { stop(); mode = "one"; idx--; show(); }
+      if (e.key === "ArrowRight" && idx < list().length - 1) { stop(); mode = "one"; idx++; show(); }
     }, true));
 
     window.addEventListener("DOMContentLoaded", () => {
