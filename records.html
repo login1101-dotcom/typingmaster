@@ -181,6 +181,8 @@
     .info i.dt { font-style:normal; display:inline-block; width:8em; text-align:left; font-size:20px; font-weight:700; color:#111; }   /* 日付も、けた数で動かないように */
     .info i.d2 { font-style:normal; display:inline-block; width:2ch; text-align:right; }   /* 月・日・時は2けた分の場所をとる（7日→11日でもずれない） */
     .info b { font-size:20px; color:#111; }
+    .info i.val b { display:inline-block; width:3ch; text-align:right; }   /* けた数が変わっても「回」「%」「キー/秒」が動かないように（3けたまで） */
+    .info i.val { margin-left:2px; }
 
     /* キーボード：ゲームと同じすっきりした形 */
     #keyboardBox .key { border:1px solid #ccc !important; background:#fff; transition: background-color .25s; }
@@ -691,9 +693,9 @@
       const total = Object.values(r.miss || {}).reduce((a, b) => a + b, 0);
       $("info").innerHTML =
         `<span><i class="dt"><i class="d2">${d.getMonth() + 1}</i>月<i class="d2">${d.getDate()}</i>日 <i class="d2">${d.getHours()}</i>:${String(d.getMinutes()).padStart(2, "0")}</i></span>` +
-        `<span>速さ<i class="val" style="width:104px"><b style="color:${iro("speed", Number(r.speed))}">${Number(r.speed).toFixed(1)}</b> キー/秒</i></span>` +
-        `<span>正確さ<i class="val" style="width:58px"><b style="color:${iro("acc", r.acc)}">${r.acc}</b> %</i></span>` +
-        `<span>まちがい<i class="val" style="width:58px"><b style="color:${iro("miss", total)}">${total}</b> 回</i></span>`;
+        `<span>速さ<i class="val" style="width:112px"><b style="color:${iro("speed", Number(r.speed))}">${Number(r.speed).toFixed(1)}</b> キー/秒</i></span>` +
+        `<span>正確さ<i class="val" style="width:64px"><b style="color:${iro("acc", r.acc)}">${r.acc}</b> %</i></span>` +
+        `<span>まちがい<i class="val" style="width:64px"><b style="color:${iro("miss", total)}">${total}</b> 回</i></span>`;
       paint(r.miss);
       renderKeyDetail();
     }
