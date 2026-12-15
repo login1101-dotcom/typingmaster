@@ -144,13 +144,20 @@
     /* このページだけ見出しの上のすき間を小さく（共通は45px） */
     .content-card h3 { margin-top: 20px; }
     /* 記事の折りたたみ：題名を押すと開く */
-    .kiji { border: 2px solid #cbd5e1; border-radius: 10px; margin: 12px 0; background: #fff; }
-    .kiji > summary { list-style: none; cursor: pointer; position: relative; padding: 14px 84px; font-size: 18px; font-weight: 900; line-height: 1.6; color: #00796b; border-radius: 8px; text-align: center; }
+    @media (min-width: 769px) { .three-col .content-card { align-self: stretch !important; } }   /* 開いても閉じても同じはば */
+    .kiji { border: 2px solid #cbd5e1; border-radius: 10px; margin: 8px 0; background: #fff; }
+    .kiji > summary { list-style: none; cursor: pointer; position: relative; padding: 10px 84px; font-size: 18px; font-weight: 900; line-height: 1.6; color: #00796b; border-radius: 8px; text-align: center; }
     .kiji > summary::-webkit-details-marker { display: none; }
     .kiji > summary:hover { background: #f0fdfa; }
     .kiji > summary::after { content: "読む ▼"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 14px; color: #2563eb; }
     .kiji[open] > summary::after { content: "閉じる ▲"; }
     .kiji[open] { padding: 0 4px 8px; }
+    /* 別ページから読みこんだ記事は、元のページと同じ左そろえ */
+    .content-card .kiji-body { padding: 0 20px; text-align: left; }
+    .content-card .kiji-body p { text-align: left; }
+    .content-card .kiji-body h2 { font-size: 20px; text-align: left; margin: 26px 0 12px; padding-bottom: 6px; border-bottom-width: 2px; }
+    .kiji-body .rt { border-collapse: collapse; margin: 10px 0 16px; width: 100%; }
+    .kiji-body .rt th, .kiji-body .rt td { border: 1px solid #888; padding: 6px 10px; text-align: left; }
     .kiji-close { font: inherit; font-size: 15px; font-weight: 700; color: #2563eb; background: #fff; border: 2px solid #2563eb; border-radius: 8px; padding: 6px 22px; cursor: pointer; }
     /* 左右の箱の高さをそろえる */
     .lr { grid-auto-flow: row dense; align-items: stretch; row-gap: 0; }
@@ -314,32 +321,77 @@
           </div>
 
           <p class="big center">まずはここまで身につけましょう！</p>
-          <p><button type="button" class="kiji-close" onclick="var d=this.closest('details');d.open=false;d.scrollIntoView({block:'nearest'});">閉じる ▲</button></p>
+          <p><button type="button" class="kiji-close">閉じる ▲</button></p>
           </details>
 
-          <p class="center"><a class="start-btn" href="/">TOPに戻る</a></p>
+          <!-- ここから下は別ページの記事。押したときに、その記事のページから中身を読みこむ（中身を直すときは article◯.html のほうを直す） -->
+          <details class="kiji" data-src="/article1">
+          <summary>ホームポジションとは？</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article1">この記事だけのページで読む</a></p>
+          </details>
+          <details class="kiji" data-src="/article2">
+          <summary>正しい姿勢でタイピング</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article2">この記事だけのページで読む</a></p>
+          </details>
+          <details class="kiji" data-src="/article3">
+          <summary>よく使うキー配置</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article3">この記事だけのページで読む</a></p>
+          </details>
+          <details class="kiji" data-src="/article4">
+          <summary>ミスタイプを防ぐコツ</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article4">この記事だけのページで読む</a></p>
+          </details>
+          <details class="kiji" data-src="/article5">
+          <summary>タイピング速度を上げる方法</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article5">この記事だけのページで読む</a></p>
+          </details>
+          <details class="kiji" data-src="/article6">
+          <summary>練習の継続と習慣化</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article6">この記事だけのページで読む</a></p>
+          </details>
+          <details class="kiji" data-src="/article7">
+          <summary>ブラインドタッチのメリット</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article7">この記事だけのページで読む</a></p>
+          </details>
+          <details class="kiji" data-src="/article8">
+          <summary>キーボードの種類を知ろう</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article8">この記事だけのページで読む</a></p>
+          </details>
+          <details class="kiji" data-src="/article9">
+          <summary>実践で役立つショートカット</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article9">この記事だけのページで読む</a></p>
+          </details>
+          <details class="kiji" data-src="/article10">
+          <summary>よくある質問（FAQ）</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article10">この記事だけのページで読む</a></p>
+          </details>
+          <details class="kiji" data-src="/article11">
+          <summary>ローマ字入力の打ち方一覧</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article11">この記事だけのページで読む</a></p>
+          </details>
+          <details class="kiji" data-src="/article12">
+          <summary>ブラインドタッチとタッチタイピングの違い</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article12">この記事だけのページで読む</a></p>
+          </details>
+          <details class="kiji" data-src="/article13">
+          <summary>日本語入力の句読点・記号の打ち方</summary>
+          <div class="kiji-body"></div>
+          <p><button type="button" class="kiji-close">閉じる ▲</button>　<a href="/article13">この記事だけのページで読む</a></p>
+          </details>
 
-          <div class="article-links">
-            <a href="/article1">ホームポジションとは？</a>
-            <a href="/article2">正しい姿勢でタイピング</a>
-            <a href="/article3">よく使うキー配置</a>
-            <a href="/article4">ミスタイプを防ぐコツ</a>
-            <a href="/article5">タイピング速度を上げる方法</a>
-            <a href="/article6">練習の継続と習慣化</a>
-            <a href="/article7">ブラインドタッチのメリット</a>
-            <a href="/article8">キーボードの種類を知ろう</a>
-            <a href="/article9">実践で役立つショートカット</a>
-            <a href="/article10">よくある質問（FAQ）</a>
-            <a href="/article11">ローマ字入力の打ち方一覧</a>
-            <a href="/article12">ブラインドタッチとタッチタイピングの違い</a>
-            <a href="/article13">日本語入力の句読点・記号の打ち方</a>
-          </div>
-
-
-
-          <div class="back-link">
-            <a href="/">TOPに戻る</a>
-          </div>
+          <p class="center" style="margin-top:20px"><a class="start-btn" href="/">TOPに戻る</a></p>
         </div>
       </div>
 
@@ -357,6 +409,25 @@
     </div>
   </div>
 
+  <script>
+  // 記事の折りたたみ：開いたときに1回だけ、その記事のページから本文を読みこむ
+  (function () {
+    document.querySelectorAll(".kiji").forEach(function (d) {
+      d.querySelector(".kiji-close").onclick = function () { d.open = false; d.scrollIntoView({ block: "nearest" }); };
+      var src = d.dataset.src, box = d.querySelector(".kiji-body"), done = false;
+      if (!src) return;
+      d.addEventListener("toggle", function () {
+        if (!d.open || done) return;
+        done = true; box.textContent = "読みこみ中…";
+        fetch(src).then(function (r) { return r.ok ? r : fetch(src + ".html"); }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+          var c = new DOMParser().parseFromString(t, "text/html").querySelector(".content");
+          c.querySelectorAll(".back, script, h1").forEach(function (e) { e.remove(); });
+          box.replaceChildren.apply(box, Array.from(c.childNodes));
+        }).catch(function () { done = false; box.textContent = "読みこめませんでした。下の「この記事だけのページで読む」から開いてください。"; });
+      });
+    });
+  })();
+  </script>
   <script src="start.js"></script>
 <script src="adalign.js?v=2"></script>
 <script src="newbadge.js?v=2"></script>
