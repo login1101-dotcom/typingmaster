@@ -130,11 +130,15 @@
       .rbox .levels[data-grp="tango"] button { width:240px; }
       .rbox .levels button[data-lv="syokyu"] { width:340px; }
       .rbox .levels button[data-lv="syokyu2"] { width:356px; }
-      .rbox .levels button[data-lv="cyukyu1"] { width:516px; }
-      .rbox .levels button[data-lv="jyokyu1"] { width:318px; }
+      .rbox .levels button[data-lv="cyukyu1"], .rbox .levels button[data-lv="jyokyu1"] { width:704px; }   /* 初級1＋初級2の列と同じはば（回数を上下でそろえる） */
+      .rbox .levels button { position:relative; padding-right:84px; }   /* 「○回分」は右はしに固定して、上下のボタンでそろえる */
+      .rbox .levels button .cnt:not(.cntL) { position:absolute; right:10px; top:50%; transform:translateY(-50%); width:auto; font-size:18px; }
+      .rbox .levels button[data-lv="cyukyu1"], .rbox .levels button[data-lv="jyokyu1"] { padding-left:84px; }
     }
     @media (min-width: 769px) and (max-width: 1399px) {   /* 画面がせまいとき、箱からはみ出さないように */
-      .rbox .levels button { padding:6px 4px; gap:4px; }
+      .rbox .levels button { padding-left:4px; padding-right:80px; }
+      .rbox .levels button .cnt:not(.cntL) { right:6px; }
+      .rbox .levels button[data-lv="cyukyu1"], .rbox .levels button[data-lv="jyokyu1"] { width:654px; }
       .rbox .levels button[data-lv="syokyu"] { width:315px; }
       .rbox .levels button[data-lv="syokyu2"] { width:331px; }
     }

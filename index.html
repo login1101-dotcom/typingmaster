@@ -319,11 +319,11 @@
       .levels[data-grp="tango"] button { width:240px; }
       .levels button[data-lv="syokyu"] { width:340px; }
       .levels button[data-lv="syokyu2"] { width:356px; }
-      .levels button[data-lv="cyukyu1"] { width:516px; }
-      .levels button[data-lv="jyokyu1"] { width:318px; }
+      .levels button[data-lv="cyukyu1"], .levels button[data-lv="jyokyu1"] { width:704px; }   /* 初級1＋初級2の列と同じはば（回数を上下でそろえる） */
     }
     @media (min-width: 769px) and (max-width: 1399px) {   /* 画面がせまいとき、箱からはみ出さないように */
       .levels button { padding:6px 4px; gap:4px; }
+      .levels button[data-lv="cyukyu1"], .levels button[data-lv="jyokyu1"] { width:654px; }
       .levels button[data-lv="syokyu"] { width:315px; }
       .levels button[data-lv="syokyu2"] { width:331px; }
     }
