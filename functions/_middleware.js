@@ -39,7 +39,7 @@ export function choice(request) {
 const WAKU = '<p style="font-size:13px;color:#666;margin:40px 0;text-align:center;">ここに広告が出ます</p>';
 
 function hearts(now) {
-  const b = (mode, label) => `<button type="button" data-mode="${mode}" aria-pressed="${now === mode}" style="border:none;background:none;cursor:pointer;padding:4px 14px;font-size:12px;color:#666;"><span style="display:block;font-size:26px;line-height:1.2;color:#e11d48;">${now === mode ? "♥" : "♡"}</span>${label}</button>`;
+  const b = (mode, label) => `<button type="button" data-mode="${mode}" aria-pressed="${now === mode}" style="border:none;background:none;cursor:pointer;padding:4px 14px;font-size:12px;color:#666;"><span style="display:block;font-size:26px;line-height:1.2;color:${now === mode ? "#e11d48" : "#d1d5db"};">♥</span>${label}</button>`;
   return `<div style="text-align:center;margin-top:16px;">${b("off", "出さない")}${b("on", "出す（10分）")}${b("auto", "おまかせ")}<p id="heartMsg" style="font-size:12px;color:#666;margin:4px 0 0;"></p></div>
 <script>document.querySelectorAll("[data-mode]").forEach(function (b) { b.onclick = function () {
   fetch("/api/koukoku", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ mode: b.dataset.mode }) })
