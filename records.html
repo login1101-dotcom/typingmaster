@@ -47,9 +47,10 @@
     /* 案B：トップと同じタブとボタン */
     .rthead { display:flex; justify-content:space-between; align-items:flex-end; }
     /* タブの右はし：最高到達点（このレベルでいちばん上まで行った肩書き）と、そこに初めて着いた日時 */
-    .best { text-align:right; white-space:nowrap; line-height:1.3; padding:0 4px 3px 0; font-size:14px; font-weight:700; color:#334155; font-variant-numeric:tabular-nums; }
+    .best { text-align:right; white-space:nowrap; height:36px; line-height:36px; padding:0 4px 0 0; font-size:14px; font-weight:700; color:#334155; font-variant-numeric:tabular-nums; }
     .best b { font-size:17px; font-weight:900; color:#e11d48; margin-left:6px; }
-    .best small { display:block; font-size:12px; color:#64748b; }
+    .best small { margin-left:8px; font-size:13px; color:#64748b; }   /* 横1行 */
+    @media (max-width:1399px) { .best { font-size:12px; } .best b { font-size:15px; margin-left:4px; } .best small { font-size:12px; margin-left:5px; } }
     .rtabs { display:flex; align-items:flex-end; gap:0; background:#dee1e6; border-radius:10px 10px 0 0; width:fit-content; max-width:100%; }
     .rtabs .rtabnote { align-self:center; font-size:12px; font-weight:700; color:#64748b; padding:0 12px; white-space:nowrap; }
     .rtabs .grpBtn { position:relative; z-index:2; margin:0; font-size:15px; font-weight:700; padding:9px 18px 8px; border:none; border-radius:10px 10px 0 0; background:transparent; color:#1e293b; cursor:pointer; font-family:inherit; white-space:nowrap; }
@@ -402,7 +403,7 @@
       let b = null; list().forEach(x => { if (!b || rankOf(x) > rankOf(b)) b = x; });   // 同じ肩書きなら、初めて着いた回
       if (!b) { $("bestBox").innerHTML = ""; return; }
       const d = new Date(b.date), p = n => String(n).padStart(2, "0");
-      $("bestBox").innerHTML = `最高到達点<b>${RANKS[rankOf(b)]}</b><small>${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${d.getHours()}:${p(d.getMinutes())}</small>`;
+      $("bestBox").innerHTML = `最高到達点<b>${RANKS[rankOf(b)]}</b><small>${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${p(d.getMinutes())}</small>`;
     }
 
     // 何ができないか：最近5回でまちがいが多いキー
