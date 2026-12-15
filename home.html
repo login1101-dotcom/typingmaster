@@ -110,11 +110,22 @@
     .content-card, .content-card p { text-align: center; }   /* このページは全部中央そろえ */
     .content-card .hook { justify-content: center; }
     .keys { font-family: Menlo, Consolas, monospace; font-weight: bold; font-size: 1.15rem; letter-spacing: 1px; color: #00796b; }
-    .mkb { display: inline-block; margin: 12px auto; padding: 8px; border: 2px solid #ccc; border-radius: 10px; background: #fff; }
-    .content-card .mkb { display: block; width: fit-content; }
-    .mkb-row { display: flex; gap: 3px; margin: 3px 0; }
-    .mkb-row span { width: 34px; height: 34px; border: 1px solid #ccc; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #999; background: #fafafa; }
-    .mkb-row span.on { background: #fce4ec; border: 2px solid #d81b60; color: #222; font-weight: bold; }
+    /* キーボードの図（トップの keyboard.css・keyboard.js と同じ大きさ・同じ文字） */
+    .mkb { width: fit-content; margin: 12px auto; padding: 10px; border: 2px solid #ccc; border-radius: 12px; background: #fff; color: #222; }
+    .mkb-row { display: flex; justify-content: center; margin: 1px 0; }
+    .mkb-row span { position: relative; flex: none; box-sizing: border-box; width: 40px; height: 40px; margin: 2px; border-radius: 6px; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-size: 18px; line-height: 1; background: #fff; box-shadow: inset 0 0 0 1px #ccc; }
+    .mkb-row span.on { font-weight: bold; }
+    .mkb-row span.on.L { background: #e3f2fd; box-shadow: inset 0 0 0 2px #1976d2; }
+    .mkb-row span.on.R { background: #fce4ec; box-shadow: inset 0 0 0 2px #d81b60; }
+    .mkb-row span.on.waku { background: #fff; }   /* 枠だけ色つき（指を置かないキー） */
+    .mkb-row .ring { box-sizing: border-box; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: 2px solid #555; border-radius: 50%; font-weight: inherit; }
+    /* 赤いギザギザの線：class="ln" のキーの右どなり */
+    .mkb-row .ln::after { content: ""; position: absolute; z-index: 1; top: -5px; right: -4.5px; width: 5px; height: calc(100% + 5px); background: red; }
+    .mkb-row .ln::before { content: ""; position: absolute; z-index: 1; bottom: -5px; left: calc(100% - .5px); height: 5px; background: red; }
+    .mkb-row:nth-child(1) .ln::before { width: 29px; }
+    .mkb-row:nth-child(2) .ln::before { width: 15px; }
+    .mkb-row:nth-child(3) .ln::before { width: 27px; }
+    @media (max-width: 720px) { .mkb { zoom: .5; } }
     .hook { display: flex; align-items: center; gap: 14px; background: #f5fbfa; border: 1px solid #b2dfdb; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
     .hook-side { flex: 0 0 auto; background: #00796b; color: #fff; font-weight: bold; border-radius: 6px; padding: 4px 10px; }
     .hook-word { font-size: 1.15rem; font-weight: bold; }
@@ -122,8 +133,6 @@
     .kw-flag { margin-left: auto; flex: 0 0 auto; }
     .hook-img { max-width: 100%; height: auto; border-radius: 10px; }
     .start-btn { display: inline-block; background: #00796b; color: #fff !important; font-weight: bold; padding: 12px 24px; border-radius: 24px; text-decoration: none; }
-    .mkb-row span.on.L { background: #e3f2fd; border-color: #1976d2; }
-    .mkb-row span.on.R { background: #fce4ec; border-color: #d81b60; }
     .lr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
     .lr-head { text-align: center; font-weight: bold; color: #fff; border-radius: 8px; padding: 4px; margin-bottom: 6px; }
     .lr-L .lr-head { background: #1976d2; } .lr-R .lr-head { background: #d81b60; }
@@ -132,25 +141,6 @@
     .hook-side.L { background: #1976d2; } .hook-side.R { background: #d81b60; }
     .lr .kw-flag { margin-left: auto; width: 72px; height: 36px; }
     @media (max-width: 560px) { .lr { grid-template-columns: 1fr; } }
-    .mkb-row span .ring { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 2px solid #222; border-radius: 50%; font-weight: bold; color: #222; }
-    /* 左右を分ける赤い階段線（5|6・T|Y・G|H・B|N） */
-    .mkb-row span { position: relative; }
-    .mkb-row span:nth-child(5)::after { content: ""; position: absolute; top: -3px; right: -4px; width: 5px; height: calc(100% + 6px); background: red; pointer-events: none; z-index: 1; }
-    .mkb-row span:nth-child(5)::before { content: ""; position: absolute; left: calc(100% - 1px); bottom: -4px; height: 5px; background: red; pointer-events: none; z-index: 1; }
-    .mkb-row:nth-child(1) span:nth-child(5)::before { width: 27px; }
-    .mkb-row:nth-child(2) span:nth-child(5)::before { width: 15px; }
-    .mkb-row:nth-child(3) span:nth-child(5)::before { width: 21px; }
-    .mkb-row:nth-child(4) span:nth-child(5)::before { display: none; }
-    /* 中央の2列（5 6・T Y・G H・B N）をはさむ赤い線2本。真ん中の線は出さない。上から2つのキーボード */
-    .mid2 .mkb-row:nth-child(3) span.on:nth-child(5), .mid2 .mkb-row:nth-child(3) span.on:nth-child(6), .mid2 .mkb-row:nth-child(3) span.on:nth-child(11) { background: #fff; }   /* G・H・: は枠だけ色つき（指を置かないキー） */
-    .mid2 .mkb-row span:nth-child(5)::after, .mid2 .mkb-row span:nth-child(5)::before { display: none !important; }
-    .mid2 .mkb-row span:nth-child(4)::after, .mid2 .mkb-row span:nth-child(6)::after { content: ""; position: absolute; top: -3px; right: -4px; width: 5px; height: calc(100% + 6px); background: red; pointer-events: none; z-index: 1; }
-    .mid2 .mkb-row span:nth-child(4)::before, .mid2 .mkb-row span:nth-child(6)::before { content: ""; position: absolute; left: calc(100% - 1px); bottom: -4px; height: 5px; background: red; pointer-events: none; z-index: 1; }
-    .mid2 .mkb-row:nth-child(1) span:nth-child(4)::before, .mid2 .mkb-row:nth-child(1) span:nth-child(6)::before { width: 27px; }
-    .mid2 .mkb-row:nth-child(2) span:nth-child(4)::before, .mid2 .mkb-row:nth-child(2) span:nth-child(6)::before { width: 15px; }
-    .mid2 .mkb-row:nth-child(3) span:nth-child(4)::before, .mid2 .mkb-row:nth-child(3) span:nth-child(6)::before { width: 21px; }
-    .mid2 .mkb-row:nth-child(4) span:nth-child(4)::before, .mid2 .mkb-row:nth-child(4) span:nth-child(6)::before { display: none; }
-    .kue .mkb-row:nth-child(2) span:nth-child(5), .kue .mkb-row:nth-child(2) span:nth-child(6), .kue .mkb-row:nth-child(2) span:nth-child(11), .kue .mkb-row:nth-child(2) span:nth-child(12) { background: #fff; }   /* T・Y・@・[ は枠だけ色つき */
     /* このページだけ見出しの上のすき間を小さく（共通は45px） */
     .content-card h3 { margin-top: 20px; }
     /* 左右の箱の高さをそろえる */
@@ -219,7 +209,7 @@
 
           <h3>ブラインドタッチで初心者を苦しめる落とし穴<br>「中央の２列」とその脱出のコツ！</h3>
           <p>キーボードをご覧ください。</p>
-          <div class="mkb mid2"><div class="mkb-row" style="padding-left:0px"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>-</span><span>^</span><span>¥</span></div><div class="mkb-row" style="padding-left:22px"><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span><span>@</span><span>[</span></div><div class="mkb-row" style="padding-left:32px"><span class="on L">A</span><span class="on L">S</span><span class="on L">D</span><span class="on L"><b class="ring">F</b></span><span class="on L">G</span><span class="on R">H</span><span class="on R"><b class="ring">J</b></span><span class="on R">K</span><span class="on R">L</span><span class="on R">;</span><span class="on R">:</span><span>]</span></div><div class="mkb-row" style="padding-left:48px"><span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span><span>M</span><span>,</span><span>.</span><span>/</span><span>_</span></div></div>
+          <div class="mkb"><div class="mkb-row"><span style="width:60px">1 !</span><span>2 "</span><span>3 #</span><span class="ln">4 $</span><span>5 %</span><span class="ln">6 &amp;</span><span>7 '</span><span>8 (</span><span>) 9</span><span>0</span><span>- =</span><span>^</span><span>¥ \ |</span><span>✕</span></div><div class="mkb-row"><span>Tab</span><span>Q</span><span>W</span><span>E</span><span class="ln">R</span><span>T</span><span class="ln">Y</span><span>U</span><span>I</span><span>O</span><span>P</span><span>@</span><span>[</span><span style="width:60px">Enter</span></div><div class="mkb-row"><span style="width:50px">Ctrl</span><span class="on L">A</span><span class="on L">S</span><span class="on L">D</span><span class="on L ln"><b class="ring">F</b></span><span class="on L waku">G</span><span class="on R waku ln">H</span><span class="on R"><b class="ring">J</b></span><span class="on R">K</span><span class="on R">L</span><span class="on R">; +</span><span class="on R waku">: *</span><span>]</span><span style="width:50px">Enter</span></div><div class="mkb-row"><span style="width:73px">Shift</span><span>Z</span><span>X</span><span>C</span><span class="ln">V</span><span>B</span><span class="ln">N</span><span>M</span><span>, &lt;</span><span>. &gt;</span><span>/</span><span>_</span><span style="width:73px">Shift</span></div><div class="mkb-row"><span style="font-size:16px">Caps</span><span>Opt</span><span style="width:50px">Cmd</span><span style="width:50px">英数</span><span style="width:160px">Space</span><span style="width:50px">かな</span><span style="width:50px">Cmd</span><span>FN</span></div></div>
           <p>青は左手担当、赤は右手担当です！</p>
           <p>指をどこに置くかというと、</p>
           <p class="big"><strong>１）人差し指をFとJにセットする</strong></p>
@@ -267,7 +257,7 @@
           <p class="big"><strong>GとHは「フグのG」と「HなJKの泣き顔」で乗り切れます！</strong></p>
 
           <h3>次は、ひとつ上の段です</h3>
-          <div class="mkb mid2 kue"><div class="mkb-row" style="padding-left:0px"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>-</span><span>^</span><span>¥</span></div><div class="mkb-row" style="padding-left:22px"><span class="on L">Q</span><span class="on L">W</span><span class="on L">E</span><span class="on L">R</span><span class="on L">T</span><span class="on R">Y</span><span class="on R">U</span><span class="on R">I</span><span class="on R">O</span><span class="on R">P</span><span class="on R">@</span><span class="on R">[</span></div><div class="mkb-row" style="padding-left:32px"><span>A</span><span>S</span><span>D</span><span><b class="ring">F</b></span><span>G</span><span>H</span><span><b class="ring">J</b></span><span>K</span><span>L</span><span>;</span><span>:</span><span>]</span></div><div class="mkb-row" style="padding-left:48px"><span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span><span>M</span><span>,</span><span>.</span><span>/</span><span>_</span></div></div>
+          <div class="mkb"><div class="mkb-row"><span style="width:60px">1 !</span><span>2 "</span><span>3 #</span><span class="ln">4 $</span><span>5 %</span><span class="ln">6 &amp;</span><span>7 '</span><span>8 (</span><span>) 9</span><span>0</span><span>- =</span><span>^</span><span>¥ \ |</span><span>✕</span></div><div class="mkb-row"><span>Tab</span><span class="on L">Q</span><span class="on L">W</span><span class="on L">E</span><span class="on L ln">R</span><span class="on L waku">T</span><span class="on R waku ln">Y</span><span class="on R">U</span><span class="on R">I</span><span class="on R">O</span><span class="on R">P</span><span class="on R waku">@</span><span class="on R waku">[</span><span style="width:60px">Enter</span></div><div class="mkb-row"><span style="width:50px">Ctrl</span><span>A</span><span>S</span><span>D</span><span class="ln"><b class="ring">F</b></span><span>G</span><span class="ln">H</span><span><b class="ring">J</b></span><span>K</span><span>L</span><span>; +</span><span>: *</span><span>]</span><span style="width:50px">Enter</span></div><div class="mkb-row"><span style="width:73px">Shift</span><span>Z</span><span>X</span><span>C</span><span class="ln">V</span><span>B</span><span class="ln">N</span><span>M</span><span>, &lt;</span><span>. &gt;</span><span>/</span><span>_</span><span style="width:73px">Shift</span></div><div class="mkb-row"><span style="font-size:16px">Caps</span><span>Opt</span><span style="width:50px">Cmd</span><span style="width:50px">英数</span><span style="width:160px">Space</span><span style="width:50px">かな</span><span style="width:50px">Cmd</span><span>FN</span></div></div>
           <div class="lr">
             <div class="lr-col lr-L"><div class="lr-head">左手</div>
           <div class="hook">
@@ -287,7 +277,7 @@
           <p>キーボードは基本4行です。その<strong>真ん中の2行</strong>を、これで覚えましょう！</p>
           <p>左はQWERTでクエートです。（ほんとはKuwaitなので当て字です！）<br>右はYUIちゃんのおっ◯いです！<br>「[」は「い」ではないですが、そう見立ててます！<br>そして！！<br>yuiちゃんのop@[はuiuiしいのです！<br>なのでスタートはuiです！<br>これで覚えましょう！</p>
           <h3>次は、いちばん上といちばん下です</h3>
-          <div class="mkb"><div class="mkb-row" style="padding-left:0px"><span class="on L">1</span><span class="on L">2</span><span class="on L">3</span><span class="on L">4</span><span>5</span><span>6</span><span class="on R">7</span><span class="on R">8</span><span class="on R">9</span><span class="on R">0</span><span>-</span><span>^</span><span>¥</span></div><div class="mkb-row" style="padding-left:22px"><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span><span>@</span><span>[</span></div><div class="mkb-row" style="padding-left:32px"><span>A</span><span>S</span><span>D</span><span><b class="ring">F</b></span><span>G</span><span>H</span><span><b class="ring">J</b></span><span>K</span><span>L</span><span>;</span><span>:</span><span>]</span></div><div class="mkb-row" style="padding-left:48px"><span class="on L">Z</span><span class="on L">X</span><span class="on L">C</span><span class="on L">V</span><span>B</span><span>N</span><span class="on R">M</span><span class="on R">,</span><span class="on R">.</span><span class="on R">/</span><span>_</span></div></div>
+          <div class="mkb"><div class="mkb-row"><span class="on L" style="width:60px">1 !</span><span class="on L">2 "</span><span class="on L">3 #</span><span class="on L">4 $</span><span class="ln">5 %</span><span>6 &amp;</span><span class="on R">7 '</span><span class="on R">8 (</span><span class="on R">) 9</span><span class="on R">0</span><span>- =</span><span>^</span><span>¥ \ |</span><span>✕</span></div><div class="mkb-row"><span>Tab</span><span>Q</span><span>W</span><span>E</span><span>R</span><span class="ln">T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span><span>@</span><span>[</span><span style="width:60px">Enter</span></div><div class="mkb-row"><span style="width:50px">Ctrl</span><span>A</span><span>S</span><span>D</span><span><b class="ring">F</b></span><span class="ln">G</span><span>H</span><span><b class="ring">J</b></span><span>K</span><span>L</span><span>; +</span><span>: *</span><span>]</span><span style="width:50px">Enter</span></div><div class="mkb-row"><span style="width:73px">Shift</span><span class="on L">Z</span><span class="on L">X</span><span class="on L">C</span><span class="on L">V</span><span class="ln">B</span><span>N</span><span class="on R">M</span><span class="on R">, &lt;</span><span class="on R">. &gt;</span><span class="on R">/</span><span>_</span><span style="width:73px">Shift</span></div><div class="mkb-row"><span style="font-size:16px">Caps</span><span>Opt</span><span style="width:50px">Cmd</span><span style="width:50px">英数</span><span style="width:160px">Space</span><span style="width:50px">かな</span><span style="width:50px">Cmd</span><span>FN</span></div></div>
           <div class="lr">
             <div class="lr-col lr-L"><div class="lr-head">左手</div>
           <div class="hook">
