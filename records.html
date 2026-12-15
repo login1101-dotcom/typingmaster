@@ -185,6 +185,12 @@
     /* 数字の色の説明（1回ずつ見るときだけ出す。場所はいつもとっておき、下が動かないように） */
     .irobar { height:24px; font-size:14px; font-weight:700; color:#334155; visibility:hidden; }
     #viewKb #kbCard { padding-top:1.5px !important; padding-bottom:0 !important; }   /* 上のバーの上・下のバーの下（内側の枠線まで）を、どちらも4に */
+    /* キーボードを開いたとき、名言の箱まで1画面（高さ704）に入るように少しずつ詰める */
+    .card.rbox.fold { gap:5px !important; }
+    .rbox.fold .viewbtns { margin-top:0 !important; }
+    #viewer .pager button, #viewer .pager .spd select { height:36px; }
+    #viewer .info { margin-top:1px; height:30px; min-height:0; }
+    #viewer .info span { line-height:28px; }
     /* 上（まちがえた回数）と下（数字の色）のバーを、同じ位置・同じ長さ・同じ太さに */
     #kbCard .legend, .irobar { display:grid; grid-template-columns:1fr 64px 220px 64px 1fr; gap:0 10px; align-items:center; white-space:nowrap; }
     #kbCard .legend > :nth-child(-n+2), .irobar > :nth-child(-n+2) { text-align:right; }
