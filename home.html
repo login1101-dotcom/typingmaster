@@ -141,6 +141,13 @@
     .mkb-row:nth-child(2) span:nth-child(5)::before { width: 15px; }
     .mkb-row:nth-child(3) span:nth-child(5)::before { width: 21px; }
     .mkb-row:nth-child(4) span:nth-child(5)::before { display: none; }
+    /* 中央の2列（5 6・T Y・G H・B N）をはさむオレンジの線。いちばん上のキーボードだけ */
+    .mid2 .mkb-row span:nth-child(4)::after, .mid2 .mkb-row span:nth-child(6)::after { content: ""; position: absolute; top: -3px; right: -4px; width: 5px; height: calc(100% + 6px); background: #fb8c00; pointer-events: none; z-index: 1; }
+    .mid2 .mkb-row span:nth-child(4)::before, .mid2 .mkb-row span:nth-child(6)::before { content: ""; position: absolute; left: calc(100% - 1px); bottom: -4px; height: 5px; background: #fb8c00; pointer-events: none; z-index: 1; }
+    .mid2 .mkb-row:nth-child(1) span:nth-child(4)::before, .mid2 .mkb-row:nth-child(1) span:nth-child(6)::before { width: 27px; }
+    .mid2 .mkb-row:nth-child(2) span:nth-child(4)::before, .mid2 .mkb-row:nth-child(2) span:nth-child(6)::before { width: 15px; }
+    .mid2 .mkb-row:nth-child(3) span:nth-child(4)::before, .mid2 .mkb-row:nth-child(3) span:nth-child(6)::before { width: 21px; }
+    .mid2 .mkb-row:nth-child(4) span:nth-child(4)::before, .mid2 .mkb-row:nth-child(4) span:nth-child(6)::before { display: none; }
     /* このページだけ見出しの上のすき間を小さく（共通は45px） */
     .content-card h3 { margin-top: 20px; }
     /* 左右の箱の高さをそろえる */
@@ -209,7 +216,7 @@
 
           <h3>ブラインドタッチで初心者を苦しめる落とし穴<br>「中央の２列」とその脱出のコツ！</h3>
           <p>キーボードをご覧ください。</p>
-          <div class="mkb"><div class="mkb-row" style="padding-left:0px"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>-</span><span>^</span><span>¥</span></div><div class="mkb-row" style="padding-left:22px"><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span><span>@</span><span>[</span></div><div class="mkb-row" style="padding-left:32px"><span class="on L">A</span><span class="on L">S</span><span class="on L">D</span><span class="on L"><b class="ring">F</b></span><span class="on L">G</span><span class="on R">H</span><span class="on R"><b class="ring">J</b></span><span class="on R">K</span><span class="on R">L</span><span class="on R">;</span><span class="on R">:</span><span>]</span></div><div class="mkb-row" style="padding-left:48px"><span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span><span>M</span><span>,</span><span>.</span><span>/</span><span>_</span></div></div>
+          <div class="mkb mid2"><div class="mkb-row" style="padding-left:0px"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>-</span><span>^</span><span>¥</span></div><div class="mkb-row" style="padding-left:22px"><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span><span>@</span><span>[</span></div><div class="mkb-row" style="padding-left:32px"><span class="on L">A</span><span class="on L">S</span><span class="on L">D</span><span class="on L"><b class="ring">F</b></span><span class="on L">G</span><span class="on R">H</span><span class="on R"><b class="ring">J</b></span><span class="on R">K</span><span class="on R">L</span><span class="on R">;</span><span class="on R">:</span><span>]</span></div><div class="mkb-row" style="padding-left:48px"><span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span><span>M</span><span>,</span><span>.</span><span>/</span><span>_</span></div></div>
           <p>赤いギザギザの線の左は左手、右は右手で押します。</p>
           <p>指をどこに置くかというと、</p>
           <p class="big"><strong>１）人差し指をFとJにセットする</strong></p>
