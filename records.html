@@ -87,9 +87,16 @@
     .rbox .vbtn { box-sizing:border-box; width:240px; font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:6px 0; background:#fff; cursor:pointer; font-family:inherit; line-height:normal; }
     .rbox .vbtn:hover { background:#f1f5f9; }
     .rbox .vbtn.on { background:#111; color:#fff; }
-    /* まだどちらも選んでいないとき：押せるとわかるように、赤いボタンに（大きさと位置は同じ） */
-    .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn { background:#e11d48; border-color:#e11d48; color:#fff; }
-    .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn:hover { background:#f43f5e; border-color:#f43f5e; }
+    /* まだどちらも選んでいないとき：まわりがふわっと光り、表面を光が横切る（左→右の順）。選んだら止まる */
+    .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn { position:relative; isolation:isolate; overflow:hidden; animation:vglow 2.4s ease-in-out infinite; }
+    .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn::after { content:""; z-index:-1; position:absolute; top:0; bottom:0; left:0; width:45%; background:linear-gradient(100deg, transparent, rgba(255,204,0,.75), transparent); transform:translateX(-110%); animation:vshine 2.4s ease-in-out infinite; pointer-events:none; }
+    .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn + .vbtn, .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn + .vbtn::after { animation-delay:.35s; }
+    .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn:hover { background:#fff3bf; }
+    @keyframes vglow { 0%, 100% { box-shadow:0 0 0 0 rgba(255,193,7,0); } 45% { box-shadow:0 0 12px 4px rgba(255,193,7,.85); } }
+    @keyframes vshine { 0%, 10% { transform:translateX(-110%); } 55%, 100% { transform:translateX(235%); } }
+    .viewhint { animation:vhint 1.2s ease-in-out infinite; }
+    @keyframes vhint { 0%, 100% { margin-right:4px; } 50% { margin-right:-3px; } }
+    @media (prefers-reduced-motion: reduce) { .viewhint, .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn, .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn::after { animation:none; } .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn { box-shadow:0 0 10px 3px rgba(255,193,7,.8); } }   /* 動きを減らす設定の人には、光だけ */
     .vbox { margin-top:6px; border:2px solid #1e293b; border-radius:12px; background:#fff; padding:6px; margin-bottom:5px; }
     .vbox > .card { margin-bottom:5px; }
     .vbox > .card:last-child { margin-bottom:0; }
