@@ -209,6 +209,15 @@
           </div>
         </div>
         <div data-heart><div aria-hidden="true" style="text-align:center;margin-top:16px;font-size:26px;line-height:1.2;color:#e11d48;"><span style="display:inline-block;padding:4px 14px;">♥</span><span style="display:inline-block;padding:4px 14px;">♥</span><span style="display:inline-block;padding:4px 14px;">♥</span></div></div>
+        <div style="text-align:center;margin-top:10px;"><button type="button" id="himitsu" tabindex="-1" aria-hidden="true"></button></div>
+        <style>
+          #himitsu { border:none; background:none; padding:6px 20px; font:inherit; font-size:14px; font-weight:700; color:transparent; cursor:default; transition:color .6s; }
+          #himitsu::before { content:"秘密の入口"; }
+          #himitsu:hover { color:#b8860b; cursor:pointer; }
+          #himitsu.mada { color:#b8860b; }
+          #himitsu.mada::before { content:"まだ開いていません"; }
+        </style>
+        <script>(function () { var h = document.getElementById("himitsu"), t; h.onclick = function () { h.classList.add("mada"); clearTimeout(t); t = setTimeout(function () { h.classList.remove("mada"); }, 2000); }; })();</script>
       </div>
 
       <!-- 右広告 -->
