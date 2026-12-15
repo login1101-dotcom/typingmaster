@@ -120,8 +120,21 @@
     #viewData > .card > h2:hover { background:#f0fdfa; }
     #viewData > .card > h2::after { content:"見る ▼"; position:absolute; right:16px; top:50%; transform:translateY(-50%); font-size:14px; font-weight:900; color:#2563eb; }
     #viewData > .card.open > h2::after { content:"閉じる ▲"; }
-    #viewData > .card > div { display:none; padding:4px 16px 14px; }
-    #viewData > .card.open > div { display:block; }
+    #viewData > .card > div { display:none; }
+    /* 1つ選ぶと、その項目だけが箱のいちばん上に残り、中身はその下に。箱の大きさ（412）は変えず、中に収める */
+    #viewData:has(> .card.open) { height:412px; }
+    #viewData:has(> .card.open) > .card:not(.open) { display:none; }
+    #viewData > .card.open { height:100%; box-sizing:border-box; margin:0; display:flex; flex-direction:column; overflow:hidden; }
+    #viewData > .card.open > h2 { flex:none; border-bottom:2px solid #e2e8f0; border-radius:8px 8px 0 0; }
+    #viewData > .card.open > div { display:flex; flex-direction:column; justify-content:safe center; flex:1; min-height:0; overflow-y:auto; padding:4px 16px; }
+    #viewData .card > div > * { flex:none; }
+    #viewData .note { margin:4px 0; line-height:1.5; font-size:14px; }
+    #viewData table.kt th, #viewData table.kt td { padding:0 4px; height:24px; line-height:23px; }
+    #viewData .lines { margin:0 auto; width:100%; }
+    #viewData .lines li { padding:5px 0; line-height:1.6; }
+    #viewData .morebtn { margin-top:5px; padding:1px 14px; }
+    #viewData .chart svg, #viewData .card.chart svg { width:auto; max-width:100%; height:215px; margin:0 auto; }
+    #viewData .cmp { margin-top:2px; line-height:1.4; }
     #kbCard { position:relative; padding-bottom:9px; padding-top:1px; }   /* キーボードの下10（余白9＋線1） */   /* 色の目安の上下を同じ10に（外の枠2＋余白6＋線1＋1） */   /* 「記録を連続で見返す」を上へ寄せる */
     #totalBtn.on { background:#2563eb; border-color:#2563eb; color:#fff; }
     #keyboardBox .key { cursor:pointer; }
@@ -791,12 +804,13 @@
       fold(view !== "");
       $("viewKb").style.display = view === "kb" ? "" : "none";
       $("viewData").style.display = view === "data" ? "" : "none";
-      if (view === "data") renderData();
+      if (view === "data") renderData(); else closeData();   // ほかへ移ったら、項目の一覧にもどしておく
     }
+    function closeData() { document.querySelectorAll("#viewData > .card.open").forEach(c => { c.classList.remove("open"); c.querySelector("h2").setAttribute("aria-expanded", false); }); }
     document.querySelectorAll("#viewData > .card").forEach(c => {   // データの項目の折りたたみ（最初は全部閉じている）
       const h = c.querySelector("h2"), set = on => { c.classList.toggle("open", on); h.setAttribute("aria-expanded", on); };
       h.setAttribute("role", "button"); h.tabIndex = 0; set(false);
-      h.onclick = () => set(!c.classList.contains("open"));
+      h.onclick = () => { const on = !c.classList.contains("open"); closeData(); if (on) set(true); };   // 開くのは1つだけ
       h.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.onclick(); } };
     });
     document.querySelectorAll(".viewbtns .vbtn").forEach(t => t.onclick = () => { t.blur(); view = view === t.dataset.view ? "" : t.dataset.view; renderView(); });
