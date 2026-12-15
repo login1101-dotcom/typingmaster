@@ -161,7 +161,8 @@
     .pager { gap:8px; }
     .pager { gap:6px; }
     .pager .play { padding:0 8px; }
-    .pager .now { min-width:156px; font-size:20px; white-space:nowrap; }   /* 回数が3けたでも折り返さない */
+    #play { width:168px; padding:0; flex:none; text-align:center; }   /* 「■ 止める」に変わっても同じはば（行が縮まないように） */
+    .pager .now { width:156px; min-width:156px; flex:none; font-size:20px; white-space:nowrap; }   /* 回数が3けたでも折り返さない */
     .pager .now small { font-size:13px; }
     input[type=range] { width:100%; margin:8px 0 6px; }
     #slider { display:none; }   /* 進みぐあいのバーは出さない */
