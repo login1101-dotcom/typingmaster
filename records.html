@@ -86,7 +86,8 @@
     @media (max-width: 768px) { .viewhint { display:none; } }
     .rbox .vbtn { box-sizing:border-box; width:240px; font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:6px 0; background:#fff; cursor:pointer; font-family:inherit; line-height:normal; }
     .rbox .vbtn:hover { background:#f1f5f9; }
-    .rbox .vbtn.on { background:#111; color:#fff; }
+    .rbox .vbtn.on { background:#2563eb; border-color:#2563eb; color:#fff; }   /* 選んだほうは青に白い文字（レベルのボタンと同じ青） */
+    .rbox .viewbtns:has(.vbtn.on) .vbtn:not(.on) { border-color:#2563eb; color:#2563eb; }   /* もう一方は白に青い文字 */
     /* まだどちらも選んでいないとき：まわりがふわっと光り、表面を光が横切る（左→右の順）。選んだら止まる */
     .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn { position:relative; isolation:isolate; overflow:hidden; animation:vglow 2.4s ease-in-out infinite; }
     .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn::after { content:""; z-index:-1; position:absolute; top:0; bottom:0; left:0; width:45%; background:linear-gradient(100deg, transparent, rgba(255,204,0,.75), transparent); transform:translateX(-110%); animation:vshine 2.4s ease-in-out infinite; pointer-events:none; }
