@@ -17,8 +17,8 @@
   </script>
 
   <meta charset="UTF-8">
-  <title>管理人への要望｜タイピングマスターNEO</title>
-  <meta name="description" content="タイピングマスターNEOへの「こうしてほしい」を書き込める掲示板です。管理人が「検討中」「対応しました」でお返事します。">
+  <title>管理人とチャット｜タイピングマスターNEO</title>
+  <meta name="description" content="タイピングマスターNEOの管理人とチャットできるページです。「こんな練習がしたい」「ここが使いにくい」など、なんでも書いてください。管理人がお返事します。">
   <link rel="canonical" href="https://typingmasterneo.com/board">
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8608202416365177"
@@ -30,15 +30,15 @@
   <style>
     .index-layout { max-width: 1412px !important; margin: 10px auto !important; box-sizing: border-box; }
     .content-card { width: 660px !important; margin: 0 auto !important; box-sizing: border-box; text-align: left; position: relative; }
-    .content-card #visit-counter.bcounter { position: absolute; top: 12px; right: 16px; min-width: 0 !important; margin-left: 0 !important; text-align: right !important; font-size: 12px; color: #64748b; }
+    .content-card #visit-counter.bcounter { position: absolute; top: auto; bottom: 12px; right: 16px; min-width: 0 !important; margin-left: 0 !important; text-align: right !important; font-size: 12px; color: #64748b; }
     .content-card h1 { text-align: center; color: #00796b !important; margin-bottom: 6px; }
     .lead { text-align: center; color: #334155; margin: 0 0 18px; line-height: 1.7; }
 
     /* 書き込み欄 */
-    .bform { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 16px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+    .bform { margin-top: 12px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 16px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
     .bform label { font-weight: 700; font-size: 14px; color: #334155; }
     .bform input[type=text], .bform textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
-    .bform textarea { height: 96px; resize: vertical; }
+    .bform textarea { height: 72px; resize: vertical; }
     .bform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .bform .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .bform .count { font-size: 12px; color: #64748b; }
@@ -51,24 +51,27 @@
     .content-card .note { font-size: 12px; color: #64748b; margin: 0; line-height: 1.6; }
 
     /* 一覧 */
-    .bhead { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 0 8px; }
+    .bhead { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 8px; }
     .bhead h2 { font-size: 18px; margin: 0; color: #111; }
     .filters { display: flex; gap: 6px; }
     .filters button { font: inherit; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 14px; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; }
     .filters button.on { background: #1e293b; border-color: #1e293b; color: #fff; }
-    .post { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; background: #fff; margin-bottom: 10px; }
-    .post.admin { border-color: #93c5fd; background: #f8fbff; }
-    .post .meta { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #64748b; margin-bottom: 6px; }
-    .post .meta b { color: #111; font-size: 14px; }
-    .post .body { white-space: pre-wrap; word-break: break-word; font-size: 15px; line-height: 1.7; color: #1e293b; }
-    .tag { font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 10px; border: 1px solid; margin-left: auto; white-space: nowrap; }
+    /* チャット：左が管理人、右がお客さん */
+    .chat { border: 1px solid #cbd5e1; border-radius: 10px; background: #eef4fb; padding: 16px 14px 6px; height: 440px; overflow-y: auto; box-sizing: border-box; }
+    .ln { display: flex; gap: 8px; margin-bottom: 14px; align-items: flex-start; }
+    .ln.me { justify-content: flex-end; }
+    .ava { flex: 0 0 36px; height: 36px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .col { max-width: 76%; display: flex; flex-direction: column; align-items: flex-start; }
+    .ln.me .col { align-items: flex-end; }
+    .meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #64748b; margin: 0 4px 3px; }
+    .meta b { color: #334155; font-size: 13px; }
+    .bub { white-space: pre-wrap; word-break: break-word; font-size: 15px; line-height: 1.7; color: #1e293b; background: #fff; border: 1px solid #d5dde8; border-radius: 4px 16px 16px 16px; padding: 8px 14px; text-align: left; }
+    .ln.me .bub { background: #c9f2c7; border-color: #a9dfa6; border-radius: 16px 4px 16px 16px; }
+    .tag { font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 10px; border: 1px solid; white-space: nowrap; }
     .tag.s0 { color: #475569; border-color: #cbd5e1; background: #f8fafc; }
     .tag.s1 { color: #b45309; border-color: #fcd34d; background: #fffbeb; }
     .tag.s2 { color: #15803d; border-color: #86efac; background: #f0fdf4; }
     .tag.s3 { color: #64748b; border-color: #e2e8f0; background: #f1f5f9; }
-    .tag.kanri { color: #1d4ed8; border-color: #93c5fd; background: #eff6ff; }
-    .reply { margin-top: 8px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; padding: 8px 12px; font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
-    .reply .who { font-weight: 700; color: #1d4ed8; font-size: 13px; display: block; }
     .empty { text-align: center; color: #64748b; padding: 20px 0; }
 
     /* 管理人 */
@@ -76,7 +79,7 @@
     .adminbar[hidden], #apost[hidden] { display: none; }
     .adminbar input, .adminbar textarea { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
     .adminbar textarea { width: 100%; height: 60px; }
-    .atools { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e2e8f0; display: flex; flex-direction: column; gap: 6px; }
+    .atools { margin: -6px 0 18px; padding: 8px; border: 1px dashed #94a3b8; border-radius: 8px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
     .atools .r { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .atools textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; height: 54px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
   </style>
@@ -90,7 +93,7 @@
     <a href="/home">ブラインドタッチのコツ！</a>
     <a href="/about">このサイトについて</a>
     <a href="/news">新着更新情報を見る</a>
-    <a href="/board" style="color:#2563eb;">管理人への要望</a>
+    <a href="/board" style="color:#2563eb;">管理人とチャット</a>
     <a href="/contact">お問い合わせ</a>
     <a href="/privacy">プライバシーポリシー</a>
   </div>
@@ -112,11 +115,9 @@
       </div>
 
       <div class="center-area">
-        <h1 class="pagetitle">管理人への要望</h1>
+        <h1 class="pagetitle">管理人とチャット</h1>
         <div class="content-card">
           <span id="visit-counter" class="bcounter">訪問数：--</span>
-          <p class="lead">「こんな練習がしたい」「ここが使いにくい」など、なんでも書いてください。<br>管理人が読んで「検討中」「対応しました」でお返事します。</p>
-
           <div class="adminbar" id="adminBar" hidden>
             <div><b>管理人モード</b>　<input type="password" id="apass" placeholder="管理パスワード" autocomplete="current-password"> <button class="bb sub" id="alogin">入る</button> <span class="msg" id="amsg"></span></div>
             <div id="apost" hidden>
@@ -125,25 +126,25 @@
             </div>
           </div>
 
+          <div class="bhead">
+            <h2>みんなのチャット</h2>
+            <div class="filters" id="filters"></div>
+          </div>
+          <div class="chat" id="list"><p class="empty">読みこみ中…</p></div>
+
           <form class="bform" id="bform" autocomplete="off">
             <label for="bname">お名前（なくてもOK）</label>
             <input type="text" id="bname" maxlength="20" placeholder="名無しさん">
-            <label for="bbody">要望</label>
+            <label for="bbody">メッセージ</label>
             <textarea id="bbody" maxlength="500" placeholder="例：英語の単語でも練習したいです"></textarea>
             <div class="hp" aria-hidden="true"><input type="text" id="bweb" tabindex="-1"></div>
             <div class="row">
               <p class="msg" id="bmsg"></p>
               <span class="count" id="bcount">0 / 500</span>
-              <button class="bb" type="submit" id="bsend">書き込む</button>
+              <button class="bb" type="submit" id="bsend">送る</button>
             </div>
-            <p class="note">書き込みは、このページでだれでも読めます。URLは書けません。ルールに合わない書き込みは、管理人が消すことがあります。</p>
+            <p class="note">チャットは、このページでだれでも読めます。お返事は、管理人が読んでからになります。URLは書けません。ルールに合わない書き込みは、管理人が消すことがあります。</p>
           </form>
-
-          <div class="bhead">
-            <h2>みんなの要望</h2>
-            <div class="filters" id="filters"></div>
-          </div>
-          <div id="list"><p class="empty">読みこみ中…</p></div>
 
           <div class="back-link" style="margin-top: 30px; text-align: center;">
             <a href="/">TOPに戻る</a>
@@ -189,16 +190,16 @@
       const names = ["すべて", ...statuses.filter(s => s !== "受付")];
       $("filters").innerHTML = names.map(n => `<button data-f="${n}" class="${n === filter ? "on" : ""}">${n}</button>`).join("");
       $("filters").querySelectorAll("button").forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
-      const shown = posts.filter(p => filter === "すべて" || p.status === filter);
-      if (!shown.length) { $("list").innerHTML = `<p class="empty">${filter === "すべて" ? "まだ書き込みはありません。最初の要望をどうぞ！" : "この札の要望はまだありません。"}</p>`; return; }
-      $("list").innerHTML = shown.map(p => `
-        <div class="post${p.admin ? " admin" : ""}" data-id="${p.id}">
-          <div class="meta"><b>${esc(p.name)}</b><span>${day(p.at)}</span>
-            ${p.admin ? '<span class="tag kanri">管理人</span>' : `<span class="tag ${tagClass(p.status)}">${esc(p.status)}</span>`}</div>
-          <div class="body">${esc(p.body)}</div>
-          ${p.reply ? `<div class="reply"><span class="who">管理人より（${day(p.replyAt)}）</span>${esc(p.reply)}</div>` : ""}
+      const bubble = (me, name, at, text, tag) => `<div class="ln${me ? " me" : ""}">${me ? "" : '<div class="ava" aria-hidden="true">管</div>'}<div class="col"><div class="meta"><b>${esc(name)}</b>${at ? `<span>${day(at)}</span>` : ""}${tag || ""}</div><div class="bub">${esc(text)}</div></div></div>`;
+      const hello = bubble(false, "管理人", 0, "「こんな練習がしたい」「ここが使いにくい」など、なんでも書いてください。\n管理人が読んで「検討中」「対応しました」でお返事します。");
+      const shown = posts.filter(p => filter === "すべて" || p.status === filter).sort((a, b) => a.at - b.at);   // 古い→新しい（いちばん下が最新）
+      $("list").innerHTML = hello + (shown.length ? "" : `<p class="empty">${filter === "すべて" ? "まだメッセージはありません。最初のひとことをどうぞ！" : "この札のメッセージはまだありません。"}</p>`) + shown.map(p => `
+        <div class="post" data-id="${p.id}">
+          ${bubble(!p.admin, p.name, p.at, p.body, p.admin ? "" : `<span class="tag ${tagClass(p.status)}">${esc(p.status)}</span>`)}
+          ${p.reply ? bubble(false, "管理人", p.replyAt, p.reply) : ""}
           ${admin ? adminTools(p) : ""}
         </div>`).join("");
+      $("list").scrollTop = $("list").scrollHeight;
       if (admin) bindTools();
     }
 
@@ -256,17 +257,17 @@
     $("bform").onsubmit = async e => {
       e.preventDefault();
       const body = $("bbody").value.trim();
-      if (body.length < 3) { $("bmsg").className = "msg ng"; $("bmsg").textContent = "要望を3文字以上で書いてください"; return; }
+      if (body.length < 3) { $("bmsg").className = "msg ng"; $("bmsg").textContent = "3文字以上で書いてください"; return; }
       $("bsend").disabled = true; $("bmsg").textContent = "";
       try {
         const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: $("bname").value, body, website: $("bweb").value }) });
         const d = await r.json().catch(() => ({}));
         if (r.ok) {
           $("bbody").value = ""; $("bcount").textContent = "0 / 500";
-          $("bmsg").className = "msg ok"; $("bmsg").textContent = "書き込みました。ありがとうございます！";
+          $("bmsg").className = "msg ok"; $("bmsg").textContent = "送りました。ありがとうございます！";
           filter = "すべて"; await load();
-        } else { $("bmsg").className = "msg ng"; $("bmsg").textContent = d.error || "書き込めませんでした"; }
-      } catch (err) { $("bmsg").className = "msg ng"; $("bmsg").textContent = "書き込めませんでした。時間をおいてもう一度どうぞ"; }
+        } else { $("bmsg").className = "msg ng"; $("bmsg").textContent = d.error || "送れませんでした"; }
+      } catch (err) { $("bmsg").className = "msg ng"; $("bmsg").textContent = "送れませんでした。時間をおいてもう一度どうぞ"; }
       $("bsend").disabled = false;
     };
 

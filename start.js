@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // ▼ 表示先（index.html にある想定）
   const counterEls = document.querySelectorAll("#visit-counter");
 
-  // 数えるのは全ページ。表示は「管理人への要望」ページの右上だけ
+  // 数えるのは全ページ。表示は「管理人とチャット」ページの右上だけ
 
   /* =========================
      ローカル環境（localhost）

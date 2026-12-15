@@ -1,4 +1,4 @@
-// 掲示板「管理人への要望」 /api/board
+// 掲示板「管理人とチャット」 /api/board
 // 書き込みは Cloudflare KV（BOARD）の "posts" に配列でためる
 // GET  : 一覧
 // POST : {name, body, website(空のはず)} … 新しい書き込み
@@ -66,7 +66,7 @@ export async function onRequestPost({ request, env }) {
   if (d.website) return json({ ok: true }); // 機械の書き込み（見えない欄が埋まっている）は黙って捨てる
   const name = clean(d.name, 20) || "名無しさん";
   const body = clean(d.body, 500);
-  if (body.length < 3) return json({ error: "要望を3文字以上で書いてください" }, 400);
+  if (body.length < 3) return json({ error: "3文字以上で書いてください" }, 400);
   const low = (name + " " + body).toLowerCase();
   if (NG.some(w => low.includes(w))) return json({ error: "使えない言葉（URLなど）が入っています" }, 400);
 
