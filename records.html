@@ -75,9 +75,9 @@
     .rbox .totop { align-self:center; margin-top:0; font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:6px 16px; text-decoration:none; background:#fff; line-height:normal; box-sizing:border-box; width:240px; text-align:center; }
     .rbox .totop:hover { background:#f1f5f9; }
     /* 箱のいちばん下（トップのスタートの場所）：見方を切りかえるボタン2つ */
-    /* 「キーボードで確認する」「データで確認する」を押したら、レベルのボタンをたたむ（2つのボタンだけ残す）。もう一度押すと開く */
+    /* 「キーボードで確認する」「データで確認する」を押したら、選んでいる項目と2つのボタンだけ残して、たたむ。もう一度押すと開く */
     .card.rbox.fold { height:auto; }
-    .rbox.fold .levels { display:none !important; }
+    .rbox.fold .levels .lvrow:not(:has(button.on)), .rbox.fold .levels button:not(.on) { display:none; }   /* 選んでいる項目だけを中央に残す */
     .rbox .viewbtns { display:flex; gap:10px; justify-content:center; }
     .rbox .vbtn { box-sizing:border-box; width:240px; font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:6px 0; background:#fff; cursor:pointer; font-family:inherit; line-height:normal; }
     .rbox .vbtn:hover { background:#f1f5f9; }
@@ -454,6 +454,7 @@
       $("levels").dataset.grp = window.rGrp;
       $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => ROW[id] === r).map(btn).join("")}</div>`).join("");
       $("levels").querySelectorAll("button").forEach(b => b.onclick = () => {
+        if (document.querySelector(".rbox").classList.contains("fold")) return fold(false);   // たたんでいるときに押すと、開いて選び直せる
         stop(); try { localStorage.setItem("neoRecPickAt", Date.now()); } catch (e) {} level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
         idx = Math.max(0, list().length - 1); renderLevels(); show();
         fold(view !== "");   // どちらかを見ているときは、選んだらまたたたむ
