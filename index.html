@@ -319,6 +319,11 @@
       .levels button[data-lv="cyukyu1"] { width:486px; }
       .levels button[data-lv="jyokyu1"] { width:318px; }
     }
+    @media (min-width: 769px) and (max-width: 1399px) {   /* 画面がせまいとき、初級1・初級2が箱からはみ出さないように */
+      .levels button .cntL { width:43px; }
+      .levels button[data-lv="syokyu"] { width:315px; }
+      .levels button[data-lv="syokyu2"] { width:331px; }
+    }
     .levels button { justify-content:space-between; }   /* 左にも同じ空き（見えない回数）を置いて、名前をまん中に */
   </style>
 </head>

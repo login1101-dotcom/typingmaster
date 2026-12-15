@@ -78,7 +78,12 @@
     /* 「キーボードで確認する」「データで確認する」を押したら、選んでいる項目と2つのボタンだけ残して、たたむ。もう一度押すと開く */
     .card.rbox.fold { height:auto; }
     .rbox.fold .levels .lvrow:not(:has(button.on)), .rbox.fold .levels button:not(.on) { display:none; }   /* 選んでいる項目だけを中央に残す */
-    .rbox .viewbtns { display:flex; gap:10px; justify-content:center; }
+    .rbox .viewbtns { display:flex; gap:10px; justify-content:center; position:relative; }
+    /* 「記録をみる→」：ボタンの左。どちらかを押したら消す（ボタンの位置は動かさない） */
+    .viewhint { position:absolute; right:calc(50% + 253px); top:50%; transform:translateY(-50%); font-size:16px; font-weight:900; color:#e11d48; white-space:nowrap; }
+    .viewbtns:has(.vbtn.on) .viewhint { display:none; }
+    @media (max-width: 1399px) { .viewhint { font-size:13px; right:calc(50% + 248px); } }
+    @media (max-width: 768px) { .viewhint { display:none; } }
     .rbox .vbtn { box-sizing:border-box; width:240px; font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:6px 0; background:#fff; cursor:pointer; font-family:inherit; line-height:normal; }
     .rbox .vbtn:hover { background:#f1f5f9; }
     .rbox .vbtn.on { background:#111; color:#fff; }
@@ -113,6 +118,11 @@
       .rbox .levels button[data-lv="syokyu2"] { width:354px; }
       .rbox .levels button[data-lv="cyukyu1"] { width:486px; }
       .rbox .levels button[data-lv="jyokyu1"] { width:318px; }
+    }
+    @media (min-width: 769px) and (max-width: 1399px) {   /* 画面がせまいとき、初級1・初級2が箱からはみ出さないように */
+      .rbox .levels button .cntL { width:43px; }
+      .rbox .levels button[data-lv="syokyu"] { width:315px; }
+      .rbox .levels button[data-lv="syokyu2"] { width:331px; }
     }
 
     /* 何回目を見るか */
@@ -227,7 +237,7 @@
     <div class="rtabs"><button type="button" class="grpBtn" data-grp="yubi">指を決めて練習した結果</button><button type="button" class="grpBtn" data-grp="tango">単語を決めて練習した結果</button></div>
     <div class="card topbar rbox">
       <div class="levels" id="levels"></div>
-      <div class="viewbtns"><button type="button" class="vbtn" data-view="kb">キーボードで確認する</button><button type="button" class="vbtn" data-view="data">データで確認する</button></div>
+      <div class="viewbtns"><span class="viewhint">記録をみる→</span><button type="button" class="vbtn" data-view="kb">キーボードで確認する</button><button type="button" class="vbtn" data-view="data">データで確認する</button></div>
     </div>
     <div class="vbox" id="viewKb">
     <div class="card" id="kbCard">
