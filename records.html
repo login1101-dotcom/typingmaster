@@ -124,14 +124,17 @@
     .pair .go:hover { background:#eff6ff; }   /* 左にも回数と同じ空きを置いて、名前をまん中に */
     .rbox .levels button .cnt { display:inline-block; width:66px; text-align:right; }   /* 回数の桁がふえてもボタンの大きさが変わらないように（3けたまで） */
     .rbox .levels button .cntL { text-align:left; }
-    @media (min-width: 769px) {   /* トップと成長記録で、指の4つのボタンを同じはばに */
-      .rbox .levels button[data-lv="syokyu"] { width:338px; }
-      .rbox .levels button[data-lv="syokyu2"] { width:354px; }
-      .rbox .levels button[data-lv="cyukyu1"] { width:486px; }
+    @media (min-width: 769px) {   /* 文字は「確認する」と同じ18。大きさはトップと成長記録で同じ */
+      .rbox .levels button { font-size:18px; justify-content:center !important; }
+      .rbox .levels button .cntL { display:none; }
+      .rbox .levels[data-grp="tango"] button { width:240px; }
+      .rbox .levels button[data-lv="syokyu"] { width:340px; }
+      .rbox .levels button[data-lv="syokyu2"] { width:356px; }
+      .rbox .levels button[data-lv="cyukyu1"] { width:516px; }
       .rbox .levels button[data-lv="jyokyu1"] { width:318px; }
     }
-    @media (min-width: 769px) and (max-width: 1399px) {   /* 画面がせまいとき、初級1・初級2が箱からはみ出さないように */
-      .rbox .levels button .cntL { width:43px; }
+    @media (min-width: 769px) and (max-width: 1399px) {   /* 画面がせまいとき、箱からはみ出さないように */
+      .rbox .levels button { padding:6px 4px; gap:4px; }
       .rbox .levels button[data-lv="syokyu"] { width:315px; }
       .rbox .levels button[data-lv="syokyu2"] { width:331px; }
     }

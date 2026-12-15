@@ -313,14 +313,17 @@
     .levels button .cnt { visibility:hidden; }   /* 回数は出さない（ボタンの大きさはそのまま） */
     .levels button .cnt { display:inline-block; width:66px; text-align:right; }   /* 回数の桁がふえてもボタンの大きさが変わらないように（3けたまで） */
     .levels button .cntL { text-align:left; }
-    @media (min-width: 769px) {   /* トップと成長記録で、指の4つのボタンを同じはばに */
-      .levels button[data-lv="syokyu"] { width:338px; }
-      .levels button[data-lv="syokyu2"] { width:354px; }
-      .levels button[data-lv="cyukyu1"] { width:486px; }
+    @media (min-width: 769px) {   /* 文字は「確認する」と同じ18。大きさはトップと成長記録で同じ */
+      .levels button { font-size:18px; justify-content:center !important; }
+      .levels button .cnt { display:none; }
+      .levels[data-grp="tango"] button { width:240px; }
+      .levels button[data-lv="syokyu"] { width:340px; }
+      .levels button[data-lv="syokyu2"] { width:356px; }
+      .levels button[data-lv="cyukyu1"] { width:516px; }
       .levels button[data-lv="jyokyu1"] { width:318px; }
     }
-    @media (min-width: 769px) and (max-width: 1399px) {   /* 画面がせまいとき、初級1・初級2が箱からはみ出さないように */
-      .levels button .cntL { width:43px; }
+    @media (min-width: 769px) and (max-width: 1399px) {   /* 画面がせまいとき、箱からはみ出さないように */
+      .levels button { padding:6px 4px; gap:4px; }
       .levels button[data-lv="syokyu"] { width:315px; }
       .levels button[data-lv="syokyu2"] { width:331px; }
     }
