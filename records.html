@@ -183,6 +183,10 @@
     .info b { font-size:20px; color:#111; }
     .info i.val b { display:inline-block; width:3ch; text-align:right; }   /* けた数が変わっても「回」「%」「キー/秒」が動かないように（3けたまで） */
     .info i.val { margin-left:2px; }
+    /* 数字の色の説明（1回ずつ見るときだけ出す。場所はいつもとっておき、下が動かないように） */
+    .irobar { display:flex; justify-content:center; align-items:center; gap:10px; height:24px; font-size:13px; font-weight:700; color:#334155; visibility:hidden; }
+    .irobar.on { visibility:visible; }
+    .irograd { width:220px; height:14px; border-radius:3px; border:1px solid #cbd5e1; }
 
     /* キーボード：ゲームと同じすっきりした形 */
     #keyboardBox .key { border:1px solid #ccc !important; background:#fff; transition: background-color .25s; }
@@ -290,6 +294,7 @@
         <label class="spd">1回 <select id="spd"><option value="0.5">0.5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select> 秒ずつ</label>
       </div>
       <div class="info" id="info"></div>
+      <div class="irobar" id="iroBar"><span>数字の色：</span><span>まだまだ</span><span class="irograd" id="iroGrad"></span><span>よい</span></div>
     </div>
     </div>
     </div>
@@ -642,6 +647,7 @@
       const L = list();
       const has = L.length > 0;
       renderCount(); renderBest();
+      $("iroBar").classList.toggle("on", has && mode === "one");
       ["secWeak", "secGood", "secSpeed", "secAcc"].forEach(id => $(id).style.display = has ? "" : "none");
       if (has) {
         renderWeak(); renderGood();
@@ -768,6 +774,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       createKeyboard();
+      $("iroGrad").style.background = "linear-gradient(to right," + Array.from({ length: 19 }, (_, i) => iro("acc", i < 9 ? 50 + 20 * i / 9 : 70 + 25 * (i - 9) / 9)).join(",") + ")";
       $("grad").style.background = "linear-gradient(to right," + [1,2,3,4,5,6,7,8,9,10].map(missColor).join(",") + ")";
       // 開くたびにランダム。前と同じ言葉は続けて出さない
       let last = ""; try { last = localStorage.getItem("neoQuote") || ""; } catch (e) {}
