@@ -143,6 +143,15 @@
     @media (max-width: 560px) { .lr { grid-template-columns: 1fr; } }
     /* このページだけ見出しの上のすき間を小さく（共通は45px） */
     .content-card h3 { margin-top: 20px; }
+    /* 記事の折りたたみ：題名を押すと開く */
+    .kiji { border: 2px solid #cbd5e1; border-radius: 10px; margin: 12px 0; background: #fff; }
+    .kiji > summary { list-style: none; cursor: pointer; position: relative; padding: 14px 84px; font-size: 18px; font-weight: 900; line-height: 1.6; color: #00796b; border-radius: 8px; text-align: center; }
+    .kiji > summary::-webkit-details-marker { display: none; }
+    .kiji > summary:hover { background: #f0fdfa; }
+    .kiji > summary::after { content: "読む ▼"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 14px; color: #2563eb; }
+    .kiji[open] > summary::after { content: "閉じる ▲"; }
+    .kiji[open] { padding: 0 4px 8px; }
+    .kiji-close { font: inherit; font-size: 15px; font-weight: 700; color: #2563eb; background: #fff; border: 2px solid #2563eb; border-radius: 8px; padding: 6px 22px; cursor: pointer; }
     /* 左右の箱の高さをそろえる */
     .lr { grid-auto-flow: row dense; align-items: stretch; row-gap: 0; }
     .lr-col { display: contents; }
@@ -199,6 +208,9 @@
       <div class="center-area">
         <h1 class="pagetitle">ブラインドタッチ（タッチタイピング）のコツ！</h1>
         <div class="content-card">
+          <!-- 記事は1つずつ <details class="kiji"> 〜 </details> に入れる。<summary> の中が題名。新しい記事は、この下に同じ形で足す -->
+          <details class="kiji">
+          <summary>ブラインドタッチで初心者を苦しめる落とし穴<br>「中央の２列」とその脱出のコツ！</summary>
           <p class="big center">なんといっても重要なのは、<strong>「記憶のフック」</strong>です！</p>
           <p class="center">どこにどのキーがあるか</p>
           <p class="center"><strong>覚えやすい</strong><br>かつ<br><strong>思い出しやすい</strong></p>
@@ -302,6 +314,9 @@
           </div>
 
           <p class="big center">まずはここまで身につけましょう！</p>
+          <p><button type="button" class="kiji-close" onclick="var d=this.closest('details');d.open=false;d.scrollIntoView({block:'nearest'});">閉じる ▲</button></p>
+          </details>
+
           <p class="center"><a class="start-btn" href="/">TOPに戻る</a></p>
 
           <div class="article-links">
