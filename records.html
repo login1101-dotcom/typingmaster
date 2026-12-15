@@ -75,7 +75,7 @@
     .rbox .totop { align-self:center; margin-top:0; font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:6px 16px; text-decoration:none; background:#fff; line-height:normal; box-sizing:border-box; width:240px; text-align:center; }
     .rbox .totop:hover { background:#f1f5f9; }
     /* 箱のいちばん下（トップのスタートの場所）：見方を切りかえるボタン2つ */
-    /* 「データで確認する」のときは、レベルのボタンをたたむ（2つのボタンだけ残す） */
+    /* 「キーボードで確認する」「データで確認する」を押したら、レベルのボタンをたたむ（2つのボタンだけ残す）。もう一度押すと開く */
     .card.rbox.fold { height:auto; }
     .rbox.fold .levels { display:none !important; }
     .rbox .viewbtns { display:flex; gap:10px; justify-content:center; }
@@ -456,7 +456,7 @@
       $("levels").querySelectorAll("button").forEach(b => b.onclick = () => {
         stop(); try { localStorage.setItem("neoRecPickAt", Date.now()); } catch (e) {} level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
         idx = Math.max(0, list().length - 1); renderLevels(); show();
-        fold(view === "data");   // 選んだら、またたたむ
+        fold(view !== "");   // どちらかを見ているときは、選んだらまたたたむ
       });
     }
     function fold(on) { document.querySelector(".rbox").classList.toggle("fold", on); }
@@ -483,7 +483,7 @@
 
     /* ---------- キーごとのくわしい数（新しい記録だけに入っている） ---------- */
     let mode = "total";        // "total"＝通算、"one"＝1回ずつ
-    let view = localStorage.getItem("neoRecView") === "data" ? "data" : "kb";   // キーボードで確認／数値データで確認
+    let view = "";   // ""＝まだ選んでいない（箱が開いている）／"kb"＝キーボードで確認／"data"＝データで確認
     let selKey = null;         // キーボードで押したキー
     const keyRecs = () => list().filter(r => r.keys);
     function aggKeys(recs) {
@@ -690,12 +690,12 @@
     // キーボードで確認／数値データで確認
     function renderView() {
       document.querySelectorAll(".viewbtns .vbtn").forEach(t => t.classList.toggle("on", t.dataset.view === view));
-      fold(view === "data");
+      fold(view !== "");
       $("viewKb").style.display = view === "kb" ? "" : "none";
       $("viewData").style.display = view === "data" ? "" : "none";
       if (view === "data") renderData();
     }
-    document.querySelectorAll(".viewbtns .vbtn").forEach(t => t.onclick = () => { t.blur(); view = t.dataset.view; try { localStorage.setItem("neoRecView", view); } catch (e) {} renderView(); });
+    document.querySelectorAll(".viewbtns .vbtn").forEach(t => t.onclick = () => { t.blur(); view = view === t.dataset.view ? "" : t.dataset.view; renderView(); });
     renderView();
     // このページは打つ場所ではないので、キーを押してもキーボードを光らせない（Cmd などが黄色く残らないように）
     ["keydown", "keyup"].forEach(t => window.addEventListener(t, e => {
