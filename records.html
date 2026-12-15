@@ -512,7 +512,7 @@
       document.querySelectorAll(".rtabs:not(.vtabs) .grpBtn").forEach(t => {
         t.classList.toggle("on", t.dataset.grp === window.rGrp);
         t.onclick = () => {   // タブを切りかえたら、そのタブで前に選んでいたボタンにもどし、下の記録もそれに切りかえる
-          fold(false);   // たたんでいても、タブを押すとレベルを選べる
+          view = ""; renderView();   // タブを押したら最初の状態に（キーボード・データを閉じて、レベルを選べるように）
           if (t.dataset.grp === window.rGrp) return;
           stop(); try { localStorage.setItem("neoRecPickAt", Date.now()); } catch (e) {} window.rGrp = t.dataset.grp; level = lastOf(window.rGrp); history.replaceState(null, "", "?level=" + level);
           idx = Math.max(0, list().length - 1); renderLevels(); show();
