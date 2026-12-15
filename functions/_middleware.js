@@ -17,21 +17,47 @@ export function net(ip) {
   return head.slice(0, 4).map(x => parseInt(x, 16).toString(16)).join(":");
 }
 
-async function showAds(request, env) {
+// 家の回線からか。 true / false / null（確かめられない）
+export async function isHome(request, env) {
   try {
     const ip = request.headers.get("cf-connecting-ip");
     const homes = await env.BOARD.get("home_nets", { type: "json", cacheTtl: 300 });
-    if (!ip || !Array.isArray(homes) || !homes.length) return false;
-    return !homes.includes(net(ip));
-  } catch { return false; }
+    if (!ip || !Array.isArray(homes) || !homes.length) return null;
+    return homes.includes(net(ip));
+  } catch { return null; }
+}
+
+// 管理人のハート（/contact の下。だれにも見えるが、ボタンになるのは家から開いたときだけ）で選んだもの
+//   koukoku_on=1（10分で消える）→ 出す ／ koukoku_off=1 → 出さない ／ どちらもなし → おまかせ
+export function choice(request) {
+  const c = request.headers.get("cookie") || "";
+  if (/(^|;\s*)koukoku_on=1(;|$)/.test(c)) return "on";
+  if (/(^|;\s*)koukoku_off=1(;|$)/.test(c)) return "off";
+  return "auto";
 }
 
 const WAKU = '<p style="font-size:13px;color:#666;margin:40px 0;text-align:center;">ここに広告が出ます</p>';
 
+function hearts(now) {
+  const b = (mode, label) => `<button type="button" data-mode="${mode}" aria-pressed="${now === mode}" style="border:none;background:none;cursor:pointer;padding:4px 14px;font-size:12px;color:#666;"><span style="display:block;font-size:26px;line-height:1.2;color:#e11d48;">${now === mode ? "♥" : "♡"}</span>${label}</button>`;
+  return `<div style="text-align:center;margin-top:16px;">${b("off", "出さない")}${b("on", "出す（10分）")}${b("auto", "おまかせ")}<p id="heartMsg" style="font-size:12px;color:#666;margin:4px 0 0;"></p></div>
+<script>document.querySelectorAll("[data-mode]").forEach(function (b) { b.onclick = function () {
+  fetch("/api/koukoku", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ mode: b.dataset.mode }) })
+    .then(function (r) { if (!r.ok) throw 0; location.reload(); })
+    .catch(function () { document.getElementById("heartMsg").textContent = "切りかえできませんでした"; });
+}; });</script>`;
+}
+
 export async function onRequest({ request, env, next }) {
   const path = new URL(request.url).pathname;
   const isPage = request.method === "GET" && !path.startsWith("/api/") && (!/\.[a-z0-9]+$/i.test(path) || path.endsWith(".html"));
-  if (!isPage || await showAds(request, env)) return next();
+  if (!isPage) return next();
+
+  const home = await isHome(request, env);
+  const now = choice(request);
+  const hide = now === "on" ? false : now === "off" ? true : home !== false;   // おまかせ：よその人とわかったときだけ出す
+  const heart = home === true && /^\/contact(\.html)?\/?$/.test(path);
+  if (!hide && !heart) return next();
 
   // 外で開いたときの広告入りページが使い回されないよう、毎回新しく取る
   const req = new Request(request);
@@ -39,9 +65,10 @@ export async function onRequest({ request, env, next }) {
   req.headers.delete("if-modified-since");
   const res = await next(req);
   if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
-  const out = new HTMLRewriter()
-    .on("[data-koukoku]", { element(e) { e.setInnerContent(WAKU, { html: true }); } })
-    .transform(res);
+  const rw = new HTMLRewriter();
+  if (hide) rw.on("[data-koukoku]", { element(e) { e.setInnerContent(WAKU, { html: true }); } });
+  if (heart) rw.on("[data-heart]", { element(e) { e.setInnerContent(hearts(now), { html: true }); } });
+  const out = rw.transform(res);
   const page = new Response(out.body, out);
   page.headers.set("cache-control", "no-store");
   page.headers.delete("etag");
