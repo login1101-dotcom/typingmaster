@@ -307,12 +307,18 @@
     .levels button .cnt { font-size:13px; font-weight:700; }
     .levels button .cnt b { font-size:18px; font-weight:900; margin-right:1px; }
     .levels button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
-    .levels[data-grp="tango"] button { width:190px; justify-content:space-between; }
+    .levels[data-grp="tango"] button { width:222px; justify-content:space-between; }
     .practice-note { font-size:14px; font-weight:700; color:#b45309; background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:4px 12px; }
     #startPanel.setmode > .practice-note { display:none; }
     .levels button .cnt { visibility:hidden; }   /* 回数は出さない（ボタンの大きさはそのまま） */
-    .levels button .cnt { display:inline-block; width:50px; text-align:right; }   /* 回数の桁がふえてもボタンの大きさが変わらないように（3けたまで） */
+    .levels button .cnt { display:inline-block; width:66px; text-align:right; }   /* 回数の桁がふえてもボタンの大きさが変わらないように（3けたまで） */
     .levels button .cntL { text-align:left; }
+    @media (min-width: 769px) {   /* トップと成長記録で、指の4つのボタンを同じはばに */
+      .levels button[data-lv="syokyu"] { width:338px; }
+      .levels button[data-lv="syokyu2"] { width:354px; }
+      .levels button[data-lv="cyukyu1"] { width:486px; }
+      .levels button[data-lv="jyokyu1"] { width:318px; }
+    }
     .levels button { justify-content:space-between; }   /* 左にも同じ空き（見えない回数）を置いて、名前をまん中に */
   </style>
 </head>

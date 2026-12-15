@@ -59,7 +59,7 @@
     .card.rbox { border:2px solid #1e293b; border-top-left-radius:0; padding:10px !important; display:block; }
     .rbox .levels { display:flex; flex-direction:column !important; gap:8px !important; align-items:center; flex:0 0 auto; }
     .rbox .levels .lvrow { display:flex; gap:8px; justify-content:center; }
-    .rbox .levels button { all:unset; box-sizing:border-box; display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:700; padding:6px 10px; border-radius:8px; border:2px solid #94a3b8; background:#fff; color:#111; cursor:pointer; white-space:nowrap; }
+    .rbox .levels button { all:unset; height:39px; box-sizing:border-box; display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:700; padding:6px 10px; border-radius:8px; border:2px solid #94a3b8; background:#fff; color:#111; cursor:pointer; white-space:nowrap; }
     .rbox .levels button .cnt { font-size:13px; font-weight:700; }
     .rbox .levels button .cnt b { font-size:18px; font-weight:900; margin-right:1px; }
     .rbox .levels button.on { border-color:#2563eb; background:#2563eb; color:#fff; }
@@ -105,6 +105,12 @@
     .pair .go:hover { background:#eff6ff; }   /* 左にも回数と同じ空きを置いて、名前をまん中に */
     .rbox .levels button .cnt { display:inline-block; width:66px; text-align:right; }   /* 回数の桁がふえてもボタンの大きさが変わらないように（3けたまで） */
     .rbox .levels button .cntL { text-align:left; }
+    @media (min-width: 769px) {   /* トップと成長記録で、指の4つのボタンを同じはばに */
+      .rbox .levels button[data-lv="syokyu"] { width:338px; }
+      .rbox .levels button[data-lv="syokyu2"] { width:354px; }
+      .rbox .levels button[data-lv="cyukyu1"] { width:486px; }
+      .rbox .levels button[data-lv="jyokyu1"] { width:318px; }
+    }
 
     /* 何回目を見るか */
     .pager { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:4px; }
