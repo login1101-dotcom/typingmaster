@@ -368,7 +368,10 @@
       "挑戦のない成功は存在しない。あったとしたらただの偶然にすぎない",
       "挑戦の先に成功がある",
       "失敗など存在しない。成功するまで挑戦するだけ",
-      "挑戦と失敗の繰り返しそしてたまに訪れる成功をまとめて人生と呼ぶ"
+      "挑戦と失敗の繰り返しそしてたまに訪れる成功をまとめて人生と呼ぶ",
+      "挑戦のない成功は存在しない",
+      "失敗の先に成功がある",
+      "同じ事の繰り返しでは成功しない。少しずつ前進しよう"
     ];
     const rankOf = r => r.clear ? RANKS.length - 1 : Math.max(0, RANKS.includes(r.best) ? RANKS.indexOf(r.best) : (OLD_RANK[r.best] || 0));
     const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
@@ -737,7 +740,11 @@
     window.addEventListener("DOMContentLoaded", () => {
       createKeyboard();
       $("grad").style.background = "linear-gradient(to right," + [1,2,3,4,5,6,7,8,9,10].map(missColor).join(",") + ")";
-      $("quote").textContent = "「" + QUOTES[Math.floor(Math.random() * QUOTES.length)] + "」";
+      // 開くたびにランダム。前と同じ言葉は続けて出さない
+      let last = ""; try { last = localStorage.getItem("neoQuote") || ""; } catch (e) {}
+      const qs = QUOTES.filter(q => q !== last), q = qs[Math.floor(Math.random() * qs.length)];
+      try { localStorage.setItem("neoQuote", q); } catch (e) {}
+      $("quote").textContent = "「" + q + "」";
       idx = Math.max(0, list().length - 1);   // 最初は、いちばん新しい回を見せる
       renderLevels(); show();
     });
