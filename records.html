@@ -109,7 +109,14 @@
     .vbox > .card:last-child { margin-bottom:0; }
     /* データの項目は折りたたみ：見出しを押すと開く（コツページと同じ形） */
     #viewData > .card { border:2px solid #cbd5e1; border-radius:10px; padding:0; }
-    #viewData > .card > h2 { margin:0 !important; padding:8px 84px; font-size:18px; line-height:1.6; text-align:center; border:none; border-radius:8px; cursor:pointer; position:relative; user-select:none; }
+    /* 全部閉じているとき、外側の箱の高さをキーボードの箱と同じ412に（412－枠と余白16－すき間5×6＝366 を7つで割り、枠4を引く） */
+    #viewKb { box-sizing:border-box; height:412px; }
+    #viewKb > #kbCard { height:100%; box-sizing:border-box; }
+    #viewData { box-sizing:border-box; min-height:412px; }
+    #viewData > .card > h2 { box-sizing:border-box; height:calc(366px / 7 - 4px); display:flex; align-items:center; justify-content:center; }
+    #kbCard .legend { line-height:17px; }
+    #viewer .viewer-title { line-height:20px; }
+    #viewData > .card > h2 { margin:0 !important; padding:0 84px; font-size:18px; line-height:1.6; text-align:center; border:none; border-radius:8px; cursor:pointer; position:relative; user-select:none; }
     #viewData > .card > h2:hover { background:#f0fdfa; }
     #viewData > .card > h2::after { content:"見る ▼"; position:absolute; right:16px; top:50%; transform:translateY(-50%); font-size:14px; font-weight:900; color:#2563eb; }
     #viewData > .card.open > h2::after { content:"閉じる ▲"; }
@@ -440,7 +447,7 @@
     // 何ができないか：最近5回でまちがいが多いキー
     function renderWeak() {
       const L = list();
-      if (!L.length) { $("weakBody").innerHTML = ""; return; }
+      if (!L.length) { $("weakBody").innerHTML = `<p class="note">遊ぶと、ここに「まちがいが多いキー」が出てきます。</p>`; return; }
       const recent = L.slice(-5), sum = {};
       recent.forEach(r => Object.entries(r.miss || {}).forEach(([k, n]) => sum[k] = (sum[k] || 0) + n));
       const top = Object.entries(sum).sort((a, b) => b[1] - a[1]).slice(0, 3);
@@ -671,8 +678,8 @@
       const has = L.length > 0;
       renderCount(); renderBest();
       $("iroBar").classList.toggle("on", has && mode === "one");
-      ["secWeak", "secGood", "secSpeed", "secAcc"].forEach(id => $(id).style.display = has ? "" : "none");
-      if (has) {
+      ["secWeak", "secGood", "secSpeed", "secAcc"].forEach(id => $(id).style.display = "");   // 記録がなくても項目は出す（箱の大きさが変わらないように）
+      {
         renderWeak(); renderGood();
         chart("speedBody", L.map(r => r.speed), " キー/秒", "#2563eb", 0, SPEED_REF);
         chart("accBody", L.map(r => r.acc), " %", "#00796b", 100, ACC_REF);
