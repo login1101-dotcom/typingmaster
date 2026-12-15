@@ -264,12 +264,12 @@
     }
   }
 
-  /* ---------- 4つの広告枠が漫画になっていく ----------
-     肩書きが上がる：右上→左上→右下→左下 の順に1枚ずつ漫画に（4枚うまったら、また右上から次の漫画に描きかわる）
+  /* ---------- 上の2つの広告枠（Amazon）が漫画になっていく。下の忍者AdMaxには規約で重ねられない ----------
+     肩書きが上がる：右上→左上 の順に1枚ずつ漫画に（2枚うまったら、また右上から次の漫画に描きかわる）
      肩書きが下がる：いちばん最近の漫画が「失敗の漫画」に。もう一度下がると、それが広告にもどる */
   const MANGA_IMG = [1, 2, 3, 6, 7, 8, 10, 11, 13];   // img/manga/r番号.jpg がある肩書き
   MANGA_IMG.forEach(r => { const im = new Image(); im.src = `/img/manga/r${r}.jpg`; });   // 先に読みこんでおく
-  const SLOT_ORDER = ["slotRT", "slotLT", "slotRB", "slotLB"];
+  const SLOT_ORDER = ["slotRT", "slotLT"];
   let slotStack = [];   // 漫画になっている枠（古い順）。{ i, fail }
   function slotEl(i) { return document.getElementById(SLOT_ORDER[i]); }
   function slotsVisible() { const e = slotEl(0); return !!(e && e.offsetWidth > 150); }
@@ -296,7 +296,7 @@
     const top = slotStack[slotStack.length - 1];
     let i;
     if (top && top.fail) { i = top.i; slotStack.pop(); }                 // 失敗の漫画を、上がった漫画で描きなおす
-    else i = top ? (top.i + 1) % 4 : 0;                                    // 次の場所（最初は右上）
+    else i = top ? (top.i + 1) % SLOT_ORDER.length : 0;                                    // 次の場所（最初は右上）
     slotStack = slotStack.filter(s => s.i !== i); slotStack.push({ i, fail: false });
     drawSlot(i, r, false);
   }

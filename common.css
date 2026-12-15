@@ -269,5 +269,7 @@ h1.pagetitle:not(.three-col h1.pagetitle) { margin-top:5px !important; }
   [data-ninja]:has(.ninja-box) { padding:12px 0 !important; text-align:center !important; }
   [data-ninja] .ninja-box { min-height:270px; }
   [data-ninja] .ninja-else { display:none; }
+  .side-ad:has(.ninja-box) { min-width:304px !important; }   /* 忍者が切れないはば */
+  .side-ad:has(.ninja-box) > [data-koukoku]:not([data-ninja]) { min-height:270px; box-sizing:border-box; }   /* 左右の高さをそろえる */
 }
 @media (max-width: 1339.98px) { [data-ninja] .ninja-box { display:none; } }
