@@ -59,10 +59,10 @@
     .rtabs .grpBtn.on { background:#fff; border:2px solid #1e293b; border-bottom:none; padding:7px 16px 10px; margin-bottom:-2px; z-index:3; }
     .rtabs .grpBtn.on + .grpBtn::before { display:none; }
     .rtabs .grpBtn.on::before, .rtabs .grpBtn.on::after { content:""; display:block; position:absolute; top:auto; bottom:0; width:12px; height:12px; background:transparent; border:0 solid #1e293b; }
-    .rtabs .grpBtn.on::before { left:-14px; border-right-width:2px; border-bottom-width:2px; border-bottom-right-radius:10px; box-shadow:6px 6px 0 #fff; }
-    .rtabs .grpBtn.on::after { left:auto; right:-14px; border-left-width:2px; border-bottom-width:2px; border-bottom-left-radius:10px; box-shadow:-6px 6px 0 #fff; }
+    .rtabs .grpBtn.on::before { left:-14px; border-right-width:2px; border-bottom-width:2px; border-bottom-right-radius:10px; box-shadow:6px 4px 0 #fff; }
+    .rtabs .grpBtn.on::after { left:auto; right:-14px; border-left-width:2px; border-bottom-width:2px; border-bottom-left-radius:10px; box-shadow:-6px 4px 0 #fff; }
     .rtabs .grpBtn:first-child.on::before { display:none; }
-    .card.rbox { border:2px solid #1e293b; border-top-left-radius:0; padding:10px !important; display:block; }
+    .card.rbox { border:2px solid #1e293b; border-top-left-radius:0; padding:5px 10px !important; display:block; }   /* 上下の内側は5（トップの箱も同じ） */
     .rbox .levels { display:flex; flex-direction:column !important; gap:8px !important; align-items:center; flex:0 0 auto; }
     .rbox .levels .lvrow { display:flex; gap:8px; justify-content:center; }
     .rbox .levels button { all:unset; height:39px; box-sizing:border-box; display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:700; padding:6px 10px; border-radius:8px; border:2px solid #94a3b8; background:#fff; color:#111; cursor:pointer; white-space:nowrap; }
@@ -75,7 +75,7 @@
     /* キーボードで確認／数値データで確認 */
     .vtabs { margin-top:12px; }
     /* キーボードはレベルの箱のすぐ下。トップのキーボードと同じ位置（箱 129〜337、キーボードの枠は 12 あけて 349 から） */
-    .card.rbox { box-sizing:border-box; height:208px; margin-bottom:0; display:flex; flex-direction:column; justify-content:flex-start; }   /* ボタンはトップと同じく上から並べる（スタートの分は下が空く） */
+    .card.rbox { box-sizing:border-box; height:auto; margin-bottom:0; display:flex; flex-direction:column; justify-content:flex-start; }   /* ボタンはトップと同じく上から並べる（スタートの分は下が空く） */
     .card.kbtop { margin:12px 0 0; padding:12px; }
     /* トップの「② スペースキーでスタート」と同じ場所・同じ形 */
     .rbox .totop { align-self:center; margin-top:0; font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:6px 16px; text-decoration:none; background:#fff; line-height:normal; box-sizing:border-box; width:240px; text-align:center; }

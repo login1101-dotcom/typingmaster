@@ -293,12 +293,12 @@
     .grpBtn.on + .grpBtn::before { display:none; }  /* 白いタブのとなりは線を消す */
     /* 白いタブの下の角を、Chromeのように外へなめらかに広げる */
     .grpBtn.on::before, .grpBtn.on::after { content:""; display:block; position:absolute; top:auto; bottom:0; width:12px; height:12px; background:transparent; border:0 solid #1e293b; }
-    .grpBtn.on::before { left:-14px; border-right-width:2px; border-bottom-width:2px; border-bottom-right-radius:10px; box-shadow:6px 6px 0 #fff; }
-    .grpBtn.on::after { left:auto; right:-14px; border-left-width:2px; border-bottom-width:2px; border-bottom-left-radius:10px; box-shadow:-6px 6px 0 #fff; }
+    .grpBtn.on::before { left:-14px; border-right-width:2px; border-bottom-width:2px; border-bottom-right-radius:10px; box-shadow:6px 4px 0 #fff; }
+    .grpBtn.on::after { left:auto; right:-14px; border-left-width:2px; border-bottom-width:2px; border-bottom-left-radius:10px; box-shadow:-6px 4px 0 #fff; }
     .leftbtns > .grpBtn:first-child.on::before { display:none; }  /* 箱の左はしのタブは、左に広げない */
     /* 成長記録と同じ見え方を試す：スタート画面・設定は、箱を中身の高さに。上下の余白をつめる */
     .stage:has(#startPanel:not([style*="none"])) { height:auto; }
-    #startPanel:not([style*="none"]) { position:relative; inset:auto; padding:10px; gap:10px; justify-content:flex-start; }
+    #startPanel:not([style*="none"]) { position:relative; inset:auto; padding:5px 10px; gap:10px; justify-content:flex-start; }
     #startPanel > .levels, #startPanel > .setpanel { margin:0; }
     /* ボタンも成長記録（案B）とまったく同じ形に（回数つき） */
     .levels .lvrow { gap:8px; }
