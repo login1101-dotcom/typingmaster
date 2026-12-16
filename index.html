@@ -340,16 +340,19 @@
     .game-wrap.reading > :not(.gtitle):not(.content-card) { display: none !important; }
     .game-wrap.reading .content-card { padding-top: 8px !important; padding-bottom: 8px !important; }   /* 2つの「TOPに戻る」の上下の空きは、どれも8 */
     .game-wrap.reading .tm-fold h3 { margin: 12px 0 6px !important; }
-    .game-wrap.reading .tm-fold p { margin: 0 0 8px !important; line-height: 1.6 !important; }
+    .game-wrap.reading .tm-fold p { margin: 0 0 6px !important; line-height: 24px !important; }
+    .game-wrap.reading .tm-fold h4 { margin: 4px 0 2px !important; font-size: 17px; line-height: 24px; color: #00796b; }
+    .game-wrap.reading .tm-fold ul { margin: 0 0 6px !important; padding-left: 1.4em !important; }
+    .game-wrap.reading .tm-fold li { margin: 0 !important; line-height: 24px !important; }
     /* 3つの見出しはルーレット：選んだものがまん中の手前、ほかの2つは上と下。押すと回る */
-    .drum { position: relative; height: 150px; margin: 8px 0 8px; border: 2px solid #00796b; border-radius: 12px; overflow: hidden; perspective: 500px;
+    .drum { position: relative; height: 138px; margin: 6px 0 6px; border: 2px solid #00796b; border-radius: 12px; overflow: hidden; perspective: 500px;
       background: linear-gradient(#b9d4d0, #f3faf9 28%, #fff 40%, #fff 60%, #f3faf9 72%, #b9d4d0); }
     .game-wrap .tm-fold .drum h3.it { position: absolute; left: 0; right: 0; top: 50%; height: 50px; margin: -25px 0 0 !important; padding: 0 !important; border: none !important; transition: transform .55s cubic-bezier(.3,1.35,.5,1), opacity .4s; }
     .drum .it button { display: block; width: 100%; height: 100%; border: none; background: none; padding: 0; font: inherit; font-size: 24px; font-weight: 700; color: #00796b; cursor: pointer; white-space: nowrap; }
     .drum .it[data-pos="0"] { transform: none; z-index: 3; }
     .drum .it[data-pos="0"] button { background: #fff; border-top: 2px solid #00796b; border-bottom: 2px solid #00796b; cursor: default; }
-    .drum .it[data-pos="1"] { transform: translateY(48px) rotateX(-32deg) scale(.82); opacity: .8; z-index: 2; }
-    .drum .it[data-pos="2"] { transform: translateY(-48px) rotateX(32deg) scale(.82); opacity: .8; z-index: 2; }
+    .drum .it[data-pos="1"] { transform: translateY(45px) rotateX(-32deg) scale(.82); opacity: .8; z-index: 2; }
+    .drum .it[data-pos="2"] { transform: translateY(-45px) rotateX(32deg) scale(.82); opacity: .8; z-index: 2; }
     .drum .it[data-pos="1"]:hover, .drum .it[data-pos="2"]:hover { opacity: 1; }
     .drum .it.ura { z-index: 1; animation: ura .55s; }   /* 上と下を行き来するものは、うしろ側を回る */
     @keyframes ura { 0% { opacity: .75; } 25%, 70% { opacity: 0; } 100% { opacity: .75; } }
@@ -460,49 +463,41 @@
     <div class="content-card">
       <div class="back-to-top ue"><a href="#" class="backTop">TOPに戻る</a></div>
       <details class="tm-fold">
-        <summary onclick="setTimeout(()=>this.blur(),0)">ブラインドタッチの重要性とその習得がもたらす効果</summary>
+        <summary onclick="setTimeout(()=>this.blur(),0)">タッチタイピングの重要性と習得するメリット</summary>
 
       <section>
         <div class="drum">
-          <h3 class="it"><button type="button">現代社会におけるブラインドタッチの必要性</button></h3>
-          <h3 class="it"><button type="button">習得することで得られる3つの大きなメリット</button></h3>
-          <h3 class="it"><button type="button">当サイト「タイピングマスター」が目指すもの</button></h3>
+          <h3 class="it"><button type="button">1. なぜ今、タッチタイピングを身につけるのか</button></h3>
+          <h3 class="it"><button type="button">2. タッチタイピングを習得する3つのメリット</button></h3>
+          <h3 class="it"><button type="button">3. 当サイト「タイピングマスターNEO」が目指すもの</button></h3>
         </div>
         <div class="panes">
         <div class="pane">
-        <p>
-          現代のデジタル社会において、パソコンやスマートフォンを使った作業は日常生活に欠かせないものとなっています。<br>
-          特に、仕事や学業においてキーボードを使った文字入力は避けて通れないスキルです。<br>
-          その中でも、ブラインドタッチ（タッチタイピング）は、効率的な作業を行う上で非常に重要な技術となっています。
-        </p>
-        <p>
-          ブラインドタッチとは、キーボードを見ずに文字を入力する技術のことです。<br>
-          指の位置感覚だけで正確にキーを打つことができるため、画面を見ながら作業を進めることができます。<br>
-          この技術を習得することで、作業効率が飛躍的に向上し、様々な場面で大きなメリットを得ることができます。
-        </p>
+          <p>音声認識技術やAIの進歩により、キーボードを使わなくても、文章の作成や情報の検索ができる時代になりました。</p>
+          <p>しかし、文章の細かな修正、プログラミング、表計算、ショートカットキーによる操作、声を出せない環境での作業など、キーボードが適している場面は依然として数多くあります。</p>
+          <p>タッチタイピング（ブラインドタッチ）とは、キーボードを見ずに文字を入力する技術です。</p>
+          <p>キーの位置と指の動きを覚えることで、文字入力やキーボード操作をスムーズに行い、本来の作業に集中しやすくなります。</p>
+          <p>音声入力とキーボード入力は、どちらか一方を選ぶものではありません。それぞれの長所を生かし、目的や状況に応じて使い分けることが大切です。</p>
+          <p>タッチタイピングを身につけることは、デジタル機器をより自由に、効率よく使いこなすための選択肢を増やすことでもあります。</p>
         </div>
         <div class="pane">
-        <p>
-          <strong>1. 作業速度の圧倒的な向上</strong><br>
-          キーボードを探す動作がなくなるため、思考のスピードをそのまま文字に変換できるようになります。平均的な入力速度は、習得前と比べて2倍から3倍に向上すると言われています。
-        </p>
-        <p>
-          <strong>2. 疲労の軽減と健康維持</strong><br>
-          キーボードと画面を交互に見る「往復運動」がなくなるため、眼精疲労や首・肩の凝りが劇的に改善します。正しい姿勢を維持しやすくなることも大きな利点です。
-        </p>
-        <p>
-          <strong>3. ミスの早期発見と正確性の向上</strong><br>
-          常に画面を見ているため、打ち間違いをした瞬間に気づくことができます。その場ですぐに修正できるため、最終的な文章の精度が高まり、見直しの手間も省けます。
-        </p>
+          <h4>① 文字入力の効率が向上する</h4>
+          <p>キーを探す時間が減り、考えたことをスムーズに文字にできるようになります。日常的に文字を入力する人ほど、時間短縮の恩恵を受けられます。</p>
+          <h4>② 本来の作業に集中できる</h4>
+          <p>文字入力に意識を取られることが少なくなり、文章の構成や内容、考えていることに集中しやすくなります。また、キーボードと画面の間で視線を移動させる回数も減らせます。</p>
+          <h4>③ 入力ミスに気づきやすくなる</h4>
+          <p>画面を見ながら入力できるため、打ち間違いに気づき、その場で修正しやすくなります。正確な指の動きを身につけることで、入力の正確性の向上も期待できます。</p>
         </div>
         <div class="pane">
-        <p>
-          「タイピングを学びたいけれど、何から始めればいいか分からない」「一度挫折してしまった」という方のために、本サイトは設計されました。<br>
-          初心者の方でも無理なくステップアップできるよう、指一本ずつの練習からスタートし、最終的には全てのキーを流れるように打てるようになるまでをサポートします。
-        </p>
-        <p>
-          今日から数分ずつの継続が、将来のあなたに大きな時間という資産をもたらします。楽しみながら、一歩ずつ進んでいきましょう！
-        </p>
+          <p>タッチタイピングを習得する目的は、単に文字を速く入力できるようになることではありません。</p>
+          <ul>
+            <li>キーを探さなくなる。</li>
+            <li>文字入力が自然にできるようになる。</li>
+            <li>考えることに集中できるようになる。</li>
+            <li>本来やりたいことに時間と意識を使えるようになる。</li>
+          </ul>
+          <p>タイピングの習得は目的ではなく、仕事や学習、創作をより快適に行うための手段です。</p>
+          <p>当サイトは、タッチタイピングの習得を通じて、一人ひとりが自分のやりたいことに、より多くの時間と意識を使えるようになることを目指しています。</p>
         </div>
         </div>
       </section>
@@ -582,7 +577,7 @@
 })();
 </script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=6"></script>
+<script src="newbadge.js?v=7"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>
