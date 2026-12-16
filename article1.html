@@ -51,6 +51,48 @@
     .ads4-layout .ads4-center { flex: 0 1 auto; min-width: 0; }
     @media (max-width: 1100px) { .ads4-layout .side-ad { display: none; } }
   </style>
+<style>
+    /* キーボードの絵と覚え方の箱（home.html の #1 の記事と同じ） */
+    .keys { font-family: Menlo, Consolas, monospace; font-weight: bold; font-size: 1.15rem; letter-spacing: 1px; color: #00796b; }
+    .mkb { width: fit-content; margin: 12px auto; padding: 10px; border: 2px solid #ccc; border-radius: 12px; background: #fff; color: #222; }
+    .mkb-row { display: flex; justify-content: center; margin: 1px 0; }
+    .mkb-row span { position: relative; flex: none; box-sizing: border-box; width: 40px; height: 40px; margin: 2px; border-radius: 6px; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-size: 18px; line-height: 1; background: #fff; box-shadow: inset 0 0 0 1px #ccc; }
+    .mkb-row span.on { font-weight: bold; }
+    .mkb-row span.on.L { background: #e3f2fd; box-shadow: inset 0 0 0 2px #1976d2; }
+    .mkb-row span.on.R { background: #fce4ec; box-shadow: inset 0 0 0 2px #d81b60; }
+    .mkb-row span.on.waku { background: #fff; }   /* 枠だけ色つき（指を置かないキー） */
+    .mkb-row .ring { box-sizing: border-box; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: 2px solid #555; border-radius: 50%; font-weight: inherit; }
+    /* 赤いギザギザの線：class="ln" のキーの右どなり */
+    .mkb-row .ln::after { content: ""; position: absolute; z-index: 1; top: -5px; right: -4.5px; width: 5px; height: calc(100% + 5px); background: red; }
+    .mkb-row .ln::before { content: ""; position: absolute; z-index: 1; bottom: -5px; left: calc(100% - .5px); height: 5px; background: red; }
+    .mkb-row:nth-child(1) .ln::before { width: 29px; }
+    .mkb-row:nth-child(2) .ln::before { width: 15px; }
+    .mkb-row:nth-child(3) .ln::before { width: 27px; }
+    @media (max-width: 720px) { .mkb { zoom: .5; } }
+    .hook { display: flex; align-items: center; gap: 14px; background: #f5fbfa; border: 1px solid #b2dfdb; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+    .hook-side { flex: 0 0 auto; background: #00796b; color: #fff; font-weight: bold; border-radius: 6px; padding: 4px 10px; }
+    .hook-word { font-size: 1.15rem; font-weight: bold; }
+    .hook small { color: #666; }
+    .kw-flag { margin-left: auto; flex: 0 0 auto; }
+    .hook-img { max-width: 100%; height: auto; border-radius: 10px; }
+    .lr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+    .lr-head { text-align: center; font-weight: bold; color: #fff; border-radius: 8px; padding: 4px; margin-bottom: 6px; }
+    .lr-L .lr-head { background: #1976d2; } .lr-R .lr-head { background: #d81b60; }
+    .lr .hook { flex-wrap: nowrap; align-items: center; margin: 6px 0; }
+    .lr-L .hook { background: #f3f8fd; border-color: #bbdefb; } .lr-R .hook { background: #fdf4f7; border-color: #f8bbd0; }
+    .hook-side.L { background: #1976d2; } .hook-side.R { background: #d81b60; }
+    .lr .kw-flag { margin-left: auto; width: 72px; height: 36px; }
+    @media (max-width: 560px) { .lr { grid-template-columns: 1fr; } }
+    .lr { grid-auto-flow: row dense; align-items: stretch; row-gap: 0; }
+    .lr-col { display: contents; }
+    .lr-L > * { grid-column: 1; } .lr-R > * { grid-column: 2; }
+    .lr .hook { box-sizing: border-box; }
+    @media (max-width: 560px) { .lr-col { display: block; } .lr-L > *, .lr-R > * { grid-column: auto; } }
+    .lr .hook-img { width: 100%; height: auto; object-fit: cover; object-position: top; display: block; }
+    .lr p.center { margin: 8px 0; }
+    .big { font-size: 1.25rem; }
+    .center { text-align: center; }
+  </style>
 </head>
 
 <body>
@@ -101,6 +143,8 @@
     <p>
       一般的な日本語配列キーボード（JIS配列）の場合、指を置くべき位置は次の通りです：
     </p>
+    <div class="mkb"><div class="mkb-row"><span style="width:60px">1 !</span><span>2 "</span><span>3 #</span><span class="ln">4 $</span><span>5 %</span><span class="ln">6 &amp;</span><span>7 '</span><span>8 (</span><span>) 9</span><span>0</span><span>- =</span><span>^</span><span>¥ \ |</span><span>✕</span></div><div class="mkb-row"><span>Tab</span><span>Q</span><span>W</span><span>E</span><span class="ln">R</span><span>T</span><span class="ln">Y</span><span>U</span><span>I</span><span>O</span><span>P</span><span>@</span><span>[</span><span style="width:60px">Enter</span></div><div class="mkb-row"><span style="width:50px">Ctrl</span><span class="on L">A</span><span class="on L">S</span><span class="on L">D</span><span class="on L ln"><b class="ring">F</b></span><span class="on L waku">G</span><span class="on R waku ln">H</span><span class="on R"><b class="ring">J</b></span><span class="on R">K</span><span class="on R">L</span><span class="on R">; +</span><span class="on R waku">: *</span><span>]</span><span style="width:50px">Enter</span></div><div class="mkb-row"><span style="width:73px">Shift</span><span>Z</span><span>X</span><span>C</span><span class="ln">V</span><span>B</span><span class="ln">N</span><span>M</span><span>, &lt;</span><span>. &gt;</span><span>/ ?</span><span>_</span><span style="width:73px">Shift</span></div><div class="mkb-row"><span style="font-size:16px">Caps</span><span>Opt</span><span style="width:50px">Cmd</span><span style="width:50px">英数</span><span style="width:160px">Space</span><span style="width:50px">かな</span><span style="width:50px">Cmd</span><span>FN</span></div></div>
+    <p class="center">青は左手担当、赤は右手担当です！</p>
     <ul>
       <li>左手：A（小指）、S（薬指）、D（中指）、F（人差指）。</li>
       <li>右手：J（人差指）、K（中指）、L（薬指）、；（小指）。</li>
@@ -108,6 +152,31 @@
 
     <p>
       特に<strong>FとJには小さな突起</strong>があり、手元を見なくても指の位置を確認できるようになっています。この突起を触れることにより、常にホームポジションへ戻る感覚を養います。
+    </p>
+
+    <p class="big"><strong>まずは、人差し指をFとJにセットする！</strong></p>
+    <p>
+      すると、左右の小指・薬指・中指の３本は、必然的に上の位置になります！
+    </p>
+
+    <h2>ここに、落とし穴があります</h2>
+    <p class="big"><strong>中央のGとHです！</strong></p>
+    <p>
+      指を置いていないので、「ここなんだっけ？」となりがちです！<br>
+      そこで、<strong>記憶のフック</strong>で覚えましょう。
+    </p>
+    <div class="lr">
+      <div class="lr-col lr-L"><div class="lr-head">左手</div>
+        <div class="hook"><div class="hook-side L">左</div><div><span class="hook-word">🐡 ASDのフグ</span><br><span class="keys">A S D F G</span></div></div>
+        <p class="center"><img src="img/asd-fugu.jpg" alt="ASDのフグ（空気が読めなさそうなフグ）" width="300" height="222" loading="lazy" class="hook-img" style="aspect-ratio: 600 / 441"></p>
+      </div>
+      <div class="lr-col lr-R"><div class="lr-head">右手</div>
+        <div class="hook"><div class="hook-side R">右</div><div><span class="hook-word">アルファベット順</span><br><span class="keys">H J K L ;</span></div></div>
+        <p class="center"><svg viewBox="0 0 600 441" class="hook-img" role="img" aria-label="H・J・K・Lがアルファベット順に並んでいるイラスト"><rect width="600" height="441" rx="20" fill="#fdf4f7"/><text x="300" y="92" text-anchor="middle" font-size="40" font-weight="900" fill="#d81b60">ABCの順番どおり！</text><g transform="translate(36 150)"><rect width="108" height="108" rx="16" fill="#fff" stroke="#d81b60" stroke-width="6"/><text x="54" y="76" text-anchor="middle" font-size="64" font-weight="900" font-family="Arial,sans-serif" fill="#222">H</text></g><g transform="translate(176 150)"><rect width="108" height="108" rx="16" fill="#fce4ec" stroke="#d81b60" stroke-width="6"/><text x="54" y="76" text-anchor="middle" font-size="64" font-weight="900" font-family="Arial,sans-serif" fill="#222">J</text></g><g transform="translate(316 150)"><rect width="108" height="108" rx="16" fill="#fce4ec" stroke="#d81b60" stroke-width="6"/><text x="54" y="76" text-anchor="middle" font-size="64" font-weight="900" font-family="Arial,sans-serif" fill="#222">K</text></g><g transform="translate(456 150)"><rect width="108" height="108" rx="16" fill="#fce4ec" stroke="#d81b60" stroke-width="6"/><text x="54" y="76" text-anchor="middle" font-size="64" font-weight="900" font-family="Arial,sans-serif" fill="#222">L</text></g><path d="M150 204h20m-9-9 9 9-9 9" stroke="#d81b60" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M290 204h20m-9-9 9 9-9 9" stroke="#d81b60" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M430 204h20m-9-9 9 9-9 9" stroke="#d81b60" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="90" y="316" text-anchor="middle" font-size="28" font-weight="700" fill="#555">中央</text><text x="230" y="316" text-anchor="middle" font-size="28" font-weight="700" fill="#555">人差指</text><text x="370" y="316" text-anchor="middle" font-size="28" font-weight="700" fill="#555">中指</text><text x="510" y="316" text-anchor="middle" font-size="28" font-weight="700" fill="#555">薬指</text><text x="300" y="386" text-anchor="middle" font-size="28" font-weight="700" fill="#222">そのとなりの「;」は小指</text></svg></p>
+      </div>
+    </div>
+    <p>
+      Gは「フグのG」、Hは「Jの手前のH」と思い出せば、中央の２つも迷いません！
     </p>
 
     <h2>なぜホームポジションが重要なのか？</h2>
@@ -165,7 +234,7 @@
       </div>
   </div></div>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=21"></script>
+<script src="newbadge.js?v=22"></script>
 <script src="adclick.js?v=1"></script>
 <script src="kiji.js?v=5"></script>
 </body>
