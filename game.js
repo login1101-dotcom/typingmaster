@@ -633,7 +633,7 @@
   // 指ごとのキーの色（結果画面では、まちがえたキーの色を見やすくするため消す）
   function applyBg() {
     document.querySelectorAll("#keyboardBox .key").forEach(k => k.classList.remove("guide-index", "guide-middle", "guide-ring", "guide-pinky", "guide-thumb"));
-    if (bgOn && state !== "end" && typeof applyLevelGuide === "function") applyLevelGuide(level);
+    if (bgOn && state !== "end" && typeof applyLevelGuide === "function") applyLevelGuide(TANGO.includes(level) ? "jyokyu1" : level);   // 使う単語の練習は、上級と同じ色（すべての指）
   }
 
   // 結果画面 → スタートの箱（レベル選択）にもどす
