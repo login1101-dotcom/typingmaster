@@ -376,7 +376,7 @@
     /* 使う指のボタン：左はしに初心者マーク・新幹線・ロケット、文の左右に左手・右手のマーク */
     .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"], [data-lv="cyukyu1"], [data-lv="jyokyu1"]) { position: relative; }
     .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"], [data-lv="cyukyu1"], [data-lv="jyokyu1"])::before { content: "🔰"; position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: 20px; line-height: 1; }
-    .levels button[data-lv="cyukyu1"]::before { content: "🚄"; }
+    .levels button[data-lv="cyukyu1"]::before { content: ""; width: 34px; height: 22px; background: url("/kodama.svg") center / contain no-repeat; }   /* こだま（0系） */
     .levels button[data-lv="jyokyu1"]::before { content: "🚀"; }
     .levels .te { font-size: 20px; line-height: 1; }
     .levels .te img { display: block; }
