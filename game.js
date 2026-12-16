@@ -581,7 +581,7 @@
     const mine = LEVELS.filter(([id]) => grpOf(id) === grp);
     $("levels").dataset.grp = grp;
     const nm = (LEVELS.find(l => l[0] === level) || ["", ""])[1];
-    if ($("nowLv")) $("nowLv").textContent = grpOf(level) === "yubi" ? nm.split(" ")[0] : nm;
+    if ($("nowLv")) $("nowLv").textContent = grpOf(level) === "yubi" ? `使う指「${nm.split(" ")[0]}」` : `使う単語「${nm}」`;
     $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => (ROW[id] ?? 0) === r).map(btn).join("")}</div>`).join("");
     $("levels").querySelectorAll("button").forEach(b => b.onclick = async () => {
       level = b.dataset.lv; practice = null; history.replaceState(null, "", "?level=" + level);
