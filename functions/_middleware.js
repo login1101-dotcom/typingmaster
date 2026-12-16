@@ -70,7 +70,7 @@ export async function onRequest({ request, env, next }) {
   const rw = new HTMLRewriter();
   if (hide) rw.on("[data-koukoku]", { element(e) { e.setInnerContent(WAKU, { html: true }); } });
   if (heart) rw.on("[data-heart]", { element(e) { e.setInnerContent(hearts(now), { html: true }); } });
-  if (heart) rw.on("[data-henji]", { element(e) { e.setInnerContent('<a href="/board?admin">管理人で書く</a>', { html: true }); } });   // 家から見たときだけ、管理人の画面への入口
+  if (heart) rw.on("[data-henji]", { element(e) { e.setInnerContent('<button type="button">管理人で書き込む</button>', { html: true }); } });   // 家から見たときだけ、管理人の画面への入口
   const out = rw.transform(res);
   const page = new Response(out.body, out);
   page.headers.set("cache-control", "no-store");

@@ -69,8 +69,6 @@
     /* 一覧 */
     .bhead { display: flex; align-items: flex-end; justify-content: space-between; margin: 0 0 5px; }   /* チャットの箱までの余白は、左も右も5 */
     .content-card .bhead h2 { font-size: 18px; margin: 0 !important; color: #111; box-sizing: border-box; height: 24px; line-height: 19px; padding: 0 0 2px !important; }
-    .bhead [hidden] { display: none; }
-    [data-henji] { margin: 0 auto 0 14px; font-size: 13px; font-weight: 700; line-height: 24px; }
     /* チャット：左が管理人、右がお客さん */
     .chat { border: 1px solid #cbd5e1; border-radius: 10px; background: #eef4fb; padding: 16px 14px 6px; height: 300px; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; }
     .ln { display: flex; gap: 8px; margin-bottom: 14px; align-items: flex-start; }
@@ -85,9 +83,11 @@
     .empty { text-align: center; color: #64748b; padding: 20px 0; }
 
     /* 管理人（パスワードで入ったとき） */
-    .adminbar { border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; background: #fff; margin-bottom: 8px; font-size: 14px; }
-    .adminbar[hidden], .bform [hidden] { display: none !important; }
-    .adminbar input { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    .bform [hidden] { display: none !important; }
+    .bform #apass { font: inherit; font-size: 14px; width: 190px; padding: 5px 10px; border: 1px solid #2563eb; border-radius: 8px; box-sizing: border-box; }
+    #bmaster:empty { display: none; }
+    #bmaster button { font: inherit; font-size: 12px; font-weight: 700; color: transparent; background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 6px; cursor: pointer; transition: color .2s; white-space: nowrap; }   /* ふだんは見えない。マウスをのせると見える */
+    #bmaster button:hover, #bmaster button:focus-visible { color: #2563eb; border-color: #2563eb; }
     .bform .who { font-size: 15px; color: #2563eb; white-space: nowrap; }
     .lk { font: inherit; font-size: 12px; font-weight: 700; color: #2563eb; background: none; border: 0; padding: 0 2px; cursor: pointer; text-decoration: underline; white-space: nowrap; }
     .lk.del { color: #dc2626; }
@@ -126,12 +126,8 @@
         <h1 class="pagetitle">管理人と話す</h1>
         <div class="content-card">
           <span id="visit-counter" class="bcounter">訪問数：--</span>
-          <div class="adminbar" id="adminBar" hidden>
-            <div><b>管理人モード</b>　<input type="password" id="apass" placeholder="管理パスワード" autocomplete="current-password"> <button class="bb sub" id="alogin">入る</button> <span class="msg" id="amsg"></span></div>
-          </div>
-
           <div class="bhead">
-            <h2>みんなのチャット</h2><span data-henji></span>
+            <h2>みんなのチャット</h2>
           </div>
           <div class="chat" id="list"><p class="empty">読みこみ中…</p></div>
 
@@ -144,6 +140,8 @@
               <input type="text" id="bname" maxlength="20" placeholder="なくてもOK（名無しさん）">
               <p class="msg" id="bmsg"></p>
               <span class="count" id="bcount">0 / 500</span>
+              <span id="bmaster" data-henji></span>
+              <input type="password" id="apass" placeholder="管理パスワード → Enter" autocomplete="current-password" hidden>
             </div>
             <div class="hp" aria-hidden="true"><input type="text" id="bweb" tabindex="-1"></div>
             <div class="row">
@@ -227,7 +225,7 @@
       const p = admin && id ? posts.find(x => x.id === id) : null;
       replyTo = p ? p.id : null;
       $("bwho").hidden = $("bout").hidden = !admin; $("bname").hidden = $("bnameL").hidden = admin;
-      $("bwho").textContent = p ? `管理人 → ${p.name} への返事` : "管理人 で書く";
+      $("bwho").textContent = p ? `管理人 → ${p.name} への返事` : "管理人としてログイン中";
       $("bcancel").hidden = !p; if (p) $("bout").hidden = true;
       $("bsend").textContent = p ? "返事する" : "送る";
       $("bbody").maxLength = admin ? 1000 : 500;
@@ -241,7 +239,7 @@
       if (!r.ok) { alertMsg(d.error || "失敗しました"); return false; }
       return true;
     }
-    const alertMsg = t => { const m = admin ? $("bmsg") : $("amsg"); m.className = "msg ng"; m.textContent = t; };
+    const alertMsg = t => { const m = $("bmsg"); m.className = "msg ng"; m.textContent = t; };
 
     function bindTools() {
       document.querySelectorAll(".post [data-act]").forEach(b => b.onclick = async () => {
@@ -261,16 +259,21 @@
       const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pass, action: "check" }) });
       if (r.ok) {
         admin = true; sessionStorage.setItem("boardPass", pass);
-        $("adminBar").hidden = true; document.querySelector("[data-henji]").hidden = true; setForm(); render();
-      } else { sessionStorage.removeItem("boardPass"); pass = ""; $("adminBar").hidden = false; alertMsg("パスワードがちがいます"); }
+        $("apass").value = ""; $("apass").hidden = $("bmaster").hidden = true; $("bcount").hidden = false; $("bmsg").textContent = ""; setForm(); render(); $("bbody").focus();
+      } else { sessionStorage.removeItem("boardPass"); pass = ""; askPass(); $("apass").select(); alertMsg("パスワードがちがいます"); }
     }
 
-    $("alogin").onclick = tryLogin;
-    $("apass").onkeydown = e => { if (e.key === "Enter") tryLogin(); };
+    // 右はしの見えないボタン（家から開いたときだけある）→ パスワードの枠 → Enterで入る、Escでやめる
+    function askPass() { $("bmaster").hidden = $("bcount").hidden = true; $("apass").hidden = false; $("apass").focus(); }
+    $("bmaster").onclick = askPass;
+    $("apass").onkeydown = e => {
+      if (e.key === "Enter") { e.preventDefault(); tryLogin(); }
+      if (e.key === "Escape") { $("apass").value = ""; $("apass").hidden = true; $("bmaster").hidden = $("bcount").hidden = false; $("bmsg").textContent = ""; }
+    };
     $("bcancel").onclick = () => { $("bbody").value = ""; setForm(); };
     $("bout").onclick = () => { sessionStorage.removeItem("boardPass"); location.href = "/board"; };
     if (pass) tryLogin();   // 一度入れば、このタブを閉じるまで管理人のまま
-    else if (isAdminPage) { $("adminBar").hidden = false; $("apass").focus(); }
+    else if (isAdminPage) askPass();
 
     $("bbody").oninput = () => { $("bcount").textContent = `${$("bbody").value.length} / ${$("bbody").maxLength}`; };
     $("bform").onsubmit = async e => {
@@ -309,7 +312,6 @@
     addEventListener("resize", fit);
     addEventListener("load", fit);
     new ResizeObserver(fit).observe($("bform"));
-    new ResizeObserver(fit).observe($("adminBar"));
     fit();
 
     load();
