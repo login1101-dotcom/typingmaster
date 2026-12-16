@@ -359,7 +359,7 @@
       <div class="keydetail" id="keyDetail">キーを押すと、そのキーのくわしい数が出ます。</div>
 
     <div id="viewer">
-      <div class="viewer-title">記録を連続で見返す（キーボードの色がうすくなれば成長しています）</div>
+      <div class="viewer-title">間違いが多いキーは色が濃くなっています</div>
       <div class="pager">
         <button type="button" class="play" id="totalBtn" title="押すと、通算と個別結果が入れかわります"><span>通算</span><span>個別</span></button>
         <label class="spd">1回目から<select id="spd" aria-label="1回を何秒ずつ見るか"><option value="0.5">0.5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select>秒ずつ</label>
@@ -739,7 +739,6 @@
       const sum = !has || mode === "total";
       $("now").style.setProperty("--keta", String(L.length).length);
       document.querySelector("#viewer .pager").classList.toggle("total", sum);
-      document.querySelector(".viewer-title").textContent = sum ? "間違いが多いキーは色が濃くなっています" : "記録を連続で見返す（キーボードの色がうすくなれば成長しています）";
       if (!has) {
         const lv = LEVELS.find(l => l[0] === level), name = (lv[1] + " " + lv[2]).trim();
         $("now").textContent = "0回分の合計";
