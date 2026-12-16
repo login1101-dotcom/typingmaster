@@ -19,14 +19,25 @@
     d.querySelector("summary").prepend(b); list[id] = d;
     d.addEventListener("toggle", function () { if (d.open) read(id, function () { return d.open; }); });
   });
+  // 上から No.1〜No.5 の順に記事を並べかえる。6位から下は #番号の順のまま
+  var now = "";
   function show(rank) {
-    rank.slice(0, 5).forEach(function (id, i) {
-      var d = list[id]; if (!d) return;
+    rank = rank.filter(function (id) { return list[id]; }).slice(0, 5);
+    if (!rank.length || rank.join() === now || document.querySelector(".kiji[open]")) return;   // 読んでいる間は動かさない
+    now = rank.join();
+    var all = Object.keys(list), head = document.querySelector(".khead");
+    all.forEach(function (id) { var b = list[id].querySelector(".ninki"); if (b) b.remove(); list[id].classList.remove("n3", "n5"); });
+    rank.forEach(function (id, i) {
       var b = document.createElement("span"); b.className = "ninki"; b.innerHTML = "<small>人気！</small>No." + (i + 1);
-      d.classList.add(i < 3 ? "n3" : "n5"); d.querySelector(".kno").after(b);
+      list[id].classList.add(i < 3 ? "n3" : "n5"); list[id].querySelector(".kno").after(b);
     });
+    var order = rank.concat(all.filter(function (id) { return rank.indexOf(id) < 0; }));
+    head.after.apply(head, order.map(function (id) { return list[id]; }));
   }
-  // /home?mihon … 人数がたまる前に、見た目だけ確かめるための見本の順位
-  if (/[?&]mihon/.test(location.search)) return show(["article11", "article7", "article0", "article3", "article12"]);
-  fetch(API).then(function (r) { return r.json(); }).then(function (j) { show(j.rank || []); }).catch(function () {});
+  // 前に見たときの順位ですぐ並べておき、新しい順位が届いたら直す（画面がガタッと動くのをへらす）
+  try { show(JSON.parse(localStorage.getItem("neoKijiRank") || "[]")); } catch (e) {}
+  fetch(API).then(function (r) { return r.json(); }).then(function (j) {
+    show(j.rank || []);
+    try { localStorage.setItem("neoKijiRank", JSON.stringify(j.rank || [])); } catch (e) {}
+  }).catch(function () {});
 })();
