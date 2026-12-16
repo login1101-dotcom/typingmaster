@@ -638,7 +638,7 @@
     }
 
     /* ---------- キーごとのくわしい数（新しい記録だけに入っている） ---------- */
-    let mode = "total";        // "total"＝通算、"one"＝1回ずつ
+    let mode = "one";          // "total"＝通算、"one"＝1回ずつ
     let view = "";   // ""＝まだ選んでいない（箱が開いている）／"kb"＝キーボードで確認／"data"＝データで確認
     let selKey = null;         // キーボードで押したキー
     const keyRecs = () => list().filter(r => r.keys);
