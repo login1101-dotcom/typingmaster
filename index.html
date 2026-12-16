@@ -392,11 +392,15 @@
     .levels .teR { transform: scaleX(-1); }
     /* タブの間をあける：使う指 「または」 使う単語 　 設定。灰色はタブごとに */
     .leftbtns { background: transparent; }
-    .leftbtns > .grpBtn:not(.on) { background: #dee1e6; }
-    .leftbtns > .grpBtn:not(.on):hover { background: #eceef1; }
+    .leftbtns > .grpBtn:not(.on) { --hai: #dee1e6; background: var(--hai); }
+    .leftbtns > .grpBtn:not(.on):hover { --hai: #eceef1; }
     .leftbtns .matawa { width: 70px; text-align: center; align-self: center; font-size: 14px; font-weight: 700; color: #334155; white-space: nowrap; }
     .leftbtns > #setBtn { margin-left: 28px; }
-    .leftbtns > .grpBtn:not(.on)::before { display: none; }
+    /* 選んでいないタブも、すそをなだらかに外へ広げる */
+    .leftbtns > .grpBtn:not(.on)::before, .leftbtns > .grpBtn:not(.on)::after { content: ""; display: block; position: absolute; top: auto; bottom: 0; width: 12px; height: 12px; }
+    .leftbtns > .grpBtn:not(.on)::before { left: -12px; background: radial-gradient(circle at 0 0, transparent 11.5px, var(--hai) 12px); }
+    .leftbtns > .grpBtn:not(.on)::after { left: auto; right: -12px; background: radial-gradient(circle at 100% 0, transparent 11.5px, var(--hai) 12px); }
+    .leftbtns > .grpBtn:first-child:not(.on)::before { display: none; }   /* 箱の左はしは広げない */
     @media (max-width: 1339px) { .leftbtns .matawa { width: 50px; font-size: 12px; } .leftbtns > #setBtn { margin-left: 12px; } }
     .setnote .toha { display: inline-block; width: 10em; text-align: right; }   /* 2行の「：」を縦にそろえる */
     .starthint { display: none; position: absolute; right: calc(50% + 127px); bottom: 5px; height: 39px; align-items: center; text-align: right; font-size: 14.5px; font-feature-settings: "palt"; font-weight: 900; color: #e11d48; white-space: nowrap; pointer-events: none; }
