@@ -202,6 +202,7 @@
         const r = await fetch(API, { cache: "no-store" });
         const d = await r.json();
         posts = d.posts || [];
+        try { localStorage.setItem("neoBoardSeen", String(posts.reduce((m, p) => Math.max(m, p.at || 0, p.replyAt || 0), 1))); } catch (e) {}   // ここまで見た（メニューの「書込有！」「返信有！」を消す）
         render();
       } catch (e) { $("list").innerHTML = '<p class="empty">読みこめませんでした。時間をおいて開きなおしてください。</p>'; }
     }
@@ -316,7 +317,7 @@
   </script>
   <script src="start.js"></script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=13"></script>
+<script src="newbadge.js?v=14"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 

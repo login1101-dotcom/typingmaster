@@ -46,3 +46,24 @@
     a.appendChild(b);
   });
 })();
+
+// チャットに、まだ見ていない書きこみがあれば「書込有！」、管理人の返事があれば「返信有！」を「管理人と話す」に出す。
+// 両方あるときは新しいほう。チャットを開くと消える（board.html が neoBoardSeen に「ここまで見た」を残す）。14日たっても消える。
+(function () {
+  if (/^\/board(\.html)?\/?$/.test(location.pathname)) return;
+  var a = document.querySelector('.nav a[href="/board"]');
+  if (!a) return;
+  fetch("/api/board").then(function (r) { return r.json(); }).then(function (d) {
+    var at = 0, word = "";
+    (d.posts || []).forEach(function (p) {
+      if (p.at > at) { at = p.at; word = "書込有！"; }
+      if (p.reply && p.replyAt > at) { at = p.replyAt; word = "返信有！"; }
+    });
+    var seen = 0;
+    try { seen = Number(localStorage.getItem("neoBoardSeen")) || 0; } catch (e) {}
+    if (!word || at <= seen || Date.now() - at > 14 * 86400000) return;
+    var b = a.querySelector(".newbadge");   // 「NEW!」が出ているときは、文字を入れかえる
+    if (!b) { a.style.position = "relative"; b = document.createElement("span"); b.className = "newbadge"; a.appendChild(b); }
+    b.textContent = word;
+  }).catch(function () {});
+})();
