@@ -580,7 +580,6 @@
     const btn = ([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="cnt cntL" aria-hidden="true"><b>${(recs[id] || []).length}</b>回</span>${name}<span class="cnt"><b>${(recs[id] || []).length}</b>回</span></button>`;
     const mine = LEVELS.filter(([id]) => grpOf(id) === grp);
     $("levels").dataset.grp = grp;
-    $("startPanel").classList.toggle("other", grpOf(level) !== grp);   // 選んだ練習が、もう一方のタブにあるとき
     const nm = (LEVELS.find(l => l[0] === level) || ["", ""])[1];
     if ($("nowLv")) $("nowLv").textContent = grpOf(level) === "yubi" ? nm.split(" ")[0] : nm;
     $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => (ROW[id] ?? 0) === r).map(btn).join("")}</div>`).join("");
