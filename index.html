@@ -346,6 +346,8 @@
     .tm-fold .sub > summary::after { content: "見る ▼"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 700; color: #2563eb; }
     .tm-fold .sub[open] > summary::after { content: "閉じる ▲"; }
     .game-wrap .back-to-top { margin: 6px 0 0 !important; padding: 0 !important; border-top: none !important; }
+    .game-wrap .back-to-top.ue { display: none; margin: 0 0 2px !important; }   /* 上のボタンは、文を読んでいる間だけ */
+    .game-wrap.reading .back-to-top.ue { display: block; }
     .game-wrap .back-to-top a { padding-top: 0 !important; padding-bottom: 0 !important; height: 34px; line-height: 34px !important; }
   </style>
 </head>
@@ -441,6 +443,7 @@
 
     <!-- ★ 下部文章（全文・省略なし） -->
     <div class="content-card">
+      <div class="back-to-top ue"><a href="#" class="backTop">TOPに戻る</a></div>
       <details class="tm-fold">
         <summary onclick="setTimeout(()=>this.blur(),0)">ブラインドタッチの重要性とその習得がもたらす効果</summary>
 
@@ -490,7 +493,7 @@
 
 
       <div class="back-to-top">
-        <a href="#" id="backTop">TOPに戻る</a>
+        <a href="#" class="backTop">TOPに戻る</a>
       </div>
     </div>
   </div>
@@ -542,7 +545,7 @@
   });
   // 読んでいる間は、キーを押してもゲームを始めない（スペースはふつうに下へ動く）
   window.addEventListener("keydown", function (e) { if (wrap.classList.contains("reading")) e.stopImmediatePropagation(); }, true);
-  document.getElementById("backTop").onclick = function () { fold.open = false; scrollTo(0, 0); return false; };
+  wrap.querySelectorAll(".backTop").forEach(function (a) { a.onclick = function () { fold.open = false; scrollTo(0, 0); return false; }; });
 })();
 </script>
 <script src="adalign.js?v=2"></script>
