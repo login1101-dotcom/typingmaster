@@ -213,9 +213,11 @@
     renderWord();
     // 1つの言葉の時間：ローマ字の長さに合わせる。上の肩書きほど少しきびしく
     const len = w.roma.replace(/\s+/g, "").length;
-    // 神のときは選んだスピードちょうど、無職のときはその6割。1かな＝2キーとして計算。読む時間に1.2秒
+    // 神のときは選んだスピードちょうど、無職のときはその6割。1かな＝2キーとして計算。
+    // 読む時間は1.2秒。50文字/分より速い設定では、速さに合わせて短くする（一番短くて0.5秒）
     const keysPerSec = cpm * 2 / 60 * (0.6 + 0.4 * rank / (RANKS.length - 1));
-    limitMs = (1.2 + len / keysPerSec) * 1000;
+    const readSec = Math.max(0.5, 1.2 * Math.min(1, 50 / cpm));
+    limitMs = (readSec + len / keysPerSec) * 1000;
     startAt = performance.now();
     cancelAnimationFrame(raf); tick();
   }
