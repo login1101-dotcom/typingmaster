@@ -338,7 +338,7 @@
     .game-wrap .tm-fold > summary { margin: 0 !important; padding: 2px 0 4px !important; line-height: 28px !important; }
     /* 「重要性」の文を読んでいる間は、上の箱とキーボードを隠して、題名のすぐ下から始める */
     .game-wrap.reading > :not(.gtitle):not(.content-card) { display: none !important; }
-    .game-wrap.reading .content-card { padding-bottom: 12px !important; }
+    .game-wrap.reading .content-card { padding-top: 8px !important; padding-bottom: 8px !important; }   /* 2つの「TOPに戻る」の上下の空きは、どれも8 */
     .game-wrap.reading .tm-fold h3 { margin: 12px 0 6px !important; }
     .game-wrap.reading .tm-fold p { margin: 0 0 8px !important; line-height: 1.6 !important; }
     .tm-fold .sub > summary { list-style: none; cursor: pointer; position: relative; }
@@ -347,7 +347,10 @@
     .tm-fold .sub[open] > summary::after { content: "閉じる ▲"; }
     .game-wrap .back-to-top { margin: 6px 0 0 !important; padding: 0 !important; border-top: none !important; }
     .game-wrap .back-to-top.ue { display: none; margin: 0 0 2px !important; }   /* 上のボタンは、文を読んでいる間だけ */
-    .game-wrap.reading .back-to-top.ue { display: block; }
+    .game-wrap.reading .back-to-top { margin: 2px 0 0 !important; font-size: 0; }
+    .game-wrap.reading .back-to-top a { font-size: 16px; vertical-align: top; }
+    .game-wrap.reading .back-to-top.ue { display: block; margin: 0 0 3px !important; }
+    .game-wrap.reading .tm-fold .sub[open] > p:last-child { margin-bottom: 6px !important; }
     .game-wrap .back-to-top a { padding-top: 0 !important; padding-bottom: 0 !important; height: 34px; line-height: 34px !important; }
   </style>
 </head>
