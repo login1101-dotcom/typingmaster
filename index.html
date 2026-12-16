@@ -377,6 +377,7 @@
     .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"]) { position: relative; }
     .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"])::before { content: "🔰"; position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: 20px; line-height: 1; }
     .levels .te { font-size: 20px; line-height: 1; }
+    .levels .te img { display: block; }
     .levels .teR { transform: scaleX(-1); }
     .setnote .toha { display: inline-block; width: 10em; text-align: right; }   /* 2行の「：」を縦にそろえる */
     .starthint { display: none; position: absolute; right: calc(50% + 127px); bottom: 5px; height: 39px; align-items: center; text-align: right; font-size: 14.5px; font-feature-settings: "palt"; font-weight: 900; color: #e11d48; white-space: nowrap; pointer-events: none; }
@@ -576,7 +577,7 @@
 
   <script src="keyboard.js?v=43"></script>
   <script src="romaji.js?v=3"></script>
-  <script src="game.js?v=70"></script>
+  <script src="game.js?v=71"></script>
   <script src="start.js"></script>
 <script>
 // 「重要性」の文：押すと、箱とキーボードを隠して題名のすぐ下から読める。もう一度押すか「TOPに戻る」で元にもどる
