@@ -161,7 +161,8 @@
     #viewer .pager #prev, #viewer .pager #next { flex:none; width:34px; min-width:0; padding:0; }
     #viewer .pager #prev { margin-left:auto; }
     #viewer .pager:not(.total) #now { width:calc(84px + var(--keta, 2) * 22px); min-width:0; }
-    #viewer .pager .spd { margin:0; display:inline-flex; align-items:center; gap:3px; }
+    #viewer .pager .spd { margin:0 -2px 0 6px; display:inline-flex; align-items:center; gap:5px; }
+    #viewer .pager #play { flex:none; width:146px; padding:0; }   /* 「■ 止める」になっても動かないように */
     /* 通算｜個別：両方の名前を並べて、今見ているほうを青く */
     .pager #totalBtn { flex:none; width:120px; padding:0; display:inline-flex; overflow:hidden; background:#fff; }
     #totalBtn span { flex:1; align-self:stretch; display:flex; align-items:center; justify-content:center; color:#334155; }
@@ -360,8 +361,8 @@
       <div class="viewer-title">記録を連続で見返す（キーボードの色がうすくなれば成長しています）</div>
       <div class="pager">
         <button type="button" class="play" id="totalBtn" title="押すと、通算と個別結果が入れかわります"><span>通算</span><span>個別</span></button>
-        <button type="button" class="play" id="play">▶ 1回目から順に再生</button>
-        <label class="spd"><select id="spd" aria-label="1回を何秒ずつ見るか"><option value="0.5">0.5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select>秒ずつ</label>
+        <label class="spd">1回目から<select id="spd" aria-label="1回を何秒ずつ見るか"><option value="0.5">0.5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select></label>
+        <button type="button" class="play" id="play">秒ずつ順に再生 ▶</button>
         <button type="button" id="prev">◀</button>
         <div class="now" id="now"></div>
         <button type="button" id="next">▶</button>
@@ -785,7 +786,7 @@
       renderKeyDetail();
     }
 
-    function stop() { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶ 1回目から順に再生"; } }
+    function stop() { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "秒ずつ順に再生 ▶"; } }
     $("play").onclick = () => {
       if (timer) return stop();
       mode = "one"; idx = 0; show(); $("play").textContent = "■ 止める";
