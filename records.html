@@ -158,12 +158,18 @@
     #viewer .pager.total > :not(#totalBtn):not(#now) { display:none; }
     #viewer .pager.total #now { flex:1; width:auto; text-align:center; padding-right:128px; }   /* 左のボタンの分をあけて、まん中に */
     /* ◀ 12回目 ▶：せまくして右はしへ。はばは全部の回数のけた数で決める（押しても◀ ▶が動かないように） */
-    #viewer .pager #prev, #viewer .pager #next { flex:none; width:34px; min-width:0; padding:0; }
+    #viewer .pager #prev, #viewer .pager #next { flex:none; width:26px; min-width:0; padding:0; font-size:15px; }
     #viewer .pager #prev { margin-left:auto; }
-    #viewer .pager:not(.total) #now { width:calc(44px + var(--keta, 2) * 13px); min-width:0; }
+    #viewer .pager:not(.total) #now { width:calc(35px + var(--keta, 2) * 13.5px); min-width:0; margin:0 -2px; }
     #viewer .pager .spd { margin:0 0 0 6px; display:inline-flex; align-items:center; gap:5px; }
     #viewer .pager #play { flex:none; width:102px; padding:0; }   /* 「■ 止める」になっても動かないように */
-    #viewer .pager .wo { font-size:15px; font-weight:700; color:#334155; white-space:nowrap; margin-right:6px; }
+    #viewer .pager .wo { font-size:15px; font-weight:700; color:#334155; white-space:nowrap; margin:0 4px 0 -3px; }
+    /* 日時は、上の「◀ ○回目 ▶ を表示」と同じはば・同じ位置に */
+    #viewer .info { grid-template-columns:repeat(3, 1fr) calc(147px + var(--keta, 2) * 13.5px); }
+    #viewer .info span:last-child:not(:first-child) { padding-right:4px; }
+    #viewer .info i.dt { width:auto; display:flex; justify-content:space-between; }
+    #viewer .info i.dt > i { font-style:normal; }
+    #viewer .info i.dt > i:first-child > .d2:first-child { width:auto; }
     /* 通算｜個別：両方の名前を並べて、今見ているほうを青く */
     .pager #totalBtn { flex:none; width:120px; padding:0; display:inline-flex; overflow:hidden; background:#fff; }
     #totalBtn span { flex:1; align-self:stretch; display:flex; align-items:center; justify-content:center; color:#334155; }
@@ -737,7 +743,7 @@
       $("play").disabled = !has; $("slider").disabled = !has;
       // 通算のときは、個別用のボタンと言葉をかくす
       const sum = !has || mode === "total";
-      $("now").style.setProperty("--keta", String(L.length).length);
+      $("viewer").style.setProperty("--keta", String(L.length).length);
       document.querySelector("#viewer .pager").classList.toggle("total", sum);
       if (!has) {
         const lv = LEVELS.find(l => l[0] === level), name = (lv[1] + " " + lv[2]).trim();
@@ -782,7 +788,7 @@
         `<span>速さ<i class="val" style="width:112px"><b style="color:${iro("speed", Number(r.speed))}">${Number(r.speed).toFixed(1)}</b> キー/秒</i></span>` +
         `<span>正確さ<i class="val" style="width:64px"><b style="color:${iro("acc", r.acc)}">${r.acc}</b> %</i></span>` +
         `<span>まちがい<i class="val" style="width:64px"><b style="color:${iro("miss", total)}">${total}</b> 回</i></span>` +
-        `<span><i class="dt"><i class="d2">${d.getMonth() + 1}</i>月<i class="d2">${d.getDate()}</i>日 <i class="d2">${d.getHours()}</i>:${String(d.getMinutes()).padStart(2, "0")}</i></span>`;   // 日時は、右の「○回目」のすぐ下
+        `<span><i class="dt"><i><i class="d2">${d.getMonth() + 1}</i>月<i class="d2">${d.getDate()}</i>日</i><i>${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}</i></i></span>`;   // 日時は、右の「○回目」のすぐ下
       paint(r.miss);
       renderKeyDetail();
     }
