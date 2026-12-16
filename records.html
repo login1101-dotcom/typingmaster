@@ -779,10 +779,10 @@
       $("prev").disabled = idx === 0; $("next").disabled = idx === L.length - 1;
       const total = Object.values(r.miss || {}).reduce((a, b) => a + b, 0);
       $("info").innerHTML =
-        `<span><i class="dt"><i class="d2">${d.getMonth() + 1}</i>月<i class="d2">${d.getDate()}</i>日 <i class="d2">${d.getHours()}</i>:${String(d.getMinutes()).padStart(2, "0")}</i></span>` +
         `<span>速さ<i class="val" style="width:112px"><b style="color:${iro("speed", Number(r.speed))}">${Number(r.speed).toFixed(1)}</b> キー/秒</i></span>` +
         `<span>正確さ<i class="val" style="width:64px"><b style="color:${iro("acc", r.acc)}">${r.acc}</b> %</i></span>` +
-        `<span>まちがい<i class="val" style="width:64px"><b style="color:${iro("miss", total)}">${total}</b> 回</i></span>`;
+        `<span>まちがい<i class="val" style="width:64px"><b style="color:${iro("miss", total)}">${total}</b> 回</i></span>` +
+        `<span><i class="dt"><i class="d2">${d.getMonth() + 1}</i>月<i class="d2">${d.getDate()}</i>日 <i class="d2">${d.getHours()}</i>:${String(d.getMinutes()).padStart(2, "0")}</i></span>`;   // 日時は、右の「○回目」のすぐ下
       paint(r.miss);
       renderKeyDetail();
     }
