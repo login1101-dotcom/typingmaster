@@ -402,6 +402,16 @@
     .leftbtns > .grpBtn:not(.on)::after { left: auto; right: -12px; background: radial-gradient(circle at 100% 0, transparent 11.5px, var(--hai) 12px); }
     .leftbtns > .grpBtn:first-child:not(.on)::before { display: none; }   /* 箱の左はしは広げない */
     @media (max-width: 1339px) { .leftbtns .matawa { width: 50px; font-size: 12px; } .leftbtns > #setBtn { margin-left: 50px; } }
+    /* 速さ（左）と制限時間（右）のバー。説明はバーの上側に出す（マウスで指したとき） */
+    .setpanel .setrow { align-self: stretch; justify-content: space-between; padding: 0 14px; }
+    .setpanel .tscale { position: relative; }
+    .setpanel .tspeed { width: 290px; }
+    .setpanel .ttime { width: 200px; }
+    .setpanel .tspeed .trow b { min-width: 0; margin-left: auto; }
+    #speedLv { width: 7.6em; text-align: center; font-size: 13px; font-weight: 900; color: #fff; background: #0f766e; border-radius: 999px; line-height: 20px; margin-left: 4px; }
+    .tscale .tip { display: none; position: absolute; bottom: calc(100% + 4px); left: 0; width: 330px; box-sizing: border-box; padding: 5px 10px; border-radius: 6px; background: #475569; color: #fff; font-size: 12.5px; font-weight: 700; line-height: 1.5; white-space: normal; text-align: left; pointer-events: none; z-index: 6; }
+    .tscale.ttime .tip { left: auto; right: 0; width: max-content; }
+    .tscale:hover .tip, .tscale:has(input:focus-visible) .tip { display: block; }
     .setnote .toha { display: inline-block; width: 10em; text-align: right; }   /* 2行の「：」を縦にそろえる */
     .starthint { display: none; position: absolute; right: calc(50% + 127px); bottom: 5px; height: 39px; align-items: center; text-align: right; font-size: 14.5px; font-feature-settings: "palt"; font-weight: 900; color: #e11d48; white-space: nowrap; pointer-events: none; }
     #startPanel:not(.setmode) #levels[data-grp="yubi"] ~ .starthint[data-for="yubi"], #startPanel:not(.setmode) #levels[data-grp="tango"] ~ .starthint[data-for="tango"] { display: flex; }
@@ -490,8 +500,8 @@
           </div>
           <p class="setnote guidenote"><span class="toha">キーガイドの色とは：</span>次に押すキーは<span class="k-red">赤い枠</span>、押しているキーは<span class="k-yel">黄色</span>に光ります<br><span class="toha">ライフとは：</span>♥は時間切れをしてもいい回数　♥が尽きたら終了。♥を押すと変更できます</p>
           <div class="setrow">
-            <label class="tscale" title="「神」になるときに必要な速さ（1分間に打つかな文字の数）。無職のときはこの6割から始まります"><span class="trow">1問の速さ <b><span id="speedVal">50</span>文字/分</b></span><input type="range" id="speedSel" min="30" max="300" step="10" value="90"></label>
-            <label class="tscale ttime" title="ゲーム全体の制限時間。∞＝神になるか♥が尽きるまで"><span class="trow">制限時間 <b><span id="timeVal">1分</span></b></span><input type="range" id="timeSel" min="0" max="5" step="1" value="3"></label>
+            <label class="tscale tspeed"><span class="tip">「神」になるときに必要な速さ（1分間に打つかな文字の数）。無職のときはこの6割から始まります</span><span class="trow">1問の速さ <b><span id="speedVal">50</span>文字/分</b><span id="speedLv" aria-live="polite">初心者</span></span><input type="range" id="speedSel" min="30" max="300" step="10" value="90"></label>
+            <label class="tscale ttime"><span class="tip">ゲーム全体の制限時間。∞＝神になるか♥が尽きるまで</span><span class="trow">制限時間 <b><span id="timeVal">1分</span></b></span><input type="range" id="timeSel" min="0" max="5" step="1" value="3"></label>
           </div>
         </div>
         <span class="starthint" data-for="yubi"><span>使う指を選び、<b>設定</b>を確認したら→</span></span>
@@ -607,7 +617,7 @@
 
   <script src="keyboard.js?v=43"></script>
   <script src="romaji.js?v=3"></script>
-  <script src="game.js?v=77"></script>
+  <script src="game.js?v=78"></script>
   <script src="start.js"></script>
 <script>
 // 「重要性」の文：押すと、箱とキーボードを隠して題名のすぐ下から読める。もう一度押すか「TOPに戻る」で元にもどる

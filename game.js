@@ -611,6 +611,8 @@
   function renderSpeed() {
     $("speedSel").value = cpm;
     $("speedVal").textContent = cpm;
+    // 速さの目安（ふつうの人＝1分に約200回キーを打つ＝かな100文字）
+    if ($("speedLv")) $("speedLv").textContent = cpm < 60 ? "初心者" : cpm < 90 ? "やや慣れてる人" : cpm < 130 ? "普通レベル" : cpm < 200 ? "速い人" : "達人";
   }
 
   function renderRule() {
