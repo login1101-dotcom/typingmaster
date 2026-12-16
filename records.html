@@ -62,6 +62,16 @@
     .rtabs .grpBtn.on::before { left:-14px; border-right-width:2px; border-bottom-width:2px; border-bottom-right-radius:10px; box-shadow:6px 4px 0 #fff; }
     .rtabs .grpBtn.on::after { left:auto; right:-14px; border-left-width:2px; border-bottom-width:2px; border-bottom-left-radius:10px; box-shadow:-6px 4px 0 #fff; }
     .rtabs .grpBtn:first-child.on::before { display:none; }
+    /* Topと同じ：タブの間をあけて「または」。灰色はタブごとに、すそはなだらかに */
+    .rthead .rtabs { background:transparent; }
+    .rtabs .matawa { width:60px; text-align:center; align-self:center; font-size:14px; font-weight:700; color:#334155; white-space:nowrap; }
+    .rtabs .grpBtn:not(.on) { --hai:#dee1e6; background:var(--hai); }
+    .rtabs .grpBtn:not(.on):hover { --hai:#eceef1; }
+    .rtabs .grpBtn:not(.on)::before, .rtabs .grpBtn:not(.on)::after { content:""; display:block; position:absolute; top:auto; bottom:0; width:12px; height:12px; }
+    .rtabs .grpBtn:not(.on)::before { left:-12px; background:radial-gradient(circle at 0 0, transparent 11.5px, var(--hai) 12px); }
+    .rtabs .grpBtn:not(.on)::after { left:auto; right:-12px; background:radial-gradient(circle at 100% 0, transparent 11.5px, var(--hai) 12px); }
+    .rtabs .grpBtn:first-child:not(.on)::before { display:none; }
+    @media (max-width:1399px) { .rtabs .matawa { width:44px; font-size:12px; } }
     .card.rbox { border:2px solid #1e293b; border-top-left-radius:0; padding:5px 10px !important; display:block; }   /* 上下の内側は5（トップの箱も同じ） */
     .rbox .levels { display:flex; flex-direction:column !important; gap:8px !important; align-items:center; flex:0 0 auto; }
     .rbox .levels .lvrow { display:flex; gap:8px; justify-content:center; }
@@ -332,7 +342,7 @@
     <h1>あなたの成長記録</h1>
 
     <div class="rthead">
-    <div class="rtabs"><button type="button" class="grpBtn" data-grp="yubi">指を決めて練習した結果</button><button type="button" class="grpBtn" data-grp="tango">単語を決めて練習した結果</button></div>
+    <div class="rtabs"><button type="button" class="grpBtn" data-grp="yubi">指を決めて練習した結果</button><span class="matawa">または</span><button type="button" class="grpBtn" data-grp="tango">単語を決めて練習した結果</button></div>
     <div class="best" id="bestBox"></div>
     </div>
     <div class="card topbar rbox">
@@ -474,7 +484,7 @@
       let b = null; list().forEach(x => { if (!b || rankOf(x) > rankOf(b)) b = x; });   // 同じ肩書きなら、初めて着いた回
       if (!b) { $("bestBox").innerHTML = ""; return; }
       const d = new Date(b.date), p = n => String(n).padStart(2, "0");
-      $("bestBox").innerHTML = `<small>${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${p(d.getMinutes())}</small>最高到達点<b>${RANKS[rankOf(b)]}</b>`;
+      $("bestBox").innerHTML = `<small>${d.getFullYear() === new Date().getFullYear() ? "" : d.getFullYear() + "/"}${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${p(d.getMinutes())}</small>最高到達点<b>${RANKS[rankOf(b)]}</b>`;
     }
 
     // 何ができないか：最近5回でまちがいが多いキー
