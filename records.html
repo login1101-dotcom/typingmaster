@@ -178,6 +178,9 @@
     #viewer .info { margin-top:-2.5px !important; }
     #viewer .info span { position:relative; }
     #viewer .info .hyo { position:absolute; left:-12px; right:-12px; top:27px; text-align:center; font-style:normal; font-size:15px; font-weight:900; line-height:20px; }   /* 数字の下の評価 */
+    #viewer .irobar { grid-template-columns:84px auto 1fr auto; }   /* バーを、速さ・正確さ・まちがいの下いっぱいにのばす */
+    #viewer .irobar > :first-child { text-align:left; }
+    #viewer .irobar .irograd { width:100%; }
     #viewer .irobar { margin-top:37px; }   /* 箱の下ぎりぎり（上のバーの上のすき間と同じ2） */
     #kbCard .legend .koi { grid-column:1; text-align:left; padding-left:18px; font-size:15px; }   /* キーボードの上の左 */
     /* 通算｜個別：両方の名前を並べて、今見ているほうを青く */
@@ -813,7 +816,7 @@
     $("play").onclick = () => {
       if (timer) return stop();
       mode = "one"; idx = 0; show(); $("play").textContent = "■ 止める";
-      timer = setInterval(() => { if (idx >= list().length - 1) return stop(); idx++; show(); }, Number($("spd").value) * 1000);
+      timer = setInterval(() => { if (idx < list().length - 1) { idx++; show(); } if (idx >= list().length - 1) stop(); }, Number($("spd").value) * 1000);
     };
     // 記録をファイルに保存（パソコンの「ダウンロード」に入る）
     $("saveBtn").onclick = () => {
