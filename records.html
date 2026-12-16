@@ -737,13 +737,15 @@
       if (mode === "total") {   // 通算：このレベルの全部の回を合わせて見る
         const recs = keyRecs();
         idx = Math.min(Math.max(idx, 0), L.length - 1);
-        $("now").textContent = `全${L.length}回の合計`;
+        const part = recs.length && recs.length < L.length;   // 古い回には、キーごとの記録がないものがある
+        $("now").textContent = part ? `${recs.length}回分の合計` : `全${L.length}回の合計`;
+        if (part) document.querySelector(".viewer-title").textContent = `全${L.length}回のうち、キーごとの記録がある新しい${recs.length}回を合わせた結果`;
         $("slider").max = L.length; $("slider").value = idx + 1;
         $("prev").disabled = idx === 0; $("next").disabled = idx === L.length - 1;
         if (recs.length) {
           const A = aggKeys(recs); let req = 0, bad = 0, to = 0;
           Object.values(A).forEach(v => { req += v.req; bad += badOf(v); to += v.timeout; });
-          $("info").innerHTML = `<span style="grid-column:1 / -1">${recs.length < L.length ? `（くわしい数は${recs.length}回分）　` : ""}まちがえた割合 <b>${req ? r1(bad / req * 100) : 0}</b>%（${req}キー中 ${bad}）　打てなかった <b>${to}</b>回</span>`;
+          $("info").innerHTML = `<span style="grid-column:1 / -1">まちがえた割合 <b>${req ? r1(bad / req * 100) : 0}</b>%（${req}キー中 ${bad}）　打てなかった <b>${to}</b>回</span>`;
           setLegend("rate"); paintRate(A);
         } else {
           const sum = {}; L.forEach(r => Object.entries(r.miss || {}).forEach(([k, n]) => sum[k] = (sum[k] || 0) + n));
