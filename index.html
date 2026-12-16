@@ -370,6 +370,15 @@
     .game-wrap.reading .pane > p:last-child { margin-bottom: 6px !important; }
     .game-wrap .back-to-top a { padding-top: 0 !important; padding-bottom: 0 !important; height: 34px; line-height: 34px !important; }
   </style>
+  <style>
+    /* スタートボタンの左の案内（成長記録の「記録をみる→」と同じ赤）。設定のタブでは出さない */
+    .starthint { display: none; position: absolute; right: calc(50% + 130px); bottom: 5px; height: 39px; align-items: center; text-align: right; font-size: 15px; line-height: 19px; font-weight: 900; color: #e11d48; white-space: nowrap; pointer-events: none; animation: shint 1.2s ease-in-out infinite; }
+    #levels[data-grp="yubi"] ~ .starthint[data-for="yubi"], #levels[data-grp="tango"] ~ .starthint[data-for="tango"] { display: flex; }
+    #startPanel.setmode .starthint { display: none !important; }
+    @keyframes shint { 50% { transform: translateX(5px); } }
+    @media (prefers-reduced-motion: reduce) { .starthint { animation: none; } }
+    @media (max-width: 768px) { .starthint { display: none !important; } }
+  </style>
 </head>
 <body>
 
@@ -439,6 +448,8 @@
             <label class="tscale ttime" title="ゲーム全体の制限時間。∞＝神になるか♥が尽きるまで"><span class="trow">制限時間 <b><span id="timeVal">1分</span></b></span><input type="range" id="timeSel" min="0" max="5" step="1" value="3"></label>
           </div>
         </div>
+        <span class="starthint" data-for="yubi">使う指をえらび<br>設定を確認したら→</span>
+        <span class="starthint" data-for="tango">使う単語を決めて<br>設定を確認したら→</span>
         <div class="space startkey">スペースキーでスタート</div>
       </div>
 
