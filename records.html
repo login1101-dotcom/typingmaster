@@ -147,6 +147,10 @@
     #kbCard { position:relative; padding-bottom:9px; padding-top:1px; }   /* キーボードの下10（余白9＋線1） */   /* 色の目安の上下を同じ10に（外の枠2＋余白6＋線1＋1） */   /* 「記録を連続で見返す」を上へ寄せる */
     #viewer .pager.total > :not(#totalBtn):not(#now) { display:none; }
     #viewer .pager.total #now { flex:1; width:auto; text-align:center; padding-right:128px; }   /* 左のボタンの分をあけて、まん中に */
+    /* ◀ 12回目 ▶：せまくして右はしへ。はばは全部の回数のけた数で決める（押しても◀ ▶が動かないように） */
+    #viewer .pager #prev, #viewer .pager #next { flex:none; width:34px; min-width:0; padding:0; }
+    #viewer .pager #prev { margin-left:auto; }
+    #viewer .pager:not(.total) #now { width:calc(84px + var(--keta, 2) * 22px); min-width:0; }
     /* 通算｜個別：両方の名前を並べて、今見ているほうを青く */
     .pager #totalBtn { flex:none; width:120px; padding:0; display:inline-flex; overflow:hidden; background:#fff; }
     #totalBtn span { flex:1; align-self:stretch; display:flex; align-items:center; justify-content:center; color:#334155; }
@@ -719,6 +723,7 @@
       $("play").disabled = !has; $("slider").disabled = !has;
       // 通算のときは、個別用のボタンと言葉をかくす
       const sum = !has || mode === "total";
+      $("now").style.setProperty("--keta", String(L.length).length);
       document.querySelector("#viewer .pager").classList.toggle("total", sum);
       document.querySelector(".viewer-title").textContent = sum ? "これまでの結果の合計" : "記録を連続で見返す（キーボードの色がうすくなれば成長しています）";
       if (!has) {
