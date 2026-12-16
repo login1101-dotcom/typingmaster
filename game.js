@@ -481,6 +481,8 @@
     nextWord();
   }
 
+  window.neoPlaying = () => state !== "idle" && state !== "end";   // ゲーム中か（「重要性」の文を開くときに使う）
+
   /* ---------- キー入力 ---------- */
   document.addEventListener("keydown", e => {
     if (e.code === "Space") e.preventDefault();

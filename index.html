@@ -336,6 +336,11 @@
     .game-wrap > .content-card { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 5px !important; padding-bottom: 5px !important; }
     .game-wrap .tm-fold { margin: 0 !important; padding: 0 !important; }
     .game-wrap .tm-fold > summary { margin: 0 !important; padding: 2px 0 4px !important; line-height: 28px !important; }
+    /* 「重要性」の文を読んでいる間は、上の箱とキーボードを隠して、題名のすぐ下から始める */
+    .game-wrap.reading > :not(.gtitle):not(.content-card) { display: none !important; }
+    .game-wrap.reading .content-card { padding-bottom: 12px !important; }
+    .game-wrap.reading .tm-fold h3 { margin: 12px 0 6px !important; }
+    .game-wrap.reading .tm-fold p { margin: 0 0 8px !important; line-height: 1.6 !important; }
     .game-wrap .back-to-top { margin: 6px 0 0 !important; padding: 0 !important; border-top: none !important; }
     .game-wrap .back-to-top a { padding-top: 0 !important; padding-bottom: 0 !important; height: 34px; line-height: 34px !important; }
   </style>
@@ -478,7 +483,7 @@
 
 
       <div class="back-to-top">
-        <a href="#" onclick="scrollTo(0,0);return false;">TOPに戻る</a>
+        <a href="#" id="backTop">TOPに戻る</a>
       </div>
     </div>
   </div>
@@ -515,8 +520,23 @@
 
   <script src="keyboard.js?v=43"></script>
   <script src="romaji.js?v=3"></script>
-  <script src="game.js?v=65"></script>
+  <script src="game.js?v=66"></script>
   <script src="start.js"></script>
+<script>
+// 「重要性」の文：押すと、箱とキーボードを隠して題名のすぐ下から読める。もう一度押すか「TOPに戻る」で元にもどる
+(function () {
+  var fold = document.querySelector("details.tm-fold"), wrap = document.querySelector(".game-wrap"), card = wrap.querySelector(".content-card"), tabs = wrap.querySelector("[data-adtop]");
+  fold.addEventListener("toggle", function () {
+    var on = fold.open && !(window.neoPlaying && window.neoPlaying());
+    wrap.classList.toggle("reading", on);
+    (on ? tabs : card).removeAttribute("data-adtop"); (on ? card : tabs).setAttribute("data-adtop", "");   // 左右の広告の上はしをそろえる目印
+    scrollTo(0, 0);
+  });
+  // 読んでいる間は、キーを押してもゲームを始めない（スペースはふつうに下へ動く）
+  window.addEventListener("keydown", function (e) { if (wrap.classList.contains("reading")) e.stopImmediatePropagation(); }, true);
+  document.getElementById("backTop").onclick = function () { fold.open = false; scrollTo(0, 0); return false; };
+})();
+</script>
 <script src="adalign.js?v=2"></script>
 <script src="newbadge.js?v=6"></script>
 <script src="adclick.js?v=1"></script>
