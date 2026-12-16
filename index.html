@@ -382,8 +382,8 @@
     #startPanel.setmode .starthint { display: none; }
     #startPanel.setmode .starthint[data-for="now"] { display: flex; }
     /* スタートボタン：成長記録の「〜で確認する」と同じ光り方 */
-    #startPanel > .startkey { position: relative; isolation: isolate; overflow: hidden; background: #fff; animation: vglow 2.4s ease-in-out infinite; }
-    #startPanel > .startkey::after { content: ""; z-index: -1; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,204,0,.75), transparent); transform: translateX(-110%); animation: vshine 2.4s ease-in-out infinite; pointer-events: none; }
+    #startPanel > .startkey { position: relative; isolation: isolate; overflow: hidden; background: #fff; animation: vglow 4.8s ease-in-out infinite; }
+    #startPanel > .startkey::after { content: ""; z-index: -1; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,204,0,.75), transparent); transform: translateX(-110%); animation: vshine 4.8s ease-in-out infinite; pointer-events: none; }
     @keyframes vglow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,193,7,0); } 45% { box-shadow: 0 0 12px 4px rgba(255,193,7,.85); } }
     @keyframes vshine { 0%, 10% { transform: translateX(-110%); } 55%, 100% { transform: translateX(235%); } }
     @media (prefers-reduced-motion: reduce) { #startPanel > .startkey, #startPanel > .startkey::after { animation: none; } #startPanel > .startkey { box-shadow: 0 0 10px 3px rgba(255,193,7,.8); } }
