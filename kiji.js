@@ -19,6 +19,15 @@
     d.querySelector("summary").prepend(b); list[id] = d;
     d.addEventListener("toggle", function () { if (d.open) read(id, function () { return d.open; }); });
   });
+  // 順位のメダル（1〜3位は金・銀・銅でリボンつき、4・5位は小さめの緑でリボンなし）
+  function medal(n) {
+    var C = [["#f5c518", "#d99a00", "#7a5200"], ["#cfd5db", "#9aa3ad", "#48515b"], ["#d98a4b", "#a85f25", "#5a2d0c"]][n - 1] || ["#5fb3a5", "#2f8577", "#ffffff"];
+    var p = "", N = 40;
+    for (var k = 0; k < N; k++) { var a = Math.PI * 2 * k / N, q = k % 2 ? 27.5 : 31; p += (k ? "L" : "M") + (32 + q * Math.sin(a)).toFixed(1) + " " + (32 - q * Math.cos(a)).toFixed(1); }
+    var rb = n < 4 ? '<path d="M18 50 8 80l10-4 6 8 9-28zM46 50l10 30-10-4-6 8-9-28z" fill="#d11f3a"/>' : "";
+    return '<svg viewBox="0 0 64 ' + (n < 4 ? 86 : 64) + '" role="img" aria-label="人気 ' + n + '位">' + rb + '<path d="' + p + 'Z" fill="' + C[0] + '" stroke="' + C[1] + '" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="32" r="21.5" fill="none" stroke="' + C[1] + '" stroke-width="2"/><text x="32" y="43.5" text-anchor="middle" font-size="32" font-weight="900" font-family="Arial Black, Arial, sans-serif" fill="' + C[2] + '">' + n + "</text></svg>";
+  }
+
   // 上から No.1〜No.5 の順に記事を並べかえる。6位から下は #番号の順のまま
   var now = "";
   function show(rank) {
@@ -28,7 +37,7 @@
     var all = Object.keys(list), head = document.querySelector(".khead");
     all.forEach(function (id) { var b = list[id].querySelector(".ninki"); if (b) b.remove(); list[id].classList.remove("n3", "n5"); });
     rank.forEach(function (id, i) {
-      var b = document.createElement("span"); b.className = "ninki"; b.innerHTML = "<small>人気！</small>No." + (i + 1);
+      var b = document.createElement("span"); b.className = "ninki"; b.title = "人気 " + (i + 1) + "位"; b.innerHTML = medal(i + 1);
       list[id].classList.add(i < 3 ? "n3" : "n5"); list[id].querySelector(".kno").after(b);
     });
     var order = rank.concat(all.filter(function (id) { return rank.indexOf(id) < 0; }));

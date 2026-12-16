@@ -155,15 +155,13 @@
     .kiji:not([open]) { margin-left: 92px; }
     .kiji:not([open]) > summary { padding-left: 52px; padding-right: 78px; }
     .kno { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; line-height: 1; color: #64748b; }
-    .ninki { position: absolute; left: -94px; width: 84px; top: 50%; transform: translateY(-50%); box-sizing: border-box; text-align: center; color: #fff; background: #e11d48; border-radius: 10px; padding: 6px 0; font-size: 17px; font-weight: 900; line-height: 1.15; }
-    .ninki small { display: block; font-size: 12px; }
+    .ninki { position: absolute; left: -94px; width: 84px; top: 50%; transform: translateY(-50%); line-height: 0; text-align: center; }
+    .ninki svg { height: 44px; }
     .kiji.n3:not([open]) > summary { font-size: 21px; padding-top: 18px; padding-bottom: 18px; }
-    .kiji.n3 .ninki { font-size: 24px; padding: 8px 0; }
-    .kiji.n3 .ninki small { font-size: 14px; }
+    .kiji.n3 .ninki svg { height: 72px; }
     .kiji.n5:not([open]) > summary { font-size: 19.5px; padding-top: 14px; padding-bottom: 14px; }
-    .kiji[open] .ninki { left: 8px; top: calc(50% + 10px); transform: none; width: auto; padding: 3px 6px; font-size: 12px; border-radius: 8px; }
-    .kiji[open] .ninki small { display: inline; font-size: 12px; }
-    .kiji[open] .kno:has(+ .ninki) { top: calc(50% - 6px); }
+    .kiji[open] .ninki { left: 42px; width: auto; }
+    .kiji[open] .ninki svg { height: 36px; }
     .kiji > summary:hover { background: #f0fdfa; }
     .kiji > summary::after { content: "読む ▼"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 14px; color: #2563eb; }
     .kiji[open] > summary::after { content: "閉じる ▲"; }
@@ -448,7 +446,7 @@
 <script src="adalign.js?v=2"></script>
 <script src="newbadge.js?v=18"></script>
 <script src="adclick.js?v=1"></script>
-<script src="kiji.js?v=3"></script>
+<script src="kiji.js?v=4"></script>
 </body>
 
 </html>
