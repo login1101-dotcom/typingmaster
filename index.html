@@ -373,11 +373,15 @@
   <style>
     /* スタートボタンの左の案内（成長記録の「記録をみる→」と同じ赤）。設定のタブでは出さない */
     .setnote .toha { display: inline-block; width: 10em; text-align: right; }   /* 2行の「：」を縦にそろえる */
-    .starthint { display: none; position: absolute; right: calc(50% + 127px); bottom: 5px; height: 39px; align-items: center; text-align: right; font-size: 14.5px; font-feature-settings: "palt"; font-weight: 900; color: #e11d48; white-space: nowrap; pointer-events: none; animation: shint 1.2s ease-in-out infinite; }
+    .starthint { display: none; position: absolute; right: calc(50% + 127px); bottom: 5px; height: 39px; align-items: center; text-align: right; font-size: 14.5px; font-feature-settings: "palt"; font-weight: 900; color: #e11d48; white-space: nowrap; pointer-events: none; }
     #levels[data-grp="yubi"] ~ .starthint[data-for="yubi"], #levels[data-grp="tango"] ~ .starthint[data-for="tango"] { display: flex; }
     #startPanel.setmode .starthint { display: none !important; }
-    @keyframes shint { 50% { transform: translateX(4px); } }
-    @media (prefers-reduced-motion: reduce) { .starthint { animation: none; } }
+    /* スタートボタン：成長記録の「〜で確認する」と同じ光り方 */
+    #startPanel > .startkey { position: relative; isolation: isolate; overflow: hidden; background: #fff; animation: vglow 2.4s ease-in-out infinite; }
+    #startPanel > .startkey::after { content: ""; z-index: -1; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,204,0,.75), transparent); transform: translateX(-110%); animation: vshine 2.4s ease-in-out infinite; pointer-events: none; }
+    @keyframes vglow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,193,7,0); } 45% { box-shadow: 0 0 12px 4px rgba(255,193,7,.85); } }
+    @keyframes vshine { 0%, 10% { transform: translateX(-110%); } 55%, 100% { transform: translateX(235%); } }
+    @media (prefers-reduced-motion: reduce) { #startPanel > .startkey, #startPanel > .startkey::after { animation: none; } #startPanel > .startkey { box-shadow: 0 0 10px 3px rgba(255,193,7,.8); } }
     @media (max-width: 1399px) { .starthint { white-space: normal; max-width: calc(50% - 137px); justify-content: flex-end; line-height: 17px; } }
     @media (max-width: 768px) { .starthint { display: none !important; } }
   </style>
