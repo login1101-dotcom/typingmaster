@@ -341,6 +341,10 @@
     .game-wrap.reading .content-card { padding-top: 8px !important; padding-bottom: 8px !important; }   /* 2つの「TOPに戻る」の上下の空きは、どれも8 */
     .game-wrap.reading .tm-fold h3 { margin: 12px 0 6px !important; }
     .game-wrap.reading .tm-fold p { margin: 0 0 8px !important; line-height: 1.6 !important; }
+    /* 3つの見出しは離さない：選んでいないものが上、選んだものはその下に来て、文が続く */
+    .tm-fold section { display: flex; flex-direction: column; }
+    .tm-fold .sub { flex: none; }
+    .tm-fold .sub[open] { order: 1; }
     .tm-fold .sub > summary { list-style: none; cursor: pointer; position: relative; }
     .tm-fold .sub > summary::-webkit-details-marker { display: none; }
     .tm-fold .sub > summary::after { content: "見る ▼"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 700; color: #2563eb; }
