@@ -27,7 +27,7 @@ export async function isHome(request, env) {
   } catch { return null; }
 }
 
-// 管理人のハート（/contact の下。だれにも見えるが、ボタンになるのは家から開いたときだけ）で選んだもの
+// 管理人のハート（/board のメールの欄の右。だれにも見えるが、ボタンになるのは家から開いたときだけ）で選んだもの
 //   koukoku_on=1（10分で消える）→ 出す ／ koukoku_off=1 → 出さない ／ どちらもなし → おまかせ
 export function choice(request) {
   const c = request.headers.get("cookie") || "";
@@ -41,8 +41,8 @@ const WAKU = '<p style="font-size:13px;color:#666;margin:40px 0;text-align:cente
 // 赤いハートの数で選ぶ（文字は出さない）：1つ＝出さない、2つ＝おまかせ、3つ＝出す（10分）
 function hearts(now) {
   const modes = ["off", "auto", "on"], n = modes.indexOf(now) + 1;
-  const b = (mode, i) => `<button type="button" data-mode="${mode}" aria-label="${i + 1}" aria-pressed="${now === mode}" style="border:none;background:none;cursor:pointer;padding:4px 14px;font-size:26px;line-height:1.2;color:${i < n ? "#e11d48" : "#d1d5db"};">♥</button>`;
-  return `<div style="text-align:center;margin-top:16px;">${modes.map(b).join("")}<p id="heartMsg" style="font-size:12px;color:#666;margin:4px 0 0;"></p></div>
+  const b = (mode, i) => `<button type="button" data-mode="${mode}" aria-label="${i + 1}" aria-pressed="${now === mode}" style="border:none;background:none;cursor:pointer;padding:0 10px;font-size:22px;line-height:1.2;color:${i < n ? "#e11d48" : "#d1d5db"};">♥</button>`;
+  return `<div style="text-align:center;">${modes.map(b).join("")}<p id="heartMsg" style="font-size:12px;color:#666;margin:0;"></p></div>
 <script>document.querySelectorAll("[data-mode]").forEach(function (b) { b.onclick = function () {
   fetch("/api/koukoku", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ mode: b.dataset.mode }) })
     .then(function (r) { if (!r.ok) throw 0; location.reload(); })
@@ -58,7 +58,7 @@ export async function onRequest({ request, env, next }) {
   const home = await isHome(request, env);
   const now = choice(request);
   const hide = now === "on" ? false : now === "off" ? true : home !== false;   // おまかせ：よその人とわかったときだけ出す
-  const heart = home === true && /^\/contact(\.html)?\/?$/.test(path);
+  const heart = home === true && /^\/board(\.html)?\/?$/.test(path);
   if (!hide && !heart) return next();
 
   // 外で開いたときの広告入りページが使い回されないよう、毎回新しく取る

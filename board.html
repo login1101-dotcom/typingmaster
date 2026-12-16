@@ -57,11 +57,14 @@
     .content-card .note { font-size: 12px; color: #64748b; margin: 0; line-height: 1.6; }
 
     /* メール（お問い合わせ） */
-    .bmail { margin-top: 8px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; background: #fff; }
+    .bmail { margin-top: 8px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 6px 12px; background: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .bmail .row { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px; }
     .bmail b { font-size: 14px; color: #334155; }
     .bmail .adr { font-size: 16px; font-weight: 700; color: #00796b; }
-    .bmail .more { margin-left: auto; font-size: 13px; color: #2563eb; }
+    .bmail .mright { flex: 0 0 180px; }
+    #himitsu { border: none; background: none; display: block; width: 100%; height: 24px; padding: 0; font: inherit; font-size: 14px; line-height: 24px; font-weight: 700; color: transparent; cursor: pointer; transition: color .35s; }
+    #himitsu::before { content: "秘密の入口"; }
+    .mright:hover #himitsu { color: #b8860b; }
 
     /* 一覧 */
     .bhead { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 8px; }
@@ -160,12 +163,17 @@
           </form>
 
           <div class="bmail">
-            <div class="row">
-              <b>メールで話す</b>
-              <a class="adr" href="mailto:i55tools-typingmasterneo@yahoo.co.jp">i55tools-typingmasterneo@yahoo.co.jp</a>
-              <a class="more" href="/contact">お問い合わせについて</a>
+            <div>
+              <div class="row">
+                <b>メールで話す</b>
+                <a class="adr" href="mailto:i55tools-typingmasterneo@yahoo.co.jp">i55tools-typingmasterneo@yahoo.co.jp</a>
+              </div>
+              <p class="note">ほかの人に見られたくないことは、メールでどうぞ。</p>
             </div>
-            <p class="note">ほかの人に見られたくないことは、メールでどうぞ。</p>
+            <div class="mright">
+              <div data-heart><div aria-hidden="true" style="text-align:center;font-size:22px;line-height:1.2;color:#e11d48;"><span style="display:inline-block;padding:0 10px;">♥</span><span style="display:inline-block;padding:0 10px;">♥</span><span style="display:inline-block;padding:0 10px;">♥</span></div></div>
+              <button type="button" id="himitsu" tabindex="-1" aria-hidden="true" onclick="location.href='/key'"></button>
+            </div>
           </div>
 
           <div class="back-link" style="margin-top: 8px; text-align: center;">
