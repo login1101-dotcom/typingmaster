@@ -307,7 +307,7 @@
     function fit() {
       const l = $("list"), card = document.querySelector(".content-card"), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 4;
       const other = card.getBoundingClientRect().bottom + scrollY - l.offsetHeight;
-      l.style.height = Math.max(180, Math.floor(innerHeight - other - 10)) + "px";
+      l.style.height = admin ? "520px" : Math.max(180, Math.floor(innerHeight - other - 10)) + "px";   // 管理人のときは、札・返事・保存が一度に見えるように長くする
       if (atEnd) l.scrollTop = l.scrollHeight;
     }
     addEventListener("resize", fit);
