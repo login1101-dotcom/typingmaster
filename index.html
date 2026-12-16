@@ -378,6 +378,13 @@
     .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"], [data-lv="cyukyu1"], [data-lv="jyokyu1"])::before { content: "🔰"; position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: 20px; line-height: 1; }
     .levels button[data-lv="cyukyu1"]::before { content: ""; width: 34px; height: 22px; background: url("/kodama.svg") center / contain no-repeat; }   /* こだま（0系） */
     .levels button[data-lv="jyokyu1"]::before { content: "🚀"; }
+    /* 使う単語のボタン：左はしに国旗・プログラム・記号のマーク（国旗の絵文字はWindowsで文字になるので絵を使う） */
+    #levels[data-grp="tango"] button { position: relative; }
+    #levels[data-grp="tango"] button::before { content: ""; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 33px; height: 22px; background: center / contain no-repeat; }
+    #levels button:is([data-lv="nihongo"], [data-lv="bunsho"])::before { background-image: url("/jp.svg"); }
+    #levels button:is([data-lv="eitango"], [data-lv="eibun"])::before { background-image: url("/uk.svg"); }
+    #levels button[data-lv="programming"]::before { background-image: url("/prog.svg"); }
+    #levels button[data-lv="kigou"]::before { background-image: url("/kigou.svg"); }
     .levels .te { font-size: 20px; line-height: 1; }
     .levels .te img { display: block; }
     .levels .teR { transform: scaleX(-1); }
