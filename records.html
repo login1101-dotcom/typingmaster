@@ -165,7 +165,11 @@
     #viewer .pager #play { flex:none; width:102px; padding:0; }   /* 「■ 止める」になっても動かないように */
     #viewer .pager .wo { font-size:15px; font-weight:700; color:#334155; white-space:nowrap; margin:0 4px 0 -3px; }
     /* 日時は、上の「◀ ○回目 ▶ を表示」と同じはば・同じ位置に */
-    #viewer .info { grid-template-columns:repeat(3, 1fr) calc(147px + var(--keta, 2) * 13.5px); }
+    #viewer .info { grid-template-columns:repeat(3, auto) calc(147px + var(--keta, 2) * 13.5px); justify-content:space-between; }
+    /* 速さ・正確さ・まちがいは「1回目から」の左はしから「◀」の手前まで */
+    #viewer .info span:first-child:not(:last-child) { margin-left:132px; }
+    #viewer .info span:not(:last-child) i.val { width:auto !important; margin-left:3px; }
+    #viewer .info span:not(:last-child) i.val b { width:auto; min-width:2ch; font-size:19px; }   /* 2けたまでは動かない。3けたのときだけ広がる */
     #viewer .info span:last-child:not(:first-child) { padding-right:4px; }
     #viewer .info i.dt { width:auto; display:flex; justify-content:space-between; }
     #viewer .info i.dt > i { font-style:normal; }
