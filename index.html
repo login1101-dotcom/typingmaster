@@ -341,20 +341,28 @@
     .game-wrap.reading .content-card { padding-top: 8px !important; padding-bottom: 8px !important; }   /* 2つの「TOPに戻る」の上下の空きは、どれも8 */
     .game-wrap.reading .tm-fold h3 { margin: 12px 0 6px !important; }
     .game-wrap.reading .tm-fold p { margin: 0 0 8px !important; line-height: 1.6 !important; }
-    /* 3つの見出しは離さない：選んでいないものが上、選んだものはその下に来て、文が続く */
-    .tm-fold section { display: flex; flex-direction: column; }
-    .tm-fold .sub { flex: none; }
-    .tm-fold .sub[open] { order: 1; }
-    .tm-fold .sub > summary { list-style: none; cursor: pointer; position: relative; }
-    .tm-fold .sub > summary::-webkit-details-marker { display: none; }
-    .tm-fold .sub > summary::after { content: "見る ▼"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 700; color: #2563eb; }
-    .tm-fold .sub[open] > summary::after { content: "閉じる ▲"; }
+    /* 3つの見出しはルーレット：選んだものがまん中の手前、ほかの2つは上と下。押すと回る */
+    .drum { position: relative; height: 150px; margin: 8px 0 8px; border: 2px solid #00796b; border-radius: 12px; overflow: hidden; perspective: 500px;
+      background: linear-gradient(#b9d4d0, #f3faf9 28%, #fff 40%, #fff 60%, #f3faf9 72%, #b9d4d0); }
+    .game-wrap .tm-fold .drum h3.it { position: absolute; left: 0; right: 0; top: 50%; height: 50px; margin: -25px 0 0 !important; padding: 0 !important; border: none !important; transition: transform .55s cubic-bezier(.3,1.35,.5,1), opacity .4s; }
+    .drum .it button { display: block; width: 100%; height: 100%; border: none; background: none; padding: 0; font: inherit; font-size: 24px; font-weight: 700; color: #00796b; cursor: pointer; white-space: nowrap; }
+    .drum .it[data-pos="0"] { transform: none; z-index: 3; }
+    .drum .it[data-pos="0"] button { background: #fff; border-top: 2px solid #00796b; border-bottom: 2px solid #00796b; cursor: default; }
+    .drum .it[data-pos="1"] { transform: translateY(48px) rotateX(-32deg) scale(.82); opacity: .8; z-index: 2; }
+    .drum .it[data-pos="2"] { transform: translateY(-48px) rotateX(32deg) scale(.82); opacity: .8; z-index: 2; }
+    .drum .it[data-pos="1"]:hover, .drum .it[data-pos="2"]:hover { opacity: 1; }
+    .drum .it.ura { z-index: 1; animation: ura .55s; }   /* 上と下を行き来するものは、うしろ側を回る */
+    @keyframes ura { 0% { opacity: .75; } 25%, 70% { opacity: 0; } 100% { opacity: .75; } }
+    .panes { display: grid; }   /* 3つの文を同じ場所に重ねるので、箱の大きさはいつも一番長い文のまま */
+    .pane { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(14px); }
+    .pane.on { visibility: visible; opacity: 1; transform: none; transition: opacity .45s .15s, transform .45s .15s; }
+    @media (prefers-reduced-motion: reduce) { .game-wrap .tm-fold .drum h3.it, .pane.on { transition: none; } .drum .it.ura { animation: none; } }
     .game-wrap .back-to-top { margin: 6px 0 0 !important; padding: 0 !important; border-top: none !important; }
     .game-wrap .back-to-top.ue { display: none; margin: 0 0 2px !important; }   /* 上のボタンは、文を読んでいる間だけ */
     .game-wrap.reading .back-to-top { margin: 2px 0 0 !important; font-size: 0; }
     .game-wrap.reading .back-to-top a { font-size: 16px; vertical-align: top; }
     .game-wrap.reading .back-to-top.ue { display: block; margin: 0 0 3px !important; }
-    .game-wrap.reading .tm-fold .sub[open] > p:last-child { margin-bottom: 6px !important; }
+    .game-wrap.reading .pane > p:last-child { margin-bottom: 6px !important; }
     .game-wrap .back-to-top a { padding-top: 0 !important; padding-bottom: 0 !important; height: 34px; line-height: 34px !important; }
   </style>
 </head>
@@ -455,7 +463,13 @@
         <summary onclick="setTimeout(()=>this.blur(),0)">ブラインドタッチの重要性とその習得がもたらす効果</summary>
 
       <section>
-        <details name="fuku" class="sub" data-first open><summary onclick="setTimeout(()=>this.blur(),0)"><h3>現代社会におけるブラインドタッチの必要性</h3></summary>
+        <div class="drum">
+          <h3 class="it"><button type="button">現代社会におけるブラインドタッチの必要性</button></h3>
+          <h3 class="it"><button type="button">習得することで得られる3つの大きなメリット</button></h3>
+          <h3 class="it"><button type="button">当サイト「タイピングマスター」が目指すもの</button></h3>
+        </div>
+        <div class="panes">
+        <div class="pane">
         <p>
           現代のデジタル社会において、パソコンやスマートフォンを使った作業は日常生活に欠かせないものとなっています。<br>
           特に、仕事や学業においてキーボードを使った文字入力は避けて通れないスキルです。<br>
@@ -466,9 +480,8 @@
           指の位置感覚だけで正確にキーを打つことができるため、画面を見ながら作業を進めることができます。<br>
           この技術を習得することで、作業効率が飛躍的に向上し、様々な場面で大きなメリットを得ることができます。
         </p>
-        </details>
-
-        <details name="fuku" class="sub"><summary onclick="setTimeout(()=>this.blur(),0)"><h3>習得することで得られる3つの大きなメリット</h3></summary>
+        </div>
+        <div class="pane">
         <p>
           <strong>1. 作業速度の圧倒的な向上</strong><br>
           キーボードを探す動作がなくなるため、思考のスピードをそのまま文字に変換できるようになります。平均的な入力速度は、習得前と比べて2倍から3倍に向上すると言われています。
@@ -481,9 +494,8 @@
           <strong>3. ミスの早期発見と正確性の向上</strong><br>
           常に画面を見ているため、打ち間違いをした瞬間に気づくことができます。その場ですぐに修正できるため、最終的な文章の精度が高まり、見直しの手間も省けます。
         </p>
-        </details>
-
-        <details name="fuku" class="sub"><summary onclick="setTimeout(()=>this.blur(),0)"><h3>当サイト「タイピングマスター」が目指すもの</h3></summary>
+        </div>
+        <div class="pane">
         <p>
           「タイピングを学びたいけれど、何から始めればいいか分からない」「一度挫折してしまった」という方のために、本サイトは設計されました。<br>
           初心者の方でも無理なくステップアップできるよう、指一本ずつの練習からスタートし、最終的には全てのキーを流れるように打てるようになるまでをサポートします。
@@ -491,7 +503,8 @@
         <p>
           今日から数分ずつの継続が、将来のあなたに大きな時間という資産をもたらします。楽しみながら、一歩ずつ進んでいきましょう！
         </p>
-        </details>
+        </div>
+        </div>
       </section>
       </details>
 
@@ -547,21 +560,22 @@
     var on = fold.open && !(window.neoPlaying && window.neoPlaying());
     wrap.classList.toggle("reading", on);
     (on ? tabs : card).removeAttribute("data-adtop"); (on ? card : tabs).setAttribute("data-adtop", "");   // 左右の広告の上はしをそろえる目印
-    if (!fold.open) fold.querySelectorAll(".sub").forEach(function (d) { d.open = d.hasAttribute("data-first"); });   // 次に開いたときは、1つ目だけ開いた形から
-    fix();
+    if (!fold.open) turn(0);   // 次に開いたときは、1つ目から
     scrollTo(0, 0);
   });
-  // 3つの副題は1つずつ入れかわる（name="fuku"）。どれを開いても箱の大きさが同じになるように、いちばん長いものに合わせる
-  var sec = fold.querySelector("section"), subs = fold.querySelectorAll(".sub");
-  function fix() {
-    sec.style.minHeight = "";
-    if (!wrap.classList.contains("reading")) return;
-    var was = [].map.call(subs, function (d) { return d.open; }), h = 0;
-    subs.forEach(function (d) { subs.forEach(function (x) { x.open = x === d; }); h = Math.max(h, sec.getBoundingClientRect().height); });
-    subs.forEach(function (d, i) { d.open = was[i]; });
-    sec.style.minHeight = h + "px";
+  // 3つの見出しのルーレット。data-pos は 0＝まん中、1＝下、2＝上
+  var its = fold.querySelectorAll(".drum .it"), panes = fold.querySelectorAll(".pane");
+  function turn(sel) {
+    its.forEach(function (it, i) {
+      var was = it.dataset.pos, pos = String((i - sel + 3) % 3);
+      it.classList.toggle("ura", !!was && was !== pos && was !== "0" && pos !== "0");
+      it.dataset.pos = pos;
+      it.firstElementChild.setAttribute("aria-pressed", pos === "0");
+      panes[i].classList.toggle("on", pos === "0");
+    });
   }
-  window.addEventListener("resize", fix);
+  its.forEach(function (it, i) { it.firstElementChild.onclick = function () { turn(i); }; });
+  turn(0);
   // 読んでいる間は、キーを押してもゲームを始めない（スペースはふつうに下へ動く）
   window.addEventListener("keydown", function (e) { if (wrap.classList.contains("reading")) e.stopImmediatePropagation(); }, true);
   wrap.querySelectorAll(".backTop").forEach(function (a) { a.onclick = function () { fold.open = false; scrollTo(0, 0); return false; }; });
