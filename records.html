@@ -174,6 +174,10 @@
     #viewer .info i.dt { width:auto; display:flex; justify-content:space-between; }
     #viewer .info i.dt > i { font-style:normal; }
     #viewer .info i.dt > i:first-child > .d2:first-child { width:auto; }
+    #viewer { margin-top:11px; }
+    #viewer .info { margin-top:7px; }
+    #viewer .irobar { margin-top:6px; }
+    #kbCard .legend .koi { grid-column:1; text-align:left; padding-left:18px; font-size:15px; }   /* キーボードの上の左 */
     /* 通算｜個別：両方の名前を並べて、今見ているほうを青く */
     .pager #totalBtn { flex:none; width:82px; padding:0; display:inline-flex; overflow:hidden; background:#fff; }
     #totalBtn span { flex:1; align-self:stretch; display:flex; align-items:center; justify-content:center; color:#334155; }
@@ -264,8 +268,8 @@
     #viewer .info span { line-height:28px; }
     /* 上（まちがえた回数）と下（数字の色）のバーを、同じ位置・同じ長さ・同じ太さに */
     #kbCard .legend, .irobar { display:grid; grid-template-columns:1fr 64px 220px 64px; gap:0 10px; padding-right:4px; align-items:center; white-space:nowrap; }
-    #kbCard .legend > :nth-child(-n+2), .irobar > :nth-child(-n+2) { text-align:right; }
-    #kbCard .legend > :nth-child(4), .irobar > :nth-child(4) { text-align:left; }
+    #kbCard .legend > #lgLo, .irobar > :nth-child(-n+2) { text-align:right; }
+    #kbCard .legend > #lgHi, .irobar > :nth-child(4) { text-align:left; }
     #kbCard .legend .grad, .irobar .irograd { width:220px; height:16px; box-sizing:border-box; border:1px solid #ccc; border-radius:3px; }
     .irobar.on { visibility:visible; }
 
@@ -363,13 +367,12 @@
     </div>
     <div class="vbox" id="viewKb">
     <div class="card" id="kbCard">
-      <div class="legend"><span id="lgName">まちがえた回数：</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span></div>
+      <div class="legend"><span id="lgName" hidden>まちがえた回数：</span><span class="koi">間違いが多いキーは色が濃くなっています</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span></div>
       <div id="keyboardBox"></div>
       <input type="range" id="slider" min="1" max="1" value="1" hidden>
       <div class="keydetail" id="keyDetail">キーを押すと、そのキーのくわしい数が出ます。</div>
 
     <div id="viewer">
-      <div class="viewer-title">間違いが多いキーは色が濃くなっています</div>
       <div class="pager">
         <button type="button" class="play" id="totalBtn" title="押すと、通算と個別結果が入れかわります"><span>通算</span><span>個別</span></button>
         <label class="spd">1回目から<select id="spd" aria-label="1回を何秒ずつ見るか"><option value="0.5">0.5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select>秒ずつ</label>
