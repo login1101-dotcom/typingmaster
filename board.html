@@ -67,8 +67,9 @@
     .mright:hover #himitsu { color: #b8860b; }
 
     /* 一覧 */
-    .bhead { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 8px; }
-    .bhead h2 { font-size: 18px; margin: 0; color: #111; }
+    .bhead { display: flex; align-items: flex-end; justify-content: space-between; margin: 0 0 5px; }   /* チャットの箱までの余白は、左も右も5 */
+    .content-card .bhead h2 { font-size: 18px; margin: 0 !important; color: #111; box-sizing: border-box; height: 24px; line-height: 19px; padding: 0 0 2px !important; }
+    .filters button { box-sizing: border-box; height: 24px; line-height: 1; }
     .filters { display: flex; gap: 6px; }
     .filters button { font: inherit; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 14px; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; }
     .filters button.on { background: #1e293b; border-color: #1e293b; color: #fff; }
