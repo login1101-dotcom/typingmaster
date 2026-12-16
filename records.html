@@ -739,7 +739,7 @@
       const sum = !has || mode === "total";
       $("now").style.setProperty("--keta", String(L.length).length);
       document.querySelector("#viewer .pager").classList.toggle("total", sum);
-      document.querySelector(".viewer-title").textContent = sum ? "これまでの結果の合計" : "記録を連続で見返す（キーボードの色がうすくなれば成長しています）";
+      document.querySelector(".viewer-title").textContent = sum ? "間違いが多いキーは色が濃くなっています" : "記録を連続で見返す（キーボードの色がうすくなれば成長しています）";
       if (!has) {
         const lv = LEVELS.find(l => l[0] === level), name = (lv[1] + " " + lv[2]).trim();
         $("now").textContent = "0回分の合計";
