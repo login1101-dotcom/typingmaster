@@ -25,9 +25,9 @@
 })();
 
 // 中身を大きく変えたページにも「NEW!」を出す。そのページを開くと消える。14日たっても消える。
-// ページを変えたら、下の日付を新しくするだけでまた出る
+// ページを変えたら、下の日付を新しくするだけでまた出る（同じ日に2回目なら、うしろに -2 をつける）
 (function () {
-  var UPDATED = { "/": "2026-12-16", "/records": "2026-12-16", "/home": "2026-12-16", "/board": "2026-12-16" };
+  var UPDATED = { "/": "2026-12-16", "/records": "2026-12-16", "/home": "2026-12-16", "/board": "2026-12-16-2" };
   var KEY = "neoPageSeen", seen = {};
   try { seen = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
   var path = location.pathname.replace(/\.html$/, "").replace(/^\/index$/, "/");
@@ -37,7 +37,7 @@
   }
   Object.keys(UPDATED).forEach(function (p) {
     if (seen[p] === UPDATED[p]) return;
-    if (Date.now() - new Date(UPDATED[p] + "T00:00:00+09:00").getTime() > 14 * 86400000) return;
+    if (Date.now() - new Date(UPDATED[p].slice(0, 10) + "T00:00:00+09:00").getTime() > 14 * 86400000) return;
     var a = document.querySelector('.nav a[href="' + p + '"]');
     if (!a) return;
     a.style.position = "relative";

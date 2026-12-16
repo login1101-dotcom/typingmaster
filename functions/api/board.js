@@ -1,4 +1,4 @@
-// 掲示板「管理人とチャット」 /api/board
+// 掲示板「管理人と話す」 /api/board
 // 書き込みは Cloudflare KV（BOARD）の "posts" に配列でためる
 // GET  : 一覧
 // POST : {name, body, website(空のはず)} … 新しい書き込み

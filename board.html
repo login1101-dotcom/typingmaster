@@ -17,8 +17,8 @@
   </script>
 
   <meta charset="UTF-8">
-  <title>管理人とチャット｜タイピングマスターNEO</title>
-  <meta name="description" content="タイピングマスターNEOの管理人とチャットできるページです。「こんな練習がしたい」「ここが使いにくい」など、なんでも書いてください。管理人がお返事します。">
+  <title>管理人と話す｜タイピングマスターNEO</title>
+  <meta name="description" content="タイピングマスターNEOの管理人と話せるページです。チャットでもメールでもどうぞ。「こんな練習がしたい」「ここが使いにくい」など、なんでも書いてください。管理人がお返事します。">
   <link rel="canonical" href="https://typingmasterneo.com/board">
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8608202416365177"
@@ -55,6 +55,13 @@
     .msg { font-size: 14px; font-weight: 700; min-height: 1.4em; margin: 0; }
     .msg.ok { color: #16a34a; } .msg.ng { color: #dc2626; }
     .content-card .note { font-size: 12px; color: #64748b; margin: 0; line-height: 1.6; }
+
+    /* メール（お問い合わせ） */
+    .bmail { margin-top: 8px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; background: #fff; }
+    .bmail .row { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px; }
+    .bmail b { font-size: 14px; color: #334155; }
+    .bmail .adr { font-size: 16px; font-weight: 700; color: #00796b; }
+    .bmail .more { margin-left: auto; font-size: 13px; color: #2563eb; }
 
     /* 一覧 */
     .bhead { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 8px; }
@@ -99,8 +106,7 @@
     <a href="/home">ブラインドタッチのコツ！</a>
     <a href="/about">このサイトについて</a>
     <a href="/news">新着更新情報を見る</a>
-    <a href="/board" style="color:#2563eb;">管理人とチャット</a>
-    <a href="/contact">お問い合わせ</a>
+    <a href="/board" style="color:#2563eb;">管理人と話す</a>
     <a href="/privacy">プライバシーポリシー</a>
   </div>
 
@@ -121,7 +127,7 @@
       </div>
 
       <div class="center-area">
-        <h1 class="pagetitle">管理人とチャット</h1>
+        <h1 class="pagetitle">管理人と話す</h1>
         <div class="content-card">
           <span id="visit-counter" class="bcounter">訪問数：--</span>
           <div class="adminbar" id="adminBar" hidden>
@@ -152,6 +158,15 @@
             </div>
             <p class="note">チャットは、このページでだれでも読めます。お返事は、管理人が読んでからになります。URLは書けません。ルールに合わない書き込みは、管理人が消すことがあります。</p>
           </form>
+
+          <div class="bmail">
+            <div class="row">
+              <b>メールで話す</b>
+              <a class="adr" href="mailto:i55tools-typingmasterneo@yahoo.co.jp">i55tools-typingmasterneo@yahoo.co.jp</a>
+              <a class="more" href="/contact">お問い合わせについて</a>
+            </div>
+            <p class="note">ほかの人に見られたくないことは、メールでどうぞ。</p>
+          </div>
 
           <div class="back-link" style="margin-top: 8px; text-align: center;">
             <a href="/">TOPに戻る</a>
@@ -296,7 +311,7 @@
   </script>
   <script src="start.js"></script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=3"></script>
+<script src="newbadge.js?v=4"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 
