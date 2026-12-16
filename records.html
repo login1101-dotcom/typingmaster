@@ -189,6 +189,19 @@
     #viewer .ib .l, #viewer .ib .r { position:absolute; top:27px; font-size:12px; line-height:15px; }
     #viewer .ib .l { left:0; } #viewer .ib .r { right:0; }
     #kbCard .legend .koi { grid-column:1; text-align:left; padding-left:18px; font-size:15px; }   /* キーボードの上の左 */
+    /* ボタンの左はしに、Topと同じロゴ（指の絵は入れない） */
+    .rbox .levels button { position:relative; }
+    .rbox .levels button::before { content:""; position:absolute; left:6px; top:50%; transform:translateY(-50%); width:26px; height:20px; line-height:20px; font-size:19px; text-align:center; background:center / contain no-repeat; }
+    .rbox .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"])::before { content:"🔰"; }
+    .rbox .levels button[data-lv="cyukyu1"]::before { background-image:url("/kodama.svg"); }
+    .rbox .levels button[data-lv="jyokyu1"]::before { content:"🚀"; }
+    .rbox .levels button:is([data-lv="nihongo"], [data-lv="bunsho"])::before { background-image:url("/jp.svg"); }
+    .rbox .levels button:is([data-lv="eitango"], [data-lv="eibun"])::before { background-image:url("/uk.svg"); }
+    .rbox .levels button[data-lv="programming"]::before { background-image:url("/prog.svg"); }
+    .rbox .levels button[data-lv="kigou"]::before { background-image:url("/kigou.svg"); }
+    @media (min-width:769px) { .rbox .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"]), .rbox .levels[data-grp="tango"] button { padding-left:34px; padding-right:72px; }
+      .rbox .levels button[data-lv="programming"] { font-size:16px; justify-content:flex-start !important; padding-left:36px; } }
+    @media (min-width:769px) and (max-width:1399px) { .rbox .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"]) { font-size:16px; } }
     /* 通算｜個別：両方の名前を並べて、今見ているほうを青く */
     .pager #totalBtn { flex:none; width:82px; padding:0; display:inline-flex; overflow:hidden; background:#fff; }
     #totalBtn span { flex:1; align-self:stretch; display:flex; align-items:center; justify-content:center; color:#334155; }
@@ -924,7 +937,7 @@
       </div>
   </div></div>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=16"></script>
+<script src="newbadge.js?v=17"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>
