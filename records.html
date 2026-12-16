@@ -176,6 +176,8 @@
     #viewer .info i.dt > i:first-child > .d2:first-child { width:auto; }
     #viewer { margin-top:5.5px !important; }   /* 上の色のバーとキーボードの間と同じ */
     #viewer .info { margin-top:-2.5px !important; }
+    #viewer .info span { position:relative; }
+    #viewer .info .hyo { position:absolute; left:-12px; right:-12px; top:27px; text-align:center; font-style:normal; font-size:15px; font-weight:900; line-height:20px; }   /* 数字の下の評価 */
     #viewer .irobar { margin-top:37px; }   /* 箱の下ぎりぎり（上のバーの上のすき間と同じ2） */
     #kbCard .legend .koi { grid-column:1; text-align:left; padding-left:18px; font-size:15px; }   /* キーボードの上の左 */
     /* 通算｜個別：両方の名前を並べて、今見ているほうを青く */
@@ -560,6 +562,13 @@
       return `hsl(${h.toFixed(0)}, ${sa.toFixed(0)}%, ${(t > .5 ? l - 64 * k * (1 - k) : l).toFixed(0)}%)`;   // 途中の緑・水色は、まぶしくないように濃く
     }
     const ACC_REF = [[90, "ふつう"], [95, "正確"], [98, "とても正確"]];
+    // 速さ・正確さ・まちがいの下に出す評価（速さの区切りは上の目安 SPEED_REF と同じ 2・3・5・7）
+    const HYOKA = {
+      speed: v => v < 2 ? "初心者" : v < 3 ? "やや慣れてる人" : v < 5 ? "普通レベル" : v < 7 ? "速い人" : "達人",
+      acc: v => v < 80 ? "初心者" : v < 90 ? "やや慣れてる人" : v < 95 ? "普通レベル" : v < 98 ? "正確な人" : "達人",
+      miss: v => v >= 20 ? "初心者" : v >= 10 ? "やや慣れてる人" : v >= 4 ? "普通レベル" : v >= 1 ? "正確な人" : "達人",
+    };
+    const hyoka = (kind, v) => `<em class="hyo" style="color:${iro(kind, v)}">${HYOKA[kind](v)}</em>`;
     function levelText(v, refs) {
       let t = refs[0][1] + "より手前";
       refs.forEach(([x, name]) => { if (v >= x) t = name; });
@@ -792,9 +801,9 @@
       $("prev").disabled = idx === 0; $("next").disabled = idx === L.length - 1;
       const total = Object.values(r.miss || {}).reduce((a, b) => a + b, 0);
       $("info").innerHTML =
-        `<span>速さ<i class="val" style="width:112px"><b style="color:${iro("speed", Number(r.speed))}">${Number(r.speed).toFixed(1)}</b> キー/秒</i></span>` +
-        `<span>正確さ<i class="val" style="width:64px"><b style="color:${iro("acc", r.acc)}">${r.acc}</b> %</i></span>` +
-        `<span>まちがい<i class="val" style="width:64px"><b style="color:${iro("miss", total)}">${total}</b> 回</i></span>` +
+        `<span>速さ<i class="val" style="width:112px"><b style="color:${iro("speed", Number(r.speed))}">${Number(r.speed).toFixed(1)}</b> キー/秒</i>${hyoka("speed", Number(r.speed))}</span>` +
+        `<span>正確さ<i class="val" style="width:64px"><b style="color:${iro("acc", r.acc)}">${r.acc}</b> %</i>${hyoka("acc", r.acc)}</span>` +
+        `<span>まちがい<i class="val" style="width:64px"><b style="color:${iro("miss", total)}">${total}</b> 回</i>${hyoka("miss", total)}</span>` +
         `<span><i class="dt"><i><i class="d2">${d.getMonth() + 1}</i>月<i class="d2">${d.getDate()}</i>日</i><i>${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}</i></i></span>`;   // 日時は、右の「○回目」のすぐ下
       paint(r.miss);
       renderKeyDetail();
@@ -900,7 +909,7 @@
       </div>
   </div></div>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=10"></script>
+<script src="newbadge.js?v=11"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>
