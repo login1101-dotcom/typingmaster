@@ -261,7 +261,7 @@ h1.pagetitle:not(.three-col h1.pagetitle) { margin-top:5px !important; }
 .side-ad > * + * { margin-top:12px !important; }
 
 /* メニューの「NEW!」（新着があるとき、右上に小さく。メニューの並びは動かさない） */
-.nav a .newbadge { position:absolute; top:-11px; right:-22px; background:#e11d48; color:#fff; font-size:10px; font-weight:900; line-height:1; padding:3px 5px; border-radius:8px; pointer-events:none; letter-spacing:.02em; }
+.nav a .newbadge { position:absolute; top:calc(50% - 24px); left:50%; transform:translateX(-50%); white-space:nowrap; background:#e11d48; color:#fff; font-size:10px; font-weight:900; line-height:1; padding:2px 5px; border-radius:8px; pointer-events:none; letter-spacing:.02em; }
 
 /* 忍者AdMaxの枠（300x250）。画面のはば1340px以上だけ忍者、それより狭いときはAmazon */
 .ninja-label { font-size:12px; color:#666; margin:0 0 8px; text-align:center; }
