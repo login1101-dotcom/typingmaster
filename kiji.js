@@ -17,6 +17,15 @@
     var id = (d.dataset.src || "/article0").slice(1), b = document.createElement("span");
     b.className = "kno"; b.textContent = "#" + (i + 1);
     d.querySelector("summary").prepend(b); list[id] = d;
+    // 別の記事を開いたら、前の記事は閉じる。押した題名は画面の同じ高さに残す
+    d.querySelector("summary").addEventListener("click", function (e) {
+      if (d.open || e.defaultPrevented) return;
+      e.preventDefault();
+      var y = d.getBoundingClientRect().top;
+      document.querySelectorAll(".kiji[open]").forEach(function (o) { o.open = false; });
+      d.open = true;
+      window.scrollBy({ top: d.getBoundingClientRect().top - y, behavior: "instant" });
+    });
     d.addEventListener("toggle", function () { if (d.open) read(id, function () { return d.open; }); });
   });
   // 順位のメダル（1〜3位は金・銀・銅でリボンつき、4・5位は小さめの緑でリボンなし）
