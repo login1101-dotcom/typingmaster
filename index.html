@@ -119,6 +119,26 @@
     .end-btns small { font-size:11px; font-weight:700; color:#64748b; margin-left:2px; }
     .advice { font-size:14px; font-weight:700; color:#111; margin:2px 0 4px; }
 
+    /* 終わったあとの画面：始める前と同じ高さにおさめる（下が見切れないように） */
+    @media (min-width:769px) {
+      .stage:has(#endPanel:not([style*="none"])) { height:196px !important; }
+      .panel.end { padding:4px 10px; gap:10px; }
+      .panel.end .mid { gap:2px; }
+      .panel.end .result-title { font-size:36px; line-height:40px; }
+      .panel.end p { line-height:20px; }
+      .panel.end #resultSub b { line-height:28px; }
+      .panel.end .advice { margin:0 0 3px; }
+      .panel.end .side { flex:0 0 106px; width:106px; gap:8px; }
+      .panel.end .tile { padding:7px 2px; }
+      .panel.end .tile .tv { font-size:27px; white-space:nowrap; }
+      .panel.end .tile .tv small { font-size:11px; }
+      .end-btns { gap:6px; }
+      .end-btns button { padding:5px 10px !important; }
+      /* キーボードの下の説明が増える分は、キーボードのまわりの余白をへらしておさめる */
+      #kbCard:has(#missLegend:not([style*="none"])) { padding-top:5px; padding-bottom:6px; }
+      #kbCard:has(#missLegend:not([style*="none"])) #keyboardBox { padding-top:4px !important; padding-bottom:4px !important; }
+      .miss-legend { margin-top:8px !important; line-height:17px; }
+    }
     /* まちがえたキー：回数で色分け */
     #keyboardBox .key.m1 { background:#fed7aa !important; }
     #keyboardBox .key.m2 { background:#fb923c !important; }
@@ -649,7 +669,7 @@
 })();
 </script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=15"></script>
+<script src="newbadge.js?v=16"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>
