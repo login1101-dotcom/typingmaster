@@ -160,9 +160,10 @@
     /* ◀ 12回目 ▶：せまくして右はしへ。はばは全部の回数のけた数で決める（押しても◀ ▶が動かないように） */
     #viewer .pager #prev, #viewer .pager #next { flex:none; width:34px; min-width:0; padding:0; }
     #viewer .pager #prev { margin-left:auto; }
-    #viewer .pager:not(.total) #now { width:calc(84px + var(--keta, 2) * 22px); min-width:0; }
+    #viewer .pager:not(.total) #now { width:calc(44px + var(--keta, 2) * 13px); min-width:0; }
     #viewer .pager .spd { margin:0 -2px 0 6px; display:inline-flex; align-items:center; gap:5px; }
     #viewer .pager #play { flex:none; width:146px; padding:0; }   /* 「■ 止める」になっても動かないように */
+    #viewer .pager .wo { font-size:15px; font-weight:700; color:#334155; white-space:nowrap; margin-right:6px; }
     /* 通算｜個別：両方の名前を並べて、今見ているほうを青く */
     .pager #totalBtn { flex:none; width:120px; padding:0; display:inline-flex; overflow:hidden; background:#fff; }
     #totalBtn span { flex:1; align-self:stretch; display:flex; align-items:center; justify-content:center; color:#334155; }
@@ -366,6 +367,7 @@
         <button type="button" id="prev">◀</button>
         <div class="now" id="now"></div>
         <button type="button" id="next">▶</button>
+        <span class="wo">を表示</span>
       </div>
       <div class="info" id="info"></div>
       <div class="irobar" id="iroBar"><span>数字の色：</span><span>まだまだ</span><span class="irograd" id="iroGrad"></span><span>よい</span></div>
@@ -773,7 +775,7 @@
       setLegend("count");
       idx = Math.min(Math.max(idx, 0), L.length - 1);
       const r = L[idx], d = new Date(r.date);
-      $("now").innerHTML = `${idx + 1}回目 <small>／ 全${L.length}回</small>`;
+      $("now").textContent = `${idx + 1}回目`;
       $("slider").max = L.length; $("slider").value = idx + 1;
       $("prev").disabled = idx === 0; $("next").disabled = idx === L.length - 1;
       const total = Object.values(r.miss || {}).reduce((a, b) => a + b, 0);
