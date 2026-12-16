@@ -577,8 +577,8 @@
     const ROW = { syokyu: 0, syokyu2: 0, cyukyu1: 1, jyokyu1: 2, nihongo: 0, bunsho: 0, eitango: 1, eibun: 1, programming: 2, kigou: 2 };
     // 成長記録（案B）と同じ：ボタンの中に挑戦した回数
     let recs = {}; try { recs = JSON.parse(localStorage.getItem("neoRecords") || "{}"); } catch (e) {}
-    const img = n => `<img src="/te${n}.svg" alt="" width="21" height="24">`;
-    const YUBI = { syokyu: ["☝️", "☝️"], syokyu2: ["✌️", "✌️"], cyukyu1: [img(4), img(3)] };   // 文の左右に、左手・右手で使う指のマーク（右手は裏返して出す）
+    const img = n => `<img src="/te${n}.svg" alt="" width="${n === 5 ? 26 : 21}" height="24">`;
+    const YUBI = { syokyu: ["☝️", "☝️"], syokyu2: ["✌️", "✌️"], cyukyu1: [img(4), img(3)], jyokyu1: [img(5), img(5)] };   // 文の左右に、左手・右手で使う指のマーク（右手は裏返して出す）
     const te = (id, c) => YUBI[id] ? `<span class="te ${c}" aria-hidden="true">${YUBI[id][c === "teL" ? 0 : 1]}</span>` : "";
     const btn = ([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="cnt cntL" aria-hidden="true"><b>${(recs[id] || []).length}</b>回</span>${te(id, "teL")}${name}${te(id, "teR")}<span class="cnt"><b>${(recs[id] || []).length}</b>回</span></button>`;
     const mine = LEVELS.filter(([id]) => grpOf(id) === grp);
