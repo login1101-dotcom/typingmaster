@@ -345,14 +345,14 @@
     .game-wrap.reading .tm-fold ul { margin: 0 0 6px !important; padding-left: 1.4em !important; }
     .game-wrap.reading .tm-fold li { margin: 0 !important; line-height: 24px !important; }
     /* 3つの見出しはルーレット：選んだものがまん中の手前、ほかの2つは上と下。押すと回る */
-    .drum { position: relative; height: 138px; margin: 6px 0 6px; border: 2px solid #00796b; border-radius: 12px; overflow: hidden; perspective: 500px;
+    .drum { position: relative; height: 96px; margin: 6px 0 6px; border: 2px solid #00796b; border-radius: 12px; overflow: hidden; perspective: 500px;
       background: linear-gradient(#b9d4d0, #f3faf9 28%, #fff 40%, #fff 60%, #f3faf9 72%, #b9d4d0); }
-    .game-wrap .tm-fold .drum h3.it { position: absolute; left: 0; right: 0; top: 50%; height: 50px; margin: -25px 0 0 !important; padding: 0 !important; border: none !important; transition: transform .55s cubic-bezier(.3,1.35,.5,1), opacity .4s; }
-    .drum .it button { display: block; width: 100%; height: 100%; border: none; background: none; padding: 0; font: inherit; font-size: 24px; font-weight: 700; color: #00796b; cursor: pointer; white-space: nowrap; }
+    .game-wrap .tm-fold .drum h3.it { position: absolute; left: 0; right: 0; top: 50%; height: 36px; margin: -18px 0 0 !important; padding: 0 !important; border: none !important; transition: transform .55s cubic-bezier(.3,1.35,.5,1), opacity .4s; }
+    .drum .it button { display: block; width: 100%; height: 100%; border: none; background: none; padding: 0; font: inherit; font-size: 19px; line-height: 1; font-weight: 700; color: #00796b; cursor: pointer; white-space: nowrap; }
     .drum .it[data-pos="0"] { transform: none; z-index: 3; }
     .drum .it[data-pos="0"] button { background: #fff; border-top: 2px solid #00796b; border-bottom: 2px solid #00796b; cursor: default; }
-    .drum .it[data-pos="1"] { transform: translateY(45px) rotateX(-32deg) scale(.82); opacity: .8; z-index: 2; }
-    .drum .it[data-pos="2"] { transform: translateY(-45px) rotateX(32deg) scale(.82); opacity: .8; z-index: 2; }
+    .drum .it[data-pos="1"] { transform: translateY(32px) rotateX(-28deg) scale(.84); opacity: .8; z-index: 2; }
+    .drum .it[data-pos="2"] { transform: translateY(-32px) rotateX(28deg) scale(.84); opacity: .8; z-index: 2; }
     .drum .it[data-pos="1"]:hover, .drum .it[data-pos="2"]:hover { opacity: 1; }
     .drum .it.ura { z-index: 1; animation: ura .55s; }   /* 上と下を行き来するものは、うしろ側を回る */
     @keyframes ura { 0% { opacity: .75; } 25%, 70% { opacity: 0; } 100% { opacity: .75; } }
