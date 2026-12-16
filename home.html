@@ -162,6 +162,8 @@
     .kiji.n5:not([open]) > summary { font-size: 19.5px; padding-top: 14px; padding-bottom: 14px; }
     .kiji[open] .ninki { left: 42px; width: auto; }
     .kiji[open] .ninki svg { height: 36px; }
+    .kiji .ninki.osusume svg { height: 84px; }
+    .kiji[open] .ninki.osusume svg { height: 72px; }
     .kiji > summary:hover { background: #f0fdfa; }
     .kiji > summary::after { content: "読む ▼"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 14px; color: #2563eb; }
     .kiji[open] > summary::after { content: "閉じる ▲"; }
@@ -446,7 +448,7 @@
 <script src="adalign.js?v=2"></script>
 <script src="newbadge.js?v=22"></script>
 <script src="adclick.js?v=1"></script>
-<script src="kiji.js?v=5"></script>
+<script src="kiji.js?v=6"></script>
 </body>
 
 </html>

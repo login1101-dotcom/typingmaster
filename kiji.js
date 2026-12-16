@@ -37,6 +37,16 @@
     return '<svg viewBox="0 0 64 ' + (n < 4 ? 86 : 64) + '" role="img" aria-label="人気 ' + n + '位">' + rb + '<path d="' + p + 'Z" fill="' + C[0] + '" stroke="' + C[1] + '" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="32" r="21.5" fill="none" stroke="' + C[1] + '" stroke-width="2"/><text x="32" y="43.5" text-anchor="middle" font-size="32" font-weight="900" font-family="Arial Black, Arial, sans-serif" fill="' + C[2] + '">' + n + "</text></svg>";
   }
 
+  // #1 の記事は、1〜5位に入っていないときに「オススメ！！」をつける（入ったらメダルになる）
+  function osusume() {
+    var d = list.article0; if (!d || d.querySelector(".ninki")) return;
+    var p = "", N = 32;
+    for (var k = 0; k < N; k++) { var a = Math.PI * 2 * k / N, q = k % 2 ? 42 : 48; p += (k ? "L" : "M") + (50 + q * Math.sin(a)).toFixed(1) + " " + (50 - q * Math.cos(a)).toFixed(1); }
+    var b = document.createElement("span"); b.className = "ninki osusume";
+    b.innerHTML = '<svg viewBox="0 0 100 100" role="img" aria-label="オススメ！！"><path d="' + p + 'Z" fill="#e11d48"/><g fill="#fff" font-weight="900" text-anchor="middle"><text x="50" y="52" font-size="19" textLength="74" lengthAdjust="spacingAndGlyphs">オススメ</text><text x="50" y="77" font-size="24">!!</text></g></svg>';
+    d.querySelector(".kno").after(b);
+  }
+
   // 上から No.1〜No.5 の順に記事を並べかえる。6位から下は #番号の順のまま
   var now = "";
   function show(rank) {
@@ -49,9 +59,11 @@
       var b = document.createElement("span"); b.className = "ninki"; b.title = "人気 " + (i + 1) + "位"; b.innerHTML = medal(i + 1);
       list[id].classList.add(i < 3 ? "n3" : "n5"); list[id].querySelector(".kno").after(b);
     });
+    osusume();
     var order = rank.concat(all.filter(function (id) { return rank.indexOf(id) < 0; }));
     head.after.apply(head, order.map(function (id) { return list[id]; }));
   }
+  osusume();
   // 前に見たときの順位ですぐ並べておき、新しい順位が届いたら直す（画面がガタッと動くのをへらす）
   try { show(JSON.parse(localStorage.getItem("neoKijiRank") || "[]")); } catch (e) {}
   fetch(API).then(function (r) { return r.json(); }).then(function (j) {
