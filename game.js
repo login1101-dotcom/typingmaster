@@ -386,9 +386,13 @@
     if (state === "play" && elapsedMs() >= gameSec * 1000) { cancelAnimationFrame(raf); endGame("time"); }
   }
 
+  // 遊んだ数をGoogleアナリティクスに記録する（game_start＝始めた、game_owari＝最後まで遊んだ、post_oshita＝「𝕏 でポスト」を押した）
+  function kiroku(name, data) { try { if (typeof gtag === "function") gtag("event", name, data); } catch (e) {} }
+
   function endGame(clear) {
     if (state === "end") return;
     state = "end";
+    kiroku("game_owari", { level: level, katagaki: clear === true ? "神" : RANKS[best].t, owarikata: clear === true ? "kami" : clear === "time" ? "jikan" : "life", byou: Math.round((performance.now() - gameStart) / 1000) });
     clearInterval(clock);
     $("speedSel").disabled = false; $("timeSel").disabled = false; renderStatus();
     cancelAnimationFrame(raf);
@@ -473,6 +477,7 @@
     SND.resetCombo(); rank = 0; best = 0; streak = 0; lives = maxLives; cleared = 0; prev = null; matcher = null; $("speedSel").disabled = true; $("timeSel").disabled = true;
     order = shuffle(words.map((_, i) => i)); wi = 0;
     gameStart = performance.now(); mangaMs = 0; godMs = 0;
+    kiroku("game_start", { level: level });
     okKeys = 0; missKeys = 0; missMap = {}; hitMap = {}; typeMs = 0; wordRun = 0; maxWordRun = 0; maxCombo = 0; timeouts = 0;
     keyStats = {}; pendKey = null; pendMiss = 0;
     $("startPanel").style.display = "none"; $("endPanel").style.display = "none";
@@ -700,7 +705,9 @@
     $("shareX").onclick = e => {
       e.currentTarget.blur();
       const u = "https://x.com/intent/tweet?text=" + encodeURIComponent(shareText) +
-        "&url=" + encodeURIComponent(best > 0 ? `https://typingmasterneo.com/share/r${best}` : "https://typingmasterneo.com/")   // 行った肩書きの漫画の絵がXに出る + "&hashtags=" + encodeURIComponent("タイピングマスターNEO");
+        "&url=" + encodeURIComponent(best > 0 ? `https://typingmasterneo.com/share/r${best}` : "https://typingmasterneo.com/") +   // 行った肩書きの漫画の絵がXに出る
+        "&hashtags=" + encodeURIComponent("タイピングマスターNEO");
+      kiroku("post_oshita", { level: level, katagaki: RANKS[best].t });
       window.open(u, "_blank", "noopener");
     };
     $("again").onclick = e => { e.currentTarget.blur(); if (state === "end" && words.length) { audio(); startGame(); } };
