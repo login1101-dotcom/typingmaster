@@ -580,7 +580,9 @@
     const img = n => `<img src="/te${n}.svg?v=2" alt="" width="${n === 5 ? 26 : 21}" height="24">`;
     const YUBI = { syokyu: [img(1), img(1)], syokyu2: [img(2), img(2)], cyukyu1: [img(4), img(3)], jyokyu1: [img(5), img(5)] };   // 文の左右に、左手・右手で使う指のマーク（右手は裏返して出す）
     const te = (id, c) => YUBI[id] ? `<span class="te ${c}" aria-hidden="true">${YUBI[id][c === "teL" ? 0 : 1]}</span>` : "";
-    const btn = ([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="cnt cntL" aria-hidden="true"><b>${(recs[id] || []).length}</b>回</span>${te(id, "teL")}${name}${te(id, "teR")}<span class="cnt"><b>${(recs[id] || []).length}</b>回</span></button>`;
+    // 使う指のボタンの並び：ロゴ → 初級1 → 左手 → 文 → 右手
+    const body = (id, name) => { if (!YUBI[id]) return name; const p = name.indexOf(" "); return `<span class="lvn">${name.slice(0, p)}</span><span class="lvt">${te(id, "teL")}${name.slice(p + 1)}${te(id, "teR")}</span>`; };
+    const btn = ([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="cnt cntL" aria-hidden="true"><b>${(recs[id] || []).length}</b>回</span>${body(id, name)}<span class="cnt"><b>${(recs[id] || []).length}</b>回</span></button>`;
     const mine = LEVELS.filter(([id]) => grpOf(id) === grp);
     $("levels").dataset.grp = grp;
     const nm = (LEVELS.find(l => l[0] === level) || ["", ""])[1];

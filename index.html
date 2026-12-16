@@ -373,11 +373,12 @@
   <style>
     /* スタートボタンの左の案内（成長記録の「記録をみる→」と同じ赤）。設定のタブでは出さない */
     #setBtn, #setBtn.on, #setBtn:hover { color: #e11d48 !important; }   /* 設定のタブは赤い文字（案内の文字と同じ赤） */
-    /* 使う指のボタン：右はしに初心者マーク・新幹線・ロケット、文の左右に左手・右手のマーク */
-    .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"], [data-lv="cyukyu1"], [data-lv="jyokyu1"]) { position: relative; }
-    .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"], [data-lv="cyukyu1"], [data-lv="jyokyu1"])::before { content: "🔰"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 20px; line-height: 1; }
-    .levels button[data-lv="cyukyu1"]::before { content: ""; width: 34px; height: 22px; background: url("/kodama.svg") center / contain no-repeat; }   /* こだま（0系） */
+    /* 使う指のボタン：ロゴ → 初級1 → 左手 → 文 → 右手。ロゴと名前は左はしで縦にそろえる */
+    .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"], [data-lv="cyukyu1"], [data-lv="jyokyu1"]) { justify-content: flex-start !important; gap: 5px; padding: 0 6px; }
+    .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"], [data-lv="cyukyu1"], [data-lv="jyokyu1"])::before { content: "🔰"; flex: 0 0 28px; width: 28px; text-align: center; font-size: 20px; line-height: 1; }
+    .levels button[data-lv="cyukyu1"]::before { content: ""; height: 20px; background: url("/kodama.svg") center / contain no-repeat; }   /* こだま（0系） */
     .levels button[data-lv="jyokyu1"]::before { content: "🚀"; }
+    .levels .lvt { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; }
     /* 使う単語のボタン：左はしに国旗・プログラム・記号のマーク（国旗の絵文字はWindowsで文字になるので絵を使う） */
     #levels[data-grp="tango"] button { position: relative; }
     #levels[data-grp="tango"] button::before { content: ""; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 33px; height: 22px; background: center / contain no-repeat; }
@@ -586,7 +587,7 @@
 
   <script src="keyboard.js?v=43"></script>
   <script src="romaji.js?v=3"></script>
-  <script src="game.js?v=73"></script>
+  <script src="game.js?v=74"></script>
   <script src="start.js"></script>
 <script>
 // 「重要性」の文：押すと、箱とキーボードを隠して題名のすぐ下から読める。もう一度押すか「TOPに戻る」で元にもどる
