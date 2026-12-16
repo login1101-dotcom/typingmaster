@@ -568,7 +568,7 @@
     showSettings(false);                  // 設定タブから、練習のタブにもどる
     grp = b.dataset.grp;
     // タブを開いただけでは、選んでいる練習は変えない（練習のボタンを押したときだけ変わる）
-    renderLevels();
+    renderLevels(); applyBg();
   });
   function renderLevels() {
     try { localStorage.setItem("neoLastLevel", level); localStorage.setItem("neoTop_" + grpOf(level), level); } catch (e) {}
@@ -633,6 +633,7 @@
   // 指ごとのキーの色（結果画面では、まちがえたキーの色を見やすくするため消す）
   function applyBg() {
     document.querySelectorAll("#keyboardBox .key").forEach(k => k.classList.remove("guide-index", "guide-middle", "guide-ring", "guide-pinky", "guide-thumb"));
+    if (state !== "play" && !settingsOpen && grpOf(level) !== grp) return;   // 選んだ練習がもう一方のタブにあるときは、色を出さない
     if (bgOn && state !== "end" && typeof applyLevelGuide === "function") applyLevelGuide(TANGO.includes(level) ? "jyokyu1" : level);   // 使う単語の練習は、上級と同じ色（すべての指）
   }
 
@@ -658,7 +659,7 @@
 
   window.addEventListener("DOMContentLoaded", async () => {
     renderToggles();
-    $("setBtn").onclick = e => { e.currentTarget.blur(); if (state === "play") return; if (state === "end") backToStart(); showSettings(true); };
+    $("setBtn").onclick = e => { e.currentTarget.blur(); if (state === "play") return; if (state === "end") backToStart(); showSettings(true); applyBg(); };
     if (localStorage.getItem("neoSetOpen") === "1") showSettings(true);   // 設定タブを開いたまま移ったら、開いたままにする
     $("tglSound").onclick = e => { soundOn = !soundOn; localStorage.setItem("scoutGameSound", soundOn ? "1" : "0"); renderToggles(); e.currentTarget.blur(); };
     $("tglGuide").onclick = e => {
