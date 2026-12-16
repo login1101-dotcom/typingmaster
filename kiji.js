@@ -14,15 +14,19 @@
 
   var list = {};
   document.querySelectorAll(".kiji").forEach(function (d, i) {
-    var id = (d.dataset.src || "/article0").slice(1), box = document.createElement("span");
-    box.className = "kno"; box.innerHTML = "<b>#" + (i + 1) + "</b>";
-    d.querySelector("summary").prepend(box); list[id] = box;
+    var id = (d.dataset.src || "/article0").slice(1), b = document.createElement("span");
+    b.className = "kno"; b.textContent = "#" + (i + 1);
+    d.querySelector("summary").prepend(b); list[id] = d;
     d.addEventListener("toggle", function () { if (d.open) read(id, function () { return d.open; }); });
   });
-  fetch(API).then(function (r) { return r.json(); }).then(function (j) {
-    (j.rank || []).forEach(function (id, i) {
-      if (!list[id]) return;
-      var b = document.createElement("i"); b.textContent = "人気！No." + (i + 1); list[id].append(b);
+  function show(rank) {
+    rank.slice(0, 5).forEach(function (id, i) {
+      var d = list[id]; if (!d) return;
+      var b = document.createElement("span"); b.className = "ninki"; b.innerHTML = "<small>人気！</small>No." + (i + 1);
+      d.classList.add(i < 3 ? "n3" : "n5"); d.querySelector(".kno").after(b);
     });
-  }).catch(function () {});
+  }
+  // /home?mihon … 人数がたまる前に、見た目だけ確かめるための見本の順位
+  if (/[?&]mihon/.test(location.search)) return show(["article11", "article7", "article0", "article3", "article12"]);
+  fetch(API).then(function (r) { return r.json(); }).then(function (j) { show(j.rank || []); }).catch(function () {});
 })();
