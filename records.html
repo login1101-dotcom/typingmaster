@@ -156,7 +156,7 @@
     #viewData .cmp { margin-top:2px; line-height:1.4; }
     #kbCard { position:relative; padding-bottom:9px; padding-top:1px; }   /* キーボードの下10（余白9＋線1） */   /* 色の目安の上下を同じ10に（外の枠2＋余白6＋線1＋1） */   /* 「記録を連続で見返す」を上へ寄せる */
     #viewer .pager.total > :not(#totalBtn):not(#now) { display:none; }
-    #viewer .pager.total #now { flex:1; width:auto; text-align:center; padding-right:128px; }   /* 左のボタンの分をあけて、まん中に */
+    #viewer .pager.total #now { flex:1; width:auto; text-align:center; padding-right:90px; }   /* 左のボタンの分をあけて、まん中に */
     /* ◀ 12回目 ▶：せまくして右はしへ。はばは全部の回数のけた数で決める（押しても◀ ▶が動かないように） */
     #viewer .pager #prev, #viewer .pager #next { flex:none; width:26px; min-width:0; padding:0; font-size:15px; }
     #viewer .pager #prev { margin-left:auto; }
@@ -167,7 +167,7 @@
     /* 日時は、上の「◀ ○回目 ▶ を表示」と同じはば・同じ位置に */
     #viewer .info { grid-template-columns:repeat(3, auto) calc(147px + var(--keta, 2) * 13.5px); justify-content:space-between; }
     /* 速さ・正確さ・まちがいは「1回目から」の左はしから「◀」の手前まで */
-    #viewer .info span:first-child:not(:last-child) { margin-left:132px; }
+    #viewer .info span:first-child:not(:last-child) { margin-left:94px; }
     #viewer .info span:not(:last-child) i.val { width:auto !important; margin-left:3px; }
     #viewer .info span:not(:last-child) i.val b { width:auto; min-width:2ch; font-size:19px; }   /* 2けたまでは動かない。3けたのときだけ広がる */
     #viewer .info span:last-child:not(:first-child) { padding-right:4px; }
@@ -175,7 +175,7 @@
     #viewer .info i.dt > i { font-style:normal; }
     #viewer .info i.dt > i:first-child > .d2:first-child { width:auto; }
     /* 通算｜個別：両方の名前を並べて、今見ているほうを青く */
-    .pager #totalBtn { flex:none; width:120px; padding:0; display:inline-flex; overflow:hidden; background:#fff; }
+    .pager #totalBtn { flex:none; width:82px; padding:0; display:inline-flex; overflow:hidden; background:#fff; }
     #totalBtn span { flex:1; align-self:stretch; display:flex; align-items:center; justify-content:center; color:#334155; }
     #totalBtn span + span { border-left:2px solid #111; }
     #totalBtn:not(.one) span:first-child, #totalBtn.one span:last-child { background:#2563eb; color:#fff; }
