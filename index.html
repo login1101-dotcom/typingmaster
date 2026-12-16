@@ -451,7 +451,7 @@
         <summary onclick="setTimeout(()=>this.blur(),0)">ブラインドタッチの重要性とその習得がもたらす効果</summary>
 
       <section>
-        <details class="sub" data-first open><summary onclick="setTimeout(()=>this.blur(),0)"><h3>現代社会におけるブラインドタッチの必要性</h3></summary>
+        <details name="fuku" class="sub" data-first open><summary onclick="setTimeout(()=>this.blur(),0)"><h3>現代社会におけるブラインドタッチの必要性</h3></summary>
         <p>
           現代のデジタル社会において、パソコンやスマートフォンを使った作業は日常生活に欠かせないものとなっています。<br>
           特に、仕事や学業においてキーボードを使った文字入力は避けて通れないスキルです。<br>
@@ -464,7 +464,7 @@
         </p>
         </details>
 
-        <details class="sub"><summary onclick="setTimeout(()=>this.blur(),0)"><h3>習得することで得られる3つの大きなメリット</h3></summary>
+        <details name="fuku" class="sub"><summary onclick="setTimeout(()=>this.blur(),0)"><h3>習得することで得られる3つの大きなメリット</h3></summary>
         <p>
           <strong>1. 作業速度の圧倒的な向上</strong><br>
           キーボードを探す動作がなくなるため、思考のスピードをそのまま文字に変換できるようになります。平均的な入力速度は、習得前と比べて2倍から3倍に向上すると言われています。
@@ -479,7 +479,7 @@
         </p>
         </details>
 
-        <details class="sub"><summary onclick="setTimeout(()=>this.blur(),0)"><h3>当サイト「タイピングマスター」が目指すもの</h3></summary>
+        <details name="fuku" class="sub"><summary onclick="setTimeout(()=>this.blur(),0)"><h3>当サイト「タイピングマスター」が目指すもの</h3></summary>
         <p>
           「タイピングを学びたいけれど、何から始めればいいか分からない」「一度挫折してしまった」という方のために、本サイトは設計されました。<br>
           初心者の方でも無理なくステップアップできるよう、指一本ずつの練習からスタートし、最終的には全てのキーを流れるように打てるようになるまでをサポートします。
@@ -544,8 +544,20 @@
     wrap.classList.toggle("reading", on);
     (on ? tabs : card).removeAttribute("data-adtop"); (on ? card : tabs).setAttribute("data-adtop", "");   // 左右の広告の上はしをそろえる目印
     if (!fold.open) fold.querySelectorAll(".sub").forEach(function (d) { d.open = d.hasAttribute("data-first"); });   // 次に開いたときは、1つ目だけ開いた形から
+    fix();
     scrollTo(0, 0);
   });
+  // 3つの副題は1つずつ入れかわる（name="fuku"）。どれを開いても箱の大きさが同じになるように、いちばん長いものに合わせる
+  var sec = fold.querySelector("section"), subs = fold.querySelectorAll(".sub");
+  function fix() {
+    sec.style.minHeight = "";
+    if (!wrap.classList.contains("reading")) return;
+    var was = [].map.call(subs, function (d) { return d.open; }), h = 0;
+    subs.forEach(function (d) { subs.forEach(function (x) { x.open = x === d; }); h = Math.max(h, sec.getBoundingClientRect().height); });
+    subs.forEach(function (d, i) { d.open = was[i]; });
+    sec.style.minHeight = h + "px";
+  }
+  window.addEventListener("resize", fix);
   // 読んでいる間は、キーを押してもゲームを始めない（スペースはふつうに下へ動く）
   window.addEventListener("keydown", function (e) { if (wrap.classList.contains("reading")) e.stopImmediatePropagation(); }, true);
   wrap.querySelectorAll(".backTop").forEach(function (a) { a.onclick = function () { fold.open = false; scrollTo(0, 0); return false; }; });
