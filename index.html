@@ -372,6 +372,7 @@
   </style>
   <style>
     /* スタートボタンの左の案内（成長記録の「記録をみる→」と同じ赤）。設定のタブでは出さない */
+    #setBtn, #setBtn.on, #setBtn:hover { color: #e11d48 !important; }   /* 設定のタブは赤い文字（案内の文字と同じ赤） */
     .setnote .toha { display: inline-block; width: 10em; text-align: right; }   /* 2行の「：」を縦にそろえる */
     .starthint { display: none; position: absolute; right: calc(50% + 127px); bottom: 5px; height: 39px; align-items: center; text-align: right; font-size: 14.5px; font-feature-settings: "palt"; font-weight: 900; color: #e11d48; white-space: nowrap; pointer-events: none; }
     #startPanel:not(.setmode) #levels[data-grp="yubi"] ~ .starthint[data-for="yubi"], #startPanel:not(.setmode) #levels[data-grp="tango"] ~ .starthint[data-for="tango"] { display: flex; }
