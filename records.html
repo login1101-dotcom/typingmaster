@@ -145,6 +145,8 @@
     #viewData .chart svg, #viewData .card.chart svg { width:auto; max-width:100%; height:215px; margin:0 auto; }
     #viewData .cmp { margin-top:2px; line-height:1.4; }
     #kbCard { position:relative; padding-bottom:9px; padding-top:1px; }   /* キーボードの下10（余白9＋線1） */   /* 色の目安の上下を同じ10に（外の枠2＋余白6＋線1＋1） */   /* 「記録を連続で見返す」を上へ寄せる */
+    #viewer .pager.total > :not(#totalBtn):not(#now) { display:none; }
+    #viewer .pager.total #now { flex:1; width:auto; text-align:center; padding-right:128px; }   /* 左のボタンの分をあけて、まん中に */
     /* 通算｜個別：両方の名前を並べて、今見ているほうを青く */
     .pager #totalBtn { flex:none; width:120px; padding:0; display:inline-flex; overflow:hidden; background:#fff; }
     #totalBtn span { flex:1; align-self:stretch; display:flex; align-items:center; justify-content:center; color:#334155; }
@@ -715,9 +717,13 @@
       $("kbCard").style.display = "";
       $("empty").style.display = "none";
       $("play").disabled = !has; $("slider").disabled = !has;
+      // 通算のときは、個別用のボタンと言葉をかくす
+      const sum = !has || mode === "total";
+      document.querySelector("#viewer .pager").classList.toggle("total", sum);
+      document.querySelector(".viewer-title").textContent = sum ? "これまでの全部の回を合わせた結果" : "記録を連続で見返す（キーボードの色がうすくなれば成長しています）";
       if (!has) {
         const lv = LEVELS.find(l => l[0] === level), name = (lv[1] + " " + lv[2]).trim();
-        $("now").innerHTML = `0回目 <small>／ 全0回</small>`;
+        $("now").textContent = "全0回の合計";
         $("slider").max = 1; $("slider").value = 1;
         $("prev").disabled = true; $("next").disabled = true;
         // 名前の長さが変わっても「の記録は、まだありません。」が動かないように、名前は決まった幅の箱に右寄せ
@@ -731,17 +737,17 @@
       if (mode === "total") {   // 通算：このレベルの全部の回を合わせて見る
         const recs = keyRecs();
         idx = Math.min(Math.max(idx, 0), L.length - 1);
-        $("now").innerHTML = `${idx + 1}回目 <small>／ 全${L.length}回</small>`;   // 通算のときも、今の回の表示はそのまま
+        $("now").textContent = `全${L.length}回の合計`;
         $("slider").max = L.length; $("slider").value = idx + 1;
         $("prev").disabled = idx === 0; $("next").disabled = idx === L.length - 1;
         if (recs.length) {
           const A = aggKeys(recs); let req = 0, bad = 0, to = 0;
           Object.values(A).forEach(v => { req += v.req; bad += badOf(v); to += v.timeout; });
-          $("info").innerHTML = `<span style="grid-column:1 / -1">${recs.length}回分の合計　まちがえた割合 <b>${req ? r1(bad / req * 100) : 0}</b>%（${req}キー中 ${bad}）　打てなかった <b>${to}</b>回</span>`;
+          $("info").innerHTML = `<span style="grid-column:1 / -1">${recs.length < L.length ? `（くわしい数は${recs.length}回分）　` : ""}まちがえた割合 <b>${req ? r1(bad / req * 100) : 0}</b>%（${req}キー中 ${bad}）　打てなかった <b>${to}</b>回</span>`;
           setLegend("rate"); paintRate(A);
         } else {
           const sum = {}; L.forEach(r => Object.entries(r.miss || {}).forEach(([k, n]) => sum[k] = (sum[k] || 0) + n));
-          $("info").innerHTML = `<span style="grid-column:1 / -1">${L.length}回分のまちがえた回数の合計（くわしい数は、これから遊んだ分から記録されます）</span>`;
+          $("info").innerHTML = `<span style="grid-column:1 / -1">まちがえた回数の合計（くわしい数は、これから遊んだ分から記録されます）</span>`;
           setLegend("count"); paint(sum);
         }
         renderKeyDetail();
