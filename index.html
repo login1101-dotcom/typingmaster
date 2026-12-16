@@ -373,9 +373,11 @@
   <style>
     /* スタートボタンの左の案内（成長記録の「記録をみる→」と同じ赤）。設定のタブでは出さない */
     #setBtn, #setBtn.on, #setBtn:hover { color: #e11d48 !important; }   /* 設定のタブは赤い文字（案内の文字と同じ赤） */
-    /* 初級のボタン：左はしに初心者マーク、文の左右に左手・右手のマーク */
-    .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"]) { position: relative; }
-    .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"])::before { content: "🔰"; position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: 20px; line-height: 1; }
+    /* 使う指のボタン：左はしに初心者マーク・新幹線・ロケット、文の左右に左手・右手のマーク */
+    .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"], [data-lv="cyukyu1"], [data-lv="jyokyu1"]) { position: relative; }
+    .levels button:is([data-lv="syokyu"], [data-lv="syokyu2"], [data-lv="cyukyu1"], [data-lv="jyokyu1"])::before { content: "🔰"; position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: 20px; line-height: 1; }
+    .levels button[data-lv="cyukyu1"]::before { content: "🚄"; }
+    .levels button[data-lv="jyokyu1"]::before { content: "🚀"; }
     .levels .te { font-size: 20px; line-height: 1; }
     .levels .te img { display: block; }
     .levels .teR { transform: scaleX(-1); }
