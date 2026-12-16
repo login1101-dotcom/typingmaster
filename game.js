@@ -96,17 +96,19 @@
   }
   // 続けて正しく打つほど、ドレミファソラシド…と音が上がっていく（まちがえると「ド」にもどる）
   const SCALE = [0, 2, 4, 5, 7, 9, 11];
-  let combo = 0;
+  let combo = 0;   // 続けて正しく打った数（記録の「最大コンボ」に使う）
+  let pitch = 0;   // 音の高さ。漫画が出たら最初にもどす（コンボの数はもどさない）
   function noteFreq(n) {
     n = Math.min(n, 20);                                   // 3オクターブくらいで止める
     const semi = Math.floor(n / 7) * 12 + SCALE[n % 7];
     return 392 * Math.pow(2, semi / 12);                   // 低いソから始める
   }
   const SND = {
-    key: () => { tone(noteFreq(combo), 0.09, "triangle", 0.09); combo++; },
+    key: () => { tone(noteFreq(pitch), 0.09, "triangle", 0.09); combo++; pitch++; },
     // 言葉を打ち終えたら「ピロリン↑」（今の高さから、さらに上がる）
-    clear: () => { const b = combo; [0, 2, 4].forEach((d, i) => setTimeout(() => tone(noteFreq(b + d) * 2, 0.1, "square", 0.05), i * 55)); },
-    resetCombo: () => { combo = 0; },
+    clear: () => { const b = pitch; [0, 2, 4].forEach((d, i) => setTimeout(() => tone(noteFreq(b + d) * 2, 0.1, "square", 0.05), i * 55)); },
+    resetCombo: () => { combo = 0; pitch = 0; },
+    resetPitch: () => { pitch = 0; },
     miss: () => tone(140, 0.12, "square", 0.08),
     up: (r) => { tone(70, 0.5, "sine", 0.5, 40); noise(0.35, 0.3, 300);
       [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(f * (1 + r * 0.04), 0.18, "square", 0.08), 120 + i * 70)); },
@@ -308,6 +310,7 @@
 
   function showManga(r, down, done) {
     down ? SND.down() : SND.up(r);
+    SND.resetPitch();
     const ms = 500;   // 止まる時間は、いつも0.5秒
     mangaMs += ms;
     if (mangaOn) {

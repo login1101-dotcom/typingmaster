@@ -212,6 +212,7 @@
     .manga.show { display:flex; }
     /* 4つの広告枠に出る漫画 */
     #slotLT, #slotRT, #slotLB, #slotRB { position:relative; overflow:hidden; }
+    #slotLT, #slotRT { min-height:270px; box-sizing:border-box; }   /* 漫画が出る枠。広告が出ていないときも同じ高さにして、漫画を小さくしない */
     .mpanel { position:absolute; inset:0; z-index:5; display:none; background:#fff; pointer-events:none; }
     .mpanel .koma { position:relative; width:760px; background:#fff; border:5px solid #111; border-radius:4px; overflow:hidden; animation: komaIn .18s ease-out; }
     .mpanel .lines { position:absolute; inset:-40%; background: repeating-conic-gradient(from 0deg at 50% 55%, #111 0deg 1.2deg, transparent 1.2deg 7deg); opacity:.85; }
@@ -587,7 +588,7 @@
 
   <script src="keyboard.js?v=43"></script>
   <script src="romaji.js?v=3"></script>
-  <script src="game.js?v=76"></script>
+  <script src="game.js?v=77"></script>
   <script src="start.js"></script>
 <script>
 // 「重要性」の文：押すと、箱とキーボードを隠して題名のすぐ下から読める。もう一度押すか「TOPに戻る」で元にもどる
