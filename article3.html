@@ -45,6 +45,48 @@
     .ads4-layout .ads4-center { flex: 0 1 auto; min-width: 0; }
     @media (max-width: 1100px) { .ads4-layout .side-ad { display: none; } }
   </style>
+<style>
+    /* キーボードの絵と覚え方の箱（home.html の #1 の記事と同じ） */
+    .keys { font-family: Menlo, Consolas, monospace; font-weight: bold; font-size: 1.15rem; letter-spacing: 1px; color: #00796b; }
+    .mkb { width: fit-content; margin: 12px auto; padding: 10px; border: 2px solid #ccc; border-radius: 12px; background: #fff; color: #222; }
+    .mkb-row { display: flex; justify-content: center; margin: 1px 0; }
+    .mkb-row span { position: relative; flex: none; box-sizing: border-box; width: 40px; height: 40px; margin: 2px; border-radius: 6px; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-size: 18px; line-height: 1; background: #fff; box-shadow: inset 0 0 0 1px #ccc; }
+    .mkb-row span.on { font-weight: bold; }
+    .mkb-row span.on.L { background: #e3f2fd; box-shadow: inset 0 0 0 2px #1976d2; }
+    .mkb-row span.on.R { background: #fce4ec; box-shadow: inset 0 0 0 2px #d81b60; }
+    .mkb-row span.on.waku { background: #fff; }   /* 枠だけ色つき（指を置かないキー） */
+    .mkb-row .ring { box-sizing: border-box; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: 2px solid #555; border-radius: 50%; font-weight: inherit; }
+    /* 赤いギザギザの線：class="ln" のキーの右どなり */
+    .mkb-row .ln::after { content: ""; position: absolute; z-index: 1; top: -5px; right: -4.5px; width: 5px; height: calc(100% + 5px); background: red; }
+    .mkb-row .ln::before { content: ""; position: absolute; z-index: 1; bottom: -5px; left: calc(100% - .5px); height: 5px; background: red; }
+    .mkb-row:nth-child(1) .ln::before { width: 29px; }
+    .mkb-row:nth-child(2) .ln::before { width: 15px; }
+    .mkb-row:nth-child(3) .ln::before { width: 27px; }
+    @media (max-width: 720px) { .mkb { zoom: .5; } }
+    .hook { display: flex; align-items: center; gap: 14px; background: #f5fbfa; border: 1px solid #b2dfdb; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+    .hook-side { flex: 0 0 auto; background: #00796b; color: #fff; font-weight: bold; border-radius: 6px; padding: 4px 10px; }
+    .hook-word { font-size: 1.15rem; font-weight: bold; }
+    .hook small { color: #666; }
+    .kw-flag { margin-left: auto; flex: 0 0 auto; }
+    .hook-img { max-width: 100%; height: auto; border-radius: 10px; }
+    .lr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+    .lr-head { text-align: center; font-weight: bold; color: #fff; border-radius: 8px; padding: 4px; margin-bottom: 6px; }
+    .lr-L .lr-head { background: #1976d2; } .lr-R .lr-head { background: #d81b60; }
+    .lr .hook { flex-wrap: nowrap; align-items: center; margin: 6px 0; }
+    .lr-L .hook { background: #f3f8fd; border-color: #bbdefb; } .lr-R .hook { background: #fdf4f7; border-color: #f8bbd0; }
+    .hook-side.L { background: #1976d2; } .hook-side.R { background: #d81b60; }
+    .lr .kw-flag { margin-left: auto; width: 72px; height: 36px; }
+    @media (max-width: 560px) { .lr { grid-template-columns: 1fr; } }
+    .lr { grid-auto-flow: row dense; align-items: stretch; row-gap: 0; }
+    .lr-col { display: contents; }
+    .lr-L > * { grid-column: 1; } .lr-R > * { grid-column: 2; }
+    .lr .hook { box-sizing: border-box; }
+    @media (max-width: 560px) { .lr-col { display: block; } .lr-L > *, .lr-R > * { grid-column: auto; } }
+    .lr .hook-img { width: 100%; height: auto; object-fit: cover; object-position: top; display: block; }
+    .lr p.center { margin: 8px 0; }
+    .big { font-size: 1.25rem; }
+    .center { text-align: center; }
+  </style>
 </head>
 
 <body>
@@ -93,31 +135,38 @@
       日本語のほとんどの文字は、<strong>あ・い・う・え・お</strong> の母音を含みます。
       そのため、以下のキーが自然に打てるとタイピングは大幅に安定します：
     </p>
-    <ul>
-      <li>A（左手小指）。</li>
-      <li>I（左手中指）。</li>
-      <li>U（左手人差指）。</li>
-      <li>E（左手中指）。</li>
-      <li>O（右手薬指）。</li>
-    </ul>
+    <div class="mkb"><div class="mkb-row"><span style="width:60px">1 !</span><span>2 "</span><span>3 #</span><span class="ln">4 $</span><span>5 %</span><span class="ln">6 &amp;</span><span>7 '</span><span>8 (</span><span>) 9</span><span>0</span><span>- =</span><span>^</span><span>¥ \ |</span><span>✕</span></div><div class="mkb-row"><span>Tab</span><span>Q</span><span>W</span><span class="on L">E</span><span class="ln">R</span><span>T</span><span class="ln">Y</span><span class="on R">U</span><span class="on R">I</span><span class="on R">O</span><span>P</span><span>@</span><span>[</span><span style="width:60px">Enter</span></div><div class="mkb-row"><span style="width:50px">Ctrl</span><span class="on L">A</span><span>S</span><span>D</span><span class="ln"><b class="ring">F</b></span><span>G</span><span class="ln">H</span><span><b class="ring">J</b></span><span>K</span><span>L</span><span>; +</span><span>: *</span><span>]</span><span style="width:50px">Enter</span></div><div class="mkb-row"><span style="width:73px">Shift</span><span>Z</span><span>X</span><span>C</span><span class="ln">V</span><span>B</span><span class="ln">N</span><span>M</span><span>, &lt;</span><span>. &gt;</span><span>/ ?</span><span>_</span><span style="width:73px">Shift</span></div><div class="mkb-row"><span style="font-size:16px">Caps</span><span>Opt</span><span style="width:50px">Cmd</span><span style="width:50px">英数</span><span style="width:160px">Space</span><span style="width:50px">かな</span><span style="width:50px">Cmd</span><span>FN</span></div></div>
+    <p class="center">青は左手担当、赤は右手担当です！</p>
+    <div class="lr"><div class="lr-col lr-L"><div class="lr-head">左手</div><div class="hook"><div class="hook-side L">A</div><div><span class="hook-word">小指（ホームポジション）</span></div></div><div class="hook"><div class="hook-side L">E</div><div><span class="hook-word">中指を、ひとつ上へ</span></div></div></div><div class="lr-col lr-R"><div class="lr-head">右手</div><div class="hook"><div class="hook-side R">U</div><div><span class="hook-word">人差指を、ひとつ上へ</span></div></div><div class="hook"><div class="hook-side R">I</div><div><span class="hook-word">中指を、ひとつ上へ</span></div></div><div class="hook"><div class="hook-side R">O</div><div><span class="hook-word">薬指を、ひとつ上へ</span></div></div></div></div>
+    <p>
+      <strong>U・I・O は、となりどうしに並んでいます。</strong><br>
+      右手の人差指・中指・薬指を J・K・L に置いて、そのままひとつ上へのばすだけです！
+    </p>
 
     <p>母音キーをホームポジションから正確に戻れるよう、重点的に練習しましょう。</p>
 
     <h2>句読点や記号も素早く</h2>
+    <div class="mkb"><div class="mkb-row"><span style="width:60px">1 !</span><span>2 "</span><span>3 #</span><span class="ln">4 $</span><span>5 %</span><span class="ln">6 &amp;</span><span>7 '</span><span>8 (</span><span>) 9</span><span>0</span><span class="on R">- =</span><span>^</span><span>¥ \ |</span><span>✕</span></div><div class="mkb-row"><span>Tab</span><span>Q</span><span>W</span><span>E</span><span class="ln">R</span><span>T</span><span class="ln">Y</span><span>U</span><span>I</span><span>O</span><span>P</span><span>@</span><span>[</span><span style="width:60px">Enter</span></div><div class="mkb-row"><span style="width:50px">Ctrl</span><span>A</span><span>S</span><span>D</span><span class="ln"><b class="ring">F</b></span><span>G</span><span class="ln">H</span><span><b class="ring">J</b></span><span>K</span><span>L</span><span>; +</span><span>: *</span><span>]</span><span style="width:50px">Enter</span></div><div class="mkb-row"><span style="width:73px">Shift</span><span>Z</span><span>X</span><span>C</span><span class="ln">V</span><span>B</span><span class="ln">N</span><span>M</span><span class="on R">, &lt;</span><span class="on R">. &gt;</span><span class="on R">/ ?</span><span>_</span><span style="width:73px">Shift</span></div><div class="mkb-row"><span style="font-size:16px">Caps</span><span>Opt</span><span style="width:50px">Cmd</span><span style="width:50px">英数</span><span style="width:160px">Space</span><span style="width:50px">かな</span><span style="width:50px">Cmd</span><span>FN</span></div></div>
+    <p class="center">ぜんぶ右手の担当です！</p>
     <ul>
-      <li>「、」（カンマ）→ 右手中指。</li>
-      <li>「。」（ピリオド）→ 右手薬指。</li>
-      <li>「-」や「/」 → 右手周辺の指を活用。</li>
+      <li>「、」→「,」のキー。右手中指を、ひとつ下へ。</li>
+      <li>「。」→「.」のキー。右手薬指を、ひとつ下へ。</li>
+      <li>「・」→「/」のキー。右手小指を、ひとつ下へ。</li>
+      <li>「ー」（のばす棒）→「-」のキー。右手小指を、いちばん上の段へ。</li>
     </ul>
 
     <p>文章作成では、句読点を迷わずに打てることが非常に重要です。</p>
 
     <h2>よく使うショートカット</h2>
+    <div class="mkb"><div class="mkb-row"><span style="width:60px">1 !</span><span>2 "</span><span>3 #</span><span class="ln">4 $</span><span>5 %</span><span class="ln">6 &amp;</span><span>7 '</span><span>8 (</span><span>) 9</span><span>0</span><span>- =</span><span>^</span><span>¥ \ |</span><span>✕</span></div><div class="mkb-row"><span>Tab</span><span>Q</span><span>W</span><span>E</span><span class="ln">R</span><span>T</span><span class="ln">Y</span><span>U</span><span>I</span><span>O</span><span>P</span><span>@</span><span>[</span><span style="width:60px">Enter</span></div><div class="mkb-row"><span class="on L" style="width:50px">Ctrl</span><span>A</span><span>S</span><span>D</span><span class="ln"><b class="ring">F</b></span><span>G</span><span class="ln">H</span><span><b class="ring">J</b></span><span>K</span><span>L</span><span>; +</span><span>: *</span><span>]</span><span style="width:50px">Enter</span></div><div class="mkb-row"><span style="width:73px">Shift</span><span class="on L">Z</span><span>X</span><span class="on L">C</span><span class="on L ln">V</span><span>B</span><span class="ln">N</span><span>M</span><span>, &lt;</span><span>. &gt;</span><span>/ ?</span><span>_</span><span style="width:73px">Shift</span></div><div class="mkb-row"><span style="font-size:16px">Caps</span><span>Opt</span><span style="width:50px">Cmd</span><span style="width:50px">英数</span><span style="width:160px">Space</span><span style="width:50px">かな</span><span style="width:50px">Cmd</span><span>FN</span></div></div>
+    <p class="center">Z・C・V は、左下に集まっています！</p>
     <ul>
       <li>Ctrl + C（コピー）。</li>
       <li>Ctrl + V（ペースト）。</li>
       <li>Ctrl + Z（元に戻す）。</li>
     </ul>
+    <p>※絵はMacのキーボードです。Windowsの Ctrl は、ふつう左下のはしにあります。<br>
+      Macでは、Ctrl のかわりに Cmd（コマンド）を使います。</p>
     <p>タイピングと合わせて使うことで作業効率が飛躍的に向上します。</p>
 
     <p>
@@ -143,7 +192,7 @@
       </div>
   </div></div>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=22"></script>
+<script src="newbadge.js?v=23"></script>
 <script src="adclick.js?v=1"></script>
 <script src="kiji.js?v=6"></script>
 </body>
