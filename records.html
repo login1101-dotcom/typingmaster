@@ -145,7 +145,7 @@
     #viewData .chart svg, #viewData .card.chart svg { width:auto; max-width:100%; height:215px; margin:0 auto; }
     #viewData .cmp { margin-top:2px; line-height:1.4; }
     #kbCard { position:relative; padding-bottom:9px; padding-top:1px; }   /* キーボードの下10（余白9＋線1） */   /* 色の目安の上下を同じ10に（外の枠2＋余白6＋線1＋1） */   /* 「記録を連続で見返す」を上へ寄せる */
-    #totalBtn.on { background:#2563eb; border-color:#2563eb; color:#fff; }
+    .pager #totalBtn { flex:none; width:110px; padding:0; font-size:13.5px; }   /* 名前が変わっても、となりのボタンが動かないように */
     #keyboardBox .key { cursor:pointer; }
     #keyboardBox .key.sel { outline:3px solid #2563eb; outline-offset:1px; }
     .keydetail { position:absolute; z-index:5; display:none; text-align:left; font-size:13px; font-weight:700; color:#334155; line-height:1.6; white-space:nowrap; background:#fff; border:2px solid #1e293b; border-radius:8px; padding:6px 12px; box-shadow:0 4px 14px rgba(0,0,0,.18); }   /* キーを押すと、そのキーの上に小さく出る（下の並びは動かない） */
@@ -337,7 +337,7 @@
     <div id="viewer">
       <div class="viewer-title">記録を連続で見返す（キーボードの色がうすくなれば成長しています）</div>
       <div class="pager">
-        <button type="button" class="play" id="totalBtn">通算を表示</button>
+        <button type="button" class="play" id="totalBtn">個別結果を表示</button>
         <button type="button" id="prev">◀</button>
         <div class="now" id="now"></div>
         <button type="button" id="next">▶</button>
@@ -717,11 +717,11 @@
         $("prev").disabled = true; $("next").disabled = true;
         // 名前の長さが変わっても「の記録は、まだありません。」が動かないように、名前は決まった幅の箱に右寄せ
         $("info").innerHTML = `<span style="grid-column:1 / -1"><i class="emname">「${name}」</i>の記録は、まだありません。</span>`;
-        paint({}); setLegend("count"); $("totalBtn").classList.remove("on"); renderKeyDetail();
+        paint({}); setLegend("count"); $("totalBtn").textContent = "個別結果を表示"; renderKeyDetail();
         if (view === "data") renderData();
         return;
       }
-      $("totalBtn").classList.toggle("on", mode === "total");
+      $("totalBtn").textContent = mode === "total" ? "個別結果を表示" : "通算を表示";   // 押すと次に出るほうの名前
       if (view === "data") renderData();
       if (mode === "total") {   // 通算：このレベルの全部の回を合わせて見る
         const recs = keyRecs();
@@ -858,7 +858,7 @@
       </div>
   </div></div>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=9"></script>
+<script src="newbadge.js?v=10"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>
