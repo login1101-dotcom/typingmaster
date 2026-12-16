@@ -445,7 +445,7 @@
         <summary onclick="setTimeout(()=>this.blur(),0)">ブラインドタッチの重要性とその習得がもたらす効果</summary>
 
       <section>
-        <h3>現代社会におけるブラインドタッチの必要性</h3>
+        <details class="sub" data-first open><summary onclick="setTimeout(()=>this.blur(),0)"><h3>現代社会におけるブラインドタッチの必要性</h3></summary>
         <p>
           現代のデジタル社会において、パソコンやスマートフォンを使った作業は日常生活に欠かせないものとなっています。<br>
           特に、仕事や学業においてキーボードを使った文字入力は避けて通れないスキルです。<br>
@@ -456,6 +456,7 @@
           指の位置感覚だけで正確にキーを打つことができるため、画面を見ながら作業を進めることができます。<br>
           この技術を習得することで、作業効率が飛躍的に向上し、様々な場面で大きなメリットを得ることができます。
         </p>
+        </details>
 
         <details class="sub"><summary onclick="setTimeout(()=>this.blur(),0)"><h3>習得することで得られる3つの大きなメリット</h3></summary>
         <p>
@@ -536,7 +537,7 @@
     var on = fold.open && !(window.neoPlaying && window.neoPlaying());
     wrap.classList.toggle("reading", on);
     (on ? tabs : card).removeAttribute("data-adtop"); (on ? card : tabs).setAttribute("data-adtop", "");   // 左右の広告の上はしをそろえる目印
-    if (!fold.open) fold.querySelectorAll(".sub").forEach(function (d) { d.open = false; });   // 次に開いたときも、中の2つは閉じた形から
+    if (!fold.open) fold.querySelectorAll(".sub").forEach(function (d) { d.open = d.hasAttribute("data-first"); });   // 次に開いたときは、1つ目だけ開いた形から
     scrollTo(0, 0);
   });
   // 読んでいる間は、キーを押してもゲームを始めない（スペースはふつうに下へ動く）
