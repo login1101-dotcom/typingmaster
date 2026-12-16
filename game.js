@@ -577,7 +577,9 @@
     const ROW = { syokyu: 0, syokyu2: 0, cyukyu1: 1, jyokyu1: 2, nihongo: 0, bunsho: 0, eitango: 1, eibun: 1, programming: 2, kigou: 2 };
     // 成長記録（案B）と同じ：ボタンの中に挑戦した回数
     let recs = {}; try { recs = JSON.parse(localStorage.getItem("neoRecords") || "{}"); } catch (e) {}
-    const btn = ([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="cnt cntL" aria-hidden="true"><b>${(recs[id] || []).length}</b>回</span>${name}<span class="cnt"><b>${(recs[id] || []).length}</b>回</span></button>`;
+    const YUBI = { syokyu: "☝️", syokyu2: "✌️" };   // 初級だけ、文の左右に左手・右手のマーク
+    const te = (id, c) => YUBI[id] ? `<span class="te ${c}" aria-hidden="true">${YUBI[id]}</span>` : "";
+    const btn = ([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="cnt cntL" aria-hidden="true"><b>${(recs[id] || []).length}</b>回</span>${te(id, "teL")}${name}${te(id, "teR")}<span class="cnt"><b>${(recs[id] || []).length}</b>回</span></button>`;
     const mine = LEVELS.filter(([id]) => grpOf(id) === grp);
     $("levels").dataset.grp = grp;
     const nm = (LEVELS.find(l => l[0] === level) || ["", ""])[1];
