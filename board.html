@@ -69,11 +69,8 @@
     /* 一覧 */
     .bhead { display: flex; align-items: flex-end; justify-content: space-between; margin: 0 0 5px; }   /* チャットの箱までの余白は、左も右も5 */
     .content-card .bhead h2 { font-size: 18px; margin: 0 !important; color: #111; box-sizing: border-box; height: 24px; line-height: 19px; padding: 0 0 2px !important; }
-    .filters button { box-sizing: border-box; height: 24px; line-height: 1; }
+    .bhead [hidden] { display: none; }
     [data-henji] { margin: 0 auto 0 14px; font-size: 13px; font-weight: 700; line-height: 24px; }
-    .filters { display: flex; gap: 6px; }
-    .filters button { font: inherit; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 14px; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; }
-    .filters button.on { background: #1e293b; border-color: #1e293b; color: #fff; }
     /* チャット：左が管理人、右がお客さん */
     .chat { border: 1px solid #cbd5e1; border-radius: 10px; background: #eef4fb; padding: 16px 14px 6px; height: 300px; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; }
     .ln { display: flex; gap: 8px; margin-bottom: 14px; align-items: flex-start; }
@@ -85,21 +82,15 @@
     .meta b { color: #334155; font-size: 13px; }
     .bub { white-space: pre-wrap; word-break: break-word; font-size: 15px; line-height: 1.7; color: #1e293b; background: #fff; border: 1px solid #d5dde8; border-radius: 4px 16px 16px 16px; padding: 8px 14px; text-align: left; }
     .ln.me .bub { background: #c9f2c7; border-color: #a9dfa6; border-radius: 16px 4px 16px 16px; }
-    .tag { font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 10px; border: 1px solid; white-space: nowrap; }
-    .tag.s0 { color: #475569; border-color: #cbd5e1; background: #f8fafc; }
-    .tag.s1 { color: #b45309; border-color: #fcd34d; background: #fffbeb; }
-    .tag.s2 { color: #15803d; border-color: #86efac; background: #f0fdf4; }
-    .tag.s3 { color: #64748b; border-color: #e2e8f0; background: #f1f5f9; }
     .empty { text-align: center; color: #64748b; padding: 20px 0; }
 
-    /* 管理人 */
-    .adminbar { border: 1px solid #fca5a5; border-radius: 10px; padding: 10px 14px; background: #fff7f7; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
-    .adminbar[hidden], #apost[hidden] { display: none; }
-    .adminbar input, .adminbar textarea { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
-    .adminbar textarea { width: 100%; height: 60px; }
-    .atools { margin: -6px 0 18px; padding: 8px; border: 1px dashed #94a3b8; border-radius: 8px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
-    .atools .r { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .atools textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; height: 54px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    /* 管理人（パスワードで入ったとき） */
+    .adminbar { border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; background: #fff; margin-bottom: 8px; font-size: 14px; }
+    .adminbar[hidden], .bform [hidden] { display: none !important; }
+    .adminbar input { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    .bform .who { font-size: 15px; color: #2563eb; white-space: nowrap; }
+    .lk { font: inherit; font-size: 12px; font-weight: 700; color: #2563eb; background: none; border: 0; padding: 0 2px; cursor: pointer; text-decoration: underline; white-space: nowrap; }
+    .lk.del { color: #dc2626; }
   </style>
 </head>
 
@@ -137,21 +128,19 @@
           <span id="visit-counter" class="bcounter">訪問数：--</span>
           <div class="adminbar" id="adminBar" hidden>
             <div><b>管理人モード</b>　<input type="password" id="apass" placeholder="管理パスワード" autocomplete="current-password"> <button class="bb sub" id="alogin">入る</button> <span class="msg" id="amsg"></span></div>
-            <div id="apost" hidden>
-              <textarea id="abody" placeholder="管理人として書き込む（お知らせなど）"></textarea>
-              <button class="bb sub" id="apostBtn">管理人として書き込む</button>
-            </div>
           </div>
 
           <div class="bhead">
             <h2>みんなのチャット</h2><span data-henji></span>
-            <div class="filters" id="filters"></div>
           </div>
           <div class="chat" id="list"><p class="empty">読みこみ中…</p></div>
 
           <form class="bform" id="bform" autocomplete="off">
             <div class="row">
-              <label for="bname">お名前</label>
+              <b class="who" id="bwho" hidden></b>
+              <button type="button" class="lk" id="bcancel" hidden>返事をやめる</button>
+              <button type="button" class="lk" id="bout" hidden>管理人をやめる</button>
+              <label for="bname" id="bnameL">お名前</label>
               <input type="text" id="bname" maxlength="20" placeholder="なくてもOK（名無しさん）">
               <p class="msg" id="bmsg"></p>
               <span class="count" id="bcount">0 / 500</span>
@@ -200,47 +189,49 @@
   (() => {
     const $ = id => document.getElementById(id);
     const API = "/api/board";
-    let posts = [], statuses = [], filter = "すべて";
+    let posts = [], replyTo = null;   // replyTo＝返事を書いている相手のid
     const isAdminPage = new URLSearchParams(location.search).has("admin");
     let pass = sessionStorage.getItem("boardPass") || "";
     let admin = false;
 
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const day = t => { const d = new Date(t); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`; };
-    const tagClass = s => "s" + Math.max(0, statuses.indexOf(s));
 
     async function load() {
       try {
         const r = await fetch(API, { cache: "no-store" });
         const d = await r.json();
-        posts = d.posts || []; statuses = d.statuses || [];
+        posts = d.posts || [];
         render();
       } catch (e) { $("list").innerHTML = '<p class="empty">読みこめませんでした。時間をおいて開きなおしてください。</p>'; }
     }
 
     function render() {
-      const names = ["すべて", ...statuses.filter(s => s !== "受付")];
-      $("filters").innerHTML = names.map(n => `<button data-f="${n}" class="${n === filter ? "on" : ""}">${n}</button>`).join("");
-      $("filters").querySelectorAll("button").forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
-      const bubble = (me, name, at, text, tag) => `<div class="ln${me ? " me" : ""}">${me ? "" : '<div class="ava" aria-hidden="true">管</div>'}<div class="col"><div class="meta"><b>${esc(name)}</b>${at ? `<span>${day(at)}</span>` : ""}${tag || ""}</div><div class="bub">${esc(text)}</div></div></div>`;
-      const hello = bubble(false, "管理人", 0, "「こんな練習がしたい」「ここが使いにくい」など、なんでも書いてください。\n管理人が読んで「検討中」「対応しました」でお返事します。");
-      const shown = posts.filter(p => filter === "すべて" || p.status === filter).sort((a, b) => a.at - b.at);   // 古い→新しい（いちばん下が最新）
-      $("list").innerHTML = hello + (shown.length ? "" : `<p class="empty">${filter === "すべて" ? "まだメッセージはありません。最初のひとことをどうぞ！" : "この札のメッセージはまだありません。"}</p>`) + shown.map(p => `
+      const bubble = (me, name, at, text, links) => `<div class="ln${me ? " me" : ""}">${me ? "" : '<div class="ava" aria-hidden="true">管</div>'}<div class="col"><div class="meta"><b>${esc(name)}</b>${at ? `<span>${day(at)}</span>` : ""}${links || ""}</div><div class="bub">${esc(text)}</div></div></div>`;
+      const hello = bubble(false, "管理人", 0, "「こんな練習がしたい」「ここが使いにくい」など、なんでも書いてください。\n管理人が読んで、お返事します。");
+      const shown = posts.slice().sort((a, b) => a.at - b.at);   // 古い→新しい（いちばん下が最新）
+      $("list").innerHTML = hello + (shown.length ? "" : `<p class="empty">まだメッセージはありません。最初のひとことをどうぞ！</p>`) + shown.map(p => `
         <div class="post" data-id="${p.id}">
-          ${bubble(!p.admin, p.name, p.at, p.body, p.admin ? "" : `<span class="tag ${tagClass(p.status)}">${esc(p.status)}</span>`)}
-          ${p.reply ? bubble(false, "管理人", p.replyAt, p.reply) : ""}
-          ${admin ? adminTools(p) : ""}
+          ${bubble(!p.admin, p.name, p.at, p.body, admin ? (p.admin ? "" : lk("reply", p.reply ? "返事を直す" : "返事")) + lk("delete", "消す", "del") : "")}
+          ${p.reply ? bubble(false, "管理人", p.replyAt, p.reply, admin ? lk("unreply", "消す", "del") : "") : ""}
         </div>`).join("");
       $("list").scrollTop = $("list").scrollHeight;
       if (admin) bindTools();
     }
 
-    function adminTools(p) {
-      return `<div class="atools">
-        ${p.admin ? "" : `<div class="r">札：${statuses.map(s => `<button class="bb sub" data-act="status" data-s="${s}"${s === p.status ? " disabled" : ""}>${s}</button>`).join("")}</div>
-        <textarea data-reply placeholder="返事（空にして保存すると返事を消します）">${esc(p.reply)}</textarea>`}
-        <div class="r">${p.admin ? "" : '<button class="bb sub" data-act="reply">返事を保存</button>'}<button class="bb del" data-act="delete">この書き込みを消す</button></div>
-      </div>`;
+    const lk = (act, text, cls = "") => `<button type="button" class="lk ${cls}" data-act="${act}">${text}</button>`;
+
+    // 書く欄：お客さん／管理人／管理人の返事 で、名前の所とボタンが変わる
+    function setForm(id) {
+      const p = admin && id ? posts.find(x => x.id === id) : null;
+      replyTo = p ? p.id : null;
+      $("bwho").hidden = $("bout").hidden = !admin; $("bname").hidden = $("bnameL").hidden = admin;
+      $("bwho").textContent = p ? `管理人 → ${p.name} への返事` : "管理人 で書く";
+      $("bcancel").hidden = !p; if (p) $("bout").hidden = true;
+      $("bsend").textContent = p ? "返事する" : "送る";
+      $("bbody").maxLength = admin ? 1000 : 500;
+      $("bbody").placeholder = p ? "返事を書く" : admin ? "お知らせなどを書く（管理人の名前で出ます）" : "メッセージ（例：英語の単語でも練習したいです）";
+      $("bbody").oninput();
     }
 
     async function adminCall(body) {
@@ -249,17 +240,17 @@
       if (!r.ok) { alertMsg(d.error || "失敗しました"); return false; }
       return true;
     }
-    const alertMsg = t => { $("amsg").className = "msg ng"; $("amsg").textContent = t; };
+    const alertMsg = t => { const m = admin ? $("bmsg") : $("amsg"); m.className = "msg ng"; m.textContent = t; };
 
     function bindTools() {
       document.querySelectorAll(".post [data-act]").forEach(b => b.onclick = async () => {
         const el = b.closest(".post"), id = el.dataset.id, act = b.dataset.act;
         if (act === "delete" && !confirm("この書き込みを消します。もとに戻せません。よろしいですか？")) return;
-        const body = { action: act, id };
-        if (act === "status") body.status = b.dataset.s;
-        if (act === "reply") body.reply = el.querySelector("[data-reply]").value;
+        if (act === "reply") { setForm(id); $("bbody").value = (posts.find(x => x.id === id) || {}).reply || ""; $("bbody").oninput(); $("bbody").focus(); $("bmsg").textContent = ""; return; }
+        if (act === "unreply" && !confirm("この返事を消します。もとに戻せません。よろしいですか？")) return;
+        const body = act === "unreply" ? { action: "reply", id, reply: "" } : { action: act, id };
         b.disabled = true;
-        if (await adminCall(body)) await load(); else b.disabled = false;
+        if (await adminCall(body)) { if (replyTo === id) { $("bbody").value = ""; setForm(); } await load(); } else b.disabled = false;
       });
     }
 
@@ -269,26 +260,30 @@
       const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pass, action: "check" }) });
       if (r.ok) {
         admin = true; sessionStorage.setItem("boardPass", pass);
-        $("amsg").className = "msg ok"; $("amsg").textContent = "管理人として入りました";
-        $("apost").hidden = false; render();
-      } else { sessionStorage.removeItem("boardPass"); pass = ""; alertMsg("パスワードがちがいます"); }
+        $("adminBar").hidden = true; document.querySelector("[data-henji]").hidden = true; setForm(); render();
+      } else { sessionStorage.removeItem("boardPass"); pass = ""; $("adminBar").hidden = false; alertMsg("パスワードがちがいます"); }
     }
 
-    if (isAdminPage) {
-      $("adminBar").hidden = false;
-      $("alogin").onclick = tryLogin;
-      $("apass").onkeydown = e => { if (e.key === "Enter") tryLogin(); };
-      $("apostBtn").onclick = async () => {
-        const body = $("abody").value.trim(); if (!body) return;
-        if (await adminCall({ action: "post", body })) { $("abody").value = ""; await load(); }
-      };
-      if (pass) tryLogin();
-    }
+    $("alogin").onclick = tryLogin;
+    $("apass").onkeydown = e => { if (e.key === "Enter") tryLogin(); };
+    $("bcancel").onclick = () => { $("bbody").value = ""; setForm(); };
+    $("bout").onclick = () => { sessionStorage.removeItem("boardPass"); location.href = "/board"; };
+    if (pass) tryLogin();   // 一度入れば、このタブを閉じるまで管理人のまま
+    else if (isAdminPage) { $("adminBar").hidden = false; $("apass").focus(); }
 
-    $("bbody").oninput = () => { $("bcount").textContent = `${$("bbody").value.length} / 500`; };
+    $("bbody").oninput = () => { $("bcount").textContent = `${$("bbody").value.length} / ${$("bbody").maxLength}`; };
     $("bform").onsubmit = async e => {
       e.preventDefault();
       const body = $("bbody").value.trim();
+      if (admin) {   // 管理人で入っている間は、かならず管理人の名前で出る
+        if (!body) return;
+        $("bsend").disabled = true; $("bmsg").textContent = "";
+        if (await adminCall(replyTo ? { action: "reply", id: replyTo, reply: body } : { action: "post", body })) {
+          $("bmsg").className = "msg ok"; $("bmsg").textContent = replyTo ? "返事しました" : "管理人で送りました";
+          $("bbody").value = ""; setForm(); await load();
+        }
+        $("bsend").disabled = false; return;
+      }
       if (body.length < 3) { $("bmsg").className = "msg ng"; $("bmsg").textContent = "3文字以上で書いてください"; return; }
       $("bsend").disabled = true; $("bmsg").textContent = "";
       try {
@@ -297,7 +292,7 @@
         if (r.ok) {
           $("bbody").value = ""; $("bcount").textContent = "0 / 500";
           $("bmsg").className = "msg ok"; $("bmsg").textContent = "送りました。ありがとうございます！";
-          filter = "すべて"; await load();
+          await load();
         } else { $("bmsg").className = "msg ng"; $("bmsg").textContent = d.error || "送れませんでした"; }
       } catch (err) { $("bmsg").className = "msg ng"; $("bmsg").textContent = "送れませんでした。時間をおいてもう一度どうぞ"; }
       $("bsend").disabled = false;
@@ -307,7 +302,7 @@
     function fit() {
       const l = $("list"), card = document.querySelector(".content-card"), atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 4;
       const other = card.getBoundingClientRect().bottom + scrollY - l.offsetHeight;
-      l.style.height = admin ? "520px" : Math.max(180, Math.floor(innerHeight - other - 10)) + "px";   // 管理人のときは、札・返事・保存が一度に見えるように長くする
+      l.style.height = Math.max(180, Math.floor(innerHeight - other - 10)) + "px";
       if (atEnd) l.scrollTop = l.scrollHeight;
     }
     addEventListener("resize", fit);
@@ -321,7 +316,7 @@
   </script>
   <script src="start.js"></script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=12"></script>
+<script src="newbadge.js?v=13"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 
