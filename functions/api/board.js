@@ -8,6 +8,9 @@ const KEY = "posts";
 const STATUS = ["受付", "検討中", "対応しました", "見送り"];
 const NG = ["http", "www.", ".com", ".jp", "死ね", "殺す", "ころす", "しね", "fuck", "porn", "セフレ", "出会い"];
 
+// 管理人になりすます名前（全角・空白・見えない文字を入れても同じとみなす）
+export const niseName = n => /管理人|管理者|運営|admin/i.test(String(n || "").normalize("NFKC").replace(/[\s\p{Cf}\p{P}\p{S}]/gu, ""));
+
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
@@ -65,6 +68,7 @@ export async function onRequestPost({ request, env }) {
   // ---- ふつうの書き込み ----
   if (d.website) return json({ ok: true }); // 機械の書き込み（見えない欄が埋まっている）は黙って捨てる
   const name = clean(d.name, 20) || "名無しさん";
+  if (niseName(name)) return json({ error: "「管理人」などの名前は使えません" }, 400);
   const body = clean(d.body, 500);
   if (body.length < 3) return json({ error: "3文字以上で書いてください" }, 400);
   const low = (name + " " + body).toLowerCase();

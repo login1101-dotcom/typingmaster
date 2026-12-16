@@ -70,6 +70,7 @@
     .bhead { display: flex; align-items: flex-end; justify-content: space-between; margin: 0 0 5px; }   /* チャットの箱までの余白は、左も右も5 */
     .content-card .bhead h2 { font-size: 18px; margin: 0 !important; color: #111; box-sizing: border-box; height: 24px; line-height: 19px; padding: 0 0 2px !important; }
     .filters button { box-sizing: border-box; height: 24px; line-height: 1; }
+    [data-henji] { margin: 0 auto 0 14px; font-size: 13px; font-weight: 700; line-height: 24px; }
     .filters { display: flex; gap: 6px; }
     .filters button { font: inherit; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 14px; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; }
     .filters button.on { background: #1e293b; border-color: #1e293b; color: #fff; }
@@ -143,7 +144,7 @@
           </div>
 
           <div class="bhead">
-            <h2>みんなのチャット</h2>
+            <h2>みんなのチャット</h2><span data-henji></span>
             <div class="filters" id="filters"></div>
           </div>
           <div class="chat" id="list"><p class="empty">読みこみ中…</p></div>
