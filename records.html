@@ -720,10 +720,10 @@
       // 通算のときは、個別用のボタンと言葉をかくす
       const sum = !has || mode === "total";
       document.querySelector("#viewer .pager").classList.toggle("total", sum);
-      document.querySelector(".viewer-title").textContent = sum ? "これまでの全部の回を合わせた結果" : "記録を連続で見返す（キーボードの色がうすくなれば成長しています）";
+      document.querySelector(".viewer-title").textContent = sum ? "これまでの結果の合計" : "記録を連続で見返す（キーボードの色がうすくなれば成長しています）";
       if (!has) {
         const lv = LEVELS.find(l => l[0] === level), name = (lv[1] + " " + lv[2]).trim();
-        $("now").textContent = "全0回の合計";
+        $("now").textContent = "0回分の合計";
         $("slider").max = 1; $("slider").value = 1;
         $("prev").disabled = true; $("next").disabled = true;
         // 名前の長さが変わっても「の記録は、まだありません。」が動かないように、名前は決まった幅の箱に右寄せ
@@ -737,9 +737,7 @@
       if (mode === "total") {   // 通算：このレベルの全部の回を合わせて見る
         const recs = keyRecs();
         idx = Math.min(Math.max(idx, 0), L.length - 1);
-        const part = recs.length && recs.length < L.length;   // 古い回には、キーごとの記録がないものがある
-        $("now").textContent = part ? `${recs.length}回分の合計` : `全${L.length}回の合計`;
-        if (part) document.querySelector(".viewer-title").textContent = `全${L.length}回のうち、キーごとの記録がある新しい${recs.length}回を合わせた結果`;
+        $("now").textContent = `${recs.length || L.length}回分の合計`;
         $("slider").max = L.length; $("slider").value = idx + 1;
         $("prev").disabled = idx === 0; $("next").disabled = idx === L.length - 1;
         if (recs.length) {
