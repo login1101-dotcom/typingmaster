@@ -473,6 +473,7 @@
     $("startPanel").style.display = "none"; $("endPanel").style.display = "none";
     resetSlots();
     showSettings(false);
+    grp = grpOf(level); renderLevels();   // 終わったあとは、遊んだ練習のあるタブにもどる
     clearMissColors();
     state = "play";
     applyBg();
@@ -561,16 +562,12 @@
   const TANGO = ["programming", "eitango", "eibun", "nihongo", "bunsho", "kigou"];
   const grpOf = lv => TANGO.includes(lv) ? "tango" : "yubi";
   let grp = grpOf(level);
-  document.querySelectorAll(".grpBtn[data-grp]").forEach(b => b.onclick = async () => {
+  document.querySelectorAll(".grpBtn[data-grp]").forEach(b => b.onclick = () => {
     b.blur(); if (state === "play") return;
     if (state === "end") backToStart();   // 結果画面から押したら、スタートの箱にもどす
     showSettings(false);                  // 設定タブから、練習のタブにもどる
     grp = b.dataset.grp;
-    if (grpOf(level) !== grp) {   // ちがう組に切りかえたら、その組で前に選んでいたレベル（なければ最初）にする
-      const saved = localStorage.getItem("neoTop_" + grp);
-      level = (LEVELS.some(l => l[0] === saved) && grpOf(saved) === grp) ? saved : LEVELS.find(l => grpOf(l[0]) === grp)[0]; practice = null; history.replaceState(null, "", "?level=" + level);
-      loadSpeed(); renderSpeed(); applyBg(); await loadWords();
-    }
+    // タブを開いただけでは、選んでいる練習は変えない（練習のボタンを押したときだけ変わる）
     renderLevels();
   });
   function renderLevels() {
@@ -583,6 +580,9 @@
     const btn = ([id, name]) => `<button data-lv="${id}" class="${id === level ? "on" : ""}"><span class="cnt cntL" aria-hidden="true"><b>${(recs[id] || []).length}</b>回</span>${name}<span class="cnt"><b>${(recs[id] || []).length}</b>回</span></button>`;
     const mine = LEVELS.filter(([id]) => grpOf(id) === grp);
     $("levels").dataset.grp = grp;
+    $("startPanel").classList.toggle("other", grpOf(level) !== grp);   // 選んだ練習が、もう一方のタブにあるとき
+    const nm = (LEVELS.find(l => l[0] === level) || ["", ""])[1];
+    if ($("nowLv")) $("nowLv").textContent = grpOf(level) === "yubi" ? nm.split(" ")[0] : nm;
     $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => (ROW[id] ?? 0) === r).map(btn).join("")}</div>`).join("");
     $("levels").querySelectorAll("button").forEach(b => b.onclick = async () => {
       level = b.dataset.lv; practice = null; history.replaceState(null, "", "?level=" + level);
