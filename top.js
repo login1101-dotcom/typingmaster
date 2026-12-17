@@ -23,7 +23,7 @@
     const all = load("neoRecords", {}), kyo = new Date().toDateString(), hiOf = r => new Date(r.date).toDateString();
     const msOf = r => r.ms > 0 ? r.ms : r.time > 0 ? r.time * 1000 : 0;
     const kyoLv = Object.keys(KY).map(id => { const t = (all[id] || []).filter(r => hiOf(r) === kyo); return [id, t.length, t.reduce((a, r) => a + msOf(r), 0), t.length ? Math.max(...t.map(r => +new Date(r.date))) : 0]; })
-      .filter(x => x[1] > 0).sort((a, b) => b[3] - a[3]);
+      .filter(x => x[1] > 0);   // 並びは 初級1→初級2→中級→上級→… の順（KYの順）
     const last = load("neoLastPlayed", {}).lv;
     if (!kyoLv.length && KY[last] && (all[last] || []).length) kyoLv.push([last, 0, 0]);
     const ude = load("neoUdemeshi", []), zen = Object.keys(KY).flatMap(id => all[id] || []).concat(ude);
@@ -35,7 +35,7 @@
     const k = $("kyou");
     k.style.fontSize = "";
     // 左：今日（レベルごとの表）　右：通算　下：次の目安まで
-    k.innerHTML = kyoLv.length ? `<span class="kyw"><span class="kyl"><span class="kyh">今日は</span><span class="kyt">${kyoLv.map(([id, n, ms]) => `<span class="kn">${KY[id]}</span><span>で ${n}回</span><span class="kt">${fun(ms)}</span>`).join("")}<span class="ksen"></span><span class="kn">合計</span><span></span><span class="kt"><b>${fun(kyoMs)}</b></span></span><span class="kyh">挑戦しました！</span></span>`
+    k.innerHTML = kyoLv.length ? `<span class="kyw"><span class="kyl"><span class="kyh">今日は</span><span class="kyt">${kyoLv.map(([id, n, ms]) => { const [kyu, ...yubi] = KY[id].split(" "); return `${yubi.length ? `<span class="kn">${kyu}</span><span class="kn">${yubi.join(" ")}</span>` : `<span class="kn" style="grid-column:span 2">${kyu}</span>`}<span>で ${n}回</span><span class="kt">${fun(ms)}</span>`; }).join("")}<span class="ksen"></span><span class="kn">合計</span><span></span><span></span><span class="kt"><b>${fun(kyoMs)}</b></span></span><span class="kyh">挑戦しました！</span></span>`
       + `<span class="kyr"><span class="kyh">通算では</span><span class="kyb"></span><span><span>挑戦時間は</span> <b>${fun(zenMs)}</b><span>になりました！</span></span><span class="kyb"></span><span><span>継続日数は</span> <b>${hibi}日</b><span>になりました！</span></span></span></span><span class="moku">${moku}</span>` : "";
     // 名言と同じ大きさ。たくさんのレベルをやって入りきらないときだけ、少しずつ小さくする
     const mei = k.parentElement;
