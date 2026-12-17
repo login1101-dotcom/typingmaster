@@ -42,6 +42,7 @@
 .pt .mei .kyou .kyr { order:2; }
 .pt .mei .kyou .kyl, .pt .mei .kyou .kyr { display:flex; flex-direction:column; align-items:flex-start; text-align:left; }
 .pt .mei .kyou .kyh { color:#111; }
+.pt .mei .kyou .kyl > .kyh { margin-bottom:.35em; }   /* 「今日はこれだけ挑戦しました！」の下を少しあける */
 .pt .mei .kyou .kyt { display:grid; grid-template-columns:auto auto auto auto;   /* 級／指／回数／時間。級と指はそれぞれ頭をそろえる */ column-gap:14px; padding-left:1em; }
 .pt .mei .kyou .kyt > span { white-space:nowrap; }
 .pt .mei .kyou .kyt .kt { text-align:right; }
