@@ -50,7 +50,8 @@
 .pt .mei .kyou .kyt .ksen { grid-column:1 / -1; border-top:1px solid #94a3b8; margin:2px 0; }
 .pt .mei .kyou .kyb { height:1em; }
 .pt .mei .kyou .kyr { align-self:stretch; }
-.pt .mei .kyou .kysp { flex:1; min-height:.25em; }   /* 「挑戦時間は〜」「継続日数は〜」を、今日の表の高さの中で上下の真ん中に */
+.pt .mei .kyou .kysp { flex:1; min-height:.25em; }
+.pt .mei .kyou .kysp:last-child { flex:2; }   /* 真ん中より少し上（上のすきま1：下のすきま2） */   /* 「挑戦時間は〜」「継続日数は〜」を、今日の表の高さの中で上下の真ん中に */
 .pt .mei .kyou .kyr > span:not(.kyh):not(.kyb) { padding-left:1em; white-space:nowrap; }
 .pt .mei .kyou b { color:#111; }
 .pt .mei .kyou .moku { display:block; margin-top:3px; font-size:1.1em; color:#b45309; }   /* 次の目安（10・30・50時間）まで */
