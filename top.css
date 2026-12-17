@@ -128,7 +128,7 @@
 
 /* 記事 */
 .pk .content-card { box-shadow:none !important; border-radius:0; padding:0 18px 12px !important; }
-.pk .motto { text-align:center; margin:14px 0 2px; }
+.pk .motto { text-align:center; margin:6px 0 4px; }   /* 「知っておきたい〜」の下、題名の上 */
 
 @media (min-width:769px) and (max-width:1399px) { .pt .hd i { width:116px; } }   /* せまい画面で「開く」がはみ出さないように */
 
