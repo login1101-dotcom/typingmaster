@@ -74,6 +74,9 @@
 
 @media (min-width:769px) { .waku .stage { height:196px; } .waku .word { top:34px; } }   /* ゲーム中も始める前と同じ高さ（キーボードが下に切れない・動かない） */
 
+/* 高さを文字まかせにしない（ブラウザで文字の高さがちがい、腕試しとキーボードの位置がずれるため） */
+@media (min-width:769px) { .pr .status { height:38px; } .pr .grpBtn { line-height:21px; } }
+
 /* 成長記録・記事 */
 .ps .hako { text-align:center; padding:60px 10px 20px; }
 .ps .big { margin:0 0 6px; font-size:24px; font-weight:800; }
