@@ -275,7 +275,7 @@
     #startPanel { justify-content:flex-start; padding:12px 10px 14px; }
     #startPanel > .levels, #startPanel > .setpanel { margin:auto 0; }
     #startPanel > .startkey { flex:none; }
-    #startPanel > .startkey { box-sizing:border-box; width:240px; height:39px; padding-top:0; padding-bottom:0; display:flex; align-items:center; justify-content:center; }   /* 成長記録の「Topに戻る」と同じ大きさ */
+    #startPanel > .startkey { box-sizing:border-box; width:240px; height:39px; padding:0; white-space:nowrap; display:flex; align-items:center; justify-content:center; }   /* 成長記録の「Topに戻る」と同じ大きさ */
     .levels { flex-direction:column; align-items:center; gap:8px; }
     .lvrow { display:flex; gap:8px; justify-content:center; }
     .lvrow:empty { display:none; }  /* 設定タブのときは、箱の中は設定だけ */
@@ -424,7 +424,7 @@
     @media (max-width: 1399px) { .starthint { white-space: normal; max-width: calc(50% - 137px); justify-content: flex-end; line-height: 17px; } }
     @media (max-width: 768px) { .starthint { display: none !important; } }
   </style>
-  <link rel="stylesheet" href="top.css?v=5">
+  <link rel="stylesheet" href="top.css?v=6">
 </head>
 <body>
 
@@ -537,7 +537,7 @@
         <span class="starthint" data-for="yubi"><span>使う指を選び、<b>設定</b>を確認したら→</span></span>
         <span class="starthint" data-for="tango"><span>使う単語を決め、<b>設定</b>を確認したら→</span></span>
         <span class="starthint" data-for="now"><span id="nowLv"></span>で開始→</span>
-        <div class="space startkey">スペースキーでスタート</div>
+        <div class="space startkey">スペースキーを押すと開始</div>
         <span class="endhint"><span>→結果は<a href="/records">あなたの成長記録</a>へ</span></span>
       </div>
 
@@ -641,7 +641,7 @@
   <script src="romaji.js?v=3"></script>
   <script src="game.js?v=82"></script>
   <script src="start.js"></script>
-<script src="top.js?v=7"></script>
+<script src="top.js?v=8"></script>
 <script src="adalign.js?v=2"></script>
 <script src="newbadge.js?v=27"></script>
 <script src="adclick.js?v=1"></script>

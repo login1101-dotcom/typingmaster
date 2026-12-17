@@ -38,7 +38,7 @@
 .pu .naka .big { font-size:26px; font-weight:800; margin-bottom:6px; }
 /* スペースキーのボタンは、練習の「スペースキーでスタート」と同じ場所・同じ大きさ。となりのリンクも、練習の右の案内と同じ場所 */
 .pu .naka:has(.go) { position:relative; padding-bottom:52px; }
-.pu .naka .go { position:absolute; left:calc(50% - 120px); bottom:13px; box-sizing:border-box; width:240px; height:39px; padding:0; margin:0; border-radius:8px; }
+.pu .naka .go { position:absolute; left:calc(50% - 120px); bottom:13px; box-sizing:border-box; width:240px; height:39px; padding:0; margin:0; white-space:nowrap; border-radius:8px; }
 .pu .naka .lk { position:absolute; left:calc(50% + 127px); bottom:13px; height:39px; padding:0; font-size:14.5px; white-space:nowrap; }
 .pu .mtop { display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline; padding:9px 22px 0; text-align:left; font-size:18px; font-weight:700; }
 .pu .mtop b { font-size:22px; font-weight:800; }

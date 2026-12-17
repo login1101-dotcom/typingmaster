@@ -65,7 +65,7 @@
       applyLevelGuide(LV[lv].id);
     }
     if (ph === "hajime") {
-      box.innerHTML = `<div class="naka"><p class="big">12問出題されます</p><p>手元を見ずに、指定された使う指でタイピングしてください</p><button type="button" class="go" data-ude="hajimeru">スペースキーで開始</button></div>`;
+      box.innerHTML = `<div class="naka"><p class="big">12問出題されます</p><p>手元を見ずに、指定された使う指でタイピングしてください</p><button type="button" class="go" data-ude="hajimeru">スペースキーを押すと開始</button></div>`;
       return;
     }
     if (ph === "kekka") {
@@ -79,7 +79,7 @@
     const no = lv * 3 + qn, ng = st.reduce((a, x) => a + x.ng, 0);
     const ue = `<div class="mtop"><b>${no + 1}問目 <small>/ 12問</small></b><span>${ph === "mondai" ? LV[lv].tsukau + "を使う" : ""}</span><em>まちがい ${ng}</em></div><div class="shinko">${Array.from({ length: 12 }, (_, i) => `<u class="${i < no ? "sumi" : i === no && ph === "mondai" ? "ima" : ""}"></u>`).join("")}</div>`;
     box.innerHTML = ue + (ph === "annai"
-      ? `<div class="naka"><div class="anna">${LV[lv].yubi}<br>タイピングしてください</div><div class="sub">${LV[lv].sub || ""}</div><button type="button" class="go" data-ude="tsugi">スペースキーで${lv ? "つぎへ" : "スタート"}</button></div>`
+      ? `<div class="naka"><div class="anna">${LV[lv].yubi}<br>タイピングしてください</div><div class="sub">${LV[lv].sub || ""}</div><button type="button" class="go" data-ude="tsugi">スペースキーを押すと開始</button></div>`
       : `<div class="naka"><div class="hi">${LV[lv].q[qn][0]}</div><div class="ro"><s>${typed}</s>${m.display().replace(/\s+/g, "")}</div></div>`);
   }
   function hajimeru() { ph = "annai"; lv = qn = 0; st = LV.map(() => ({ ok: 0, ng: 0, ms: 0 })); hajimeta = performance.now(); kiroku("udemeshi_start"); drawUde(); }
