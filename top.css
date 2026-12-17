@@ -31,9 +31,18 @@
 .pt .mei { height:250px; display:grid; place-items:center; text-align:center; padding:0 16px; }
 .pt .mei { align-content:center; gap:16px; }
 .pt .mei .kyou { color:#334155; }
-.pt .mei .kyou .ky1 { white-space:nowrap; }
+/* 今日（左の表）と通算（右）を並べ、下に次の目安。名言より小さめ。入りきらない日は top.js が少しずつ小さくする */
+.pt .mei .kyou { font-size:19px; line-height:1.45; }
+.pt .mei .kyou .kyw { display:flex; justify-content:center; align-items:flex-start; gap:44px; }
+.pt .mei .kyou .kyl, .pt .mei .kyou .kyr { display:flex; flex-direction:column; align-items:flex-start; text-align:left; }
+.pt .mei .kyou .kyh { color:#111; }
+.pt .mei .kyou .kyt { display:grid; grid-template-columns:auto auto auto; column-gap:14px; padding-left:1em; }
+.pt .mei .kyou .kyt > span { white-space:nowrap; }
+.pt .mei .kyou .kyt .kt { text-align:right; }
+.pt .mei .kyou .kyt .ksen { grid-column:1 / -1; border-top:1px solid #94a3b8; margin:2px 0; }
+.pt .mei .kyou .kyr > span:not(.kyh) { padding-left:1em; white-space:nowrap; }
 .pt .mei .kyou b { color:#111; }
-.pt .mei .kyou .moku { color:#b45309; }   /* 次の目安（10・30・50時間）まで */   /* 1つのレベルの「「○○」で ○回」は途中で折り返さない */   /* 大きさは名言と同じ（下の .pt .mei p） */
+.pt .mei .kyou .moku { display:block; margin-top:8px; font-size:1.1em; color:#b45309; }   /* 次の目安（10・30・50時間）まで */
 .pt .mei .kyou:empty { display:none; }
 .pt .mei p { margin:0; font-size:27px; font-weight:800; line-height:1.6; color:#111; word-break:keep-all; }
 

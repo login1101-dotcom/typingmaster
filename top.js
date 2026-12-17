@@ -18,26 +18,31 @@
     $("mei").innerHTML = Q[qi];
     // 最後に練習したレベルで、今日何回・通算何日やったか（記録がない人には出さない）
     const KY = { syokyu: "初級1 人差指のみ", syokyu2: "初級2 人中", cyukyu1: "中級 人中薬小少", jyokyu1: "上級 人中薬小", nihongo: "日本語 単語", bunsho: "日本語 文章", eitango: "英語 単語", eibun: "英語 文章", programming: "プログラミング", kigou: "記号" };
-    // 今日練習したレベルを全部（最近やった順）。今日まだなら、最後に練習したレベルを0回で出す。通算は、どのレベルでも練習した日の数
+    // 今日練習したレベルを全部（最近やった順）と、レベルごとの回数・時間。今日まだなら、最後に練習したレベルを0回で出す
+    // 練習時間：記録した時間（ms）。ない古い回は制限時間の設定（∞の回は0）。通算には腕試しの時間も入れる
     const all = load("neoRecords", {}), kyo = new Date().toDateString(), hiOf = r => new Date(r.date).toDateString();
-    const kyoLv = Object.keys(KY).map(id => { const t = (all[id] || []).filter(r => hiOf(r) === kyo); return [id, t.length, t.length ? Math.max(...t.map(r => +new Date(r.date))) : 0]; })
-      .filter(x => x[1] > 0).sort((a, b) => b[2] - a[2]);
+    const msOf = r => r.ms > 0 ? r.ms : r.time > 0 ? r.time * 1000 : 0;
+    const kyoLv = Object.keys(KY).map(id => { const t = (all[id] || []).filter(r => hiOf(r) === kyo); return [id, t.length, t.reduce((a, r) => a + msOf(r), 0), t.length ? Math.max(...t.map(r => +new Date(r.date))) : 0]; })
+      .filter(x => x[1] > 0).sort((a, b) => b[3] - a[3]);
     const last = load("neoLastPlayed", {}).lv;
-    if (!kyoLv.length && KY[last] && (all[last] || []).length) kyoLv.push([last, 0]);
-    const hibi = new Set(Object.keys(KY).flatMap(id => (all[id] || []).map(hiOf))).size;
+    if (!kyoLv.length && KY[last] && (all[last] || []).length) kyoLv.push([last, 0, 0]);
+    const ude = load("neoUdemeshi", []), zen = Object.keys(KY).flatMap(id => all[id] || []).concat(ude);
+    const hibi = new Set(zen.map(hiOf)).size;
+    const kyoMs = kyoLv.reduce((a, x) => a + x[2], 0) + ude.filter(r => hiOf(r) === kyo).reduce((a, r) => a + msOf(r), 0), zenMs = zen.reduce((a, r) => a + msOf(r), 0);
+    const fun = ms => { if (ms > 0 && ms < 60000) return `${Math.round(ms / 1000)}秒`; const m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h ? `${h}時間${m % 60 ? (m % 60) + "分" : ""}` : `${m}分`; };
+    const MOKU = [[10, "基本習得"], [30, "中級者"], [50, "上級"]], nx = MOKU.find(([h]) => zenMs < h * 3600000);
+    const moku = nx ? `<span>${nx[1]}（${nx[0]}時間）達成まで　あと</span> <b>${fun(Math.ceil((nx[0] * 3600000 - zenMs) / 60000) * 60000)}</b><span>です！</span>` : `<span>上級（50時間）達成！</span>`;
+    // 4つ以上のレベルをやった日は、3つまで出して残りを「ほか○レベル」にまとめる（箱に入りきらないため）
+    const hyo = kyoLv.length > 3 ? kyoLv.slice(0, 2).concat([["hoka", kyoLv.slice(2).reduce((a, x) => a + x[1], 0), kyoLv.slice(2).reduce((a, x) => a + x[2], 0), kyoLv.length - 2]]) : kyoLv;
     const k = $("kyou");
     k.style.fontSize = "";
-    // 練習時間：記録した時間（ms）。ない古い回は制限時間の設定（∞の回は0）。腕試しの時間も入れる
-    const msOf = r => r.ms > 0 ? r.ms : r.time > 0 ? r.time * 1000 : 0;
-    const zen = Object.keys(KY).flatMap(id => all[id] || []).concat(load("neoUdemeshi", []));
-    const kyoMs = zen.filter(r => hiOf(r) === kyo).reduce((a, r) => a + msOf(r), 0), zenMs = zen.reduce((a, r) => a + msOf(r), 0);
-    const fun = ms => { const m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h ? `${h}時間${m % 60 ? (m % 60) + "分" : ""}` : `${m}分`; };
-    const MOKU = [[10, "基本習得"], [30, "中級者"], [50, "上級"]], nx = MOKU.find(([h]) => zenMs < h * 3600000);
-    const moku = nx ? `${nx[1]}（${nx[0]}時間）まで　あと <b>${fun(Math.ceil((nx[0] * 3600000 - zenMs) / 60000) * 60000)}</b>` : `上級（50時間）達成！`;
-    k.innerHTML = kyoLv.length ? `今日は <b>${fun(kyoMs)}</b>　${kyoLv.map(([id, n]) => `<span class="ky1">「${KY[id]}」で ${n}回</span>`).join("、")}<br>通算 ${hibi}日・<b>${fun(zenMs)}</b>　挑戦しました！<br><span class="moku">${moku}</span>` : "";
+    // 左：今日（レベルごとの表）　右：通算　下：次の目安まで
+    k.innerHTML = kyoLv.length ? `<span class="kyw"><span class="kyl"><span class="kyh">今日は</span><span class="kyt">${hyo.map(([id, n, ms, h]) => `<span class="kn">${id === "hoka" ? `ほか ${h}レベル` : KY[id]}</span><span>で ${n}回</span><span class="kt">${fun(ms)}</span>`).join("")}<span class="ksen"></span><span class="kn">合計</span><span></span><span class="kt"><b>${fun(kyoMs)}</b></span></span><span class="kyh">挑戦しました！</span></span>`
+      + `<span class="kyr"><span class="kyh">通算では</span><span><span>挑戦時間は</span> <b>${fun(zenMs)}</b><span>になりました！</span></span><span><span>継続日数は</span> <b>${hibi}日</b><span>になりました！</span></span></span></span><span class="moku">${moku}</span>` : "";
     // 名言と同じ大きさ。たくさんのレベルをやって入りきらないときだけ、少しずつ小さくする
     const mei = k.parentElement;
-    for (let px = 27; px > 15 && mei.offsetHeight && mei.scrollHeight > mei.clientHeight + 1; ) { px -= 1; k.style.fontSize = px + "px"; }
+    const fit = () => { k.style.fontSize = ""; for (let px = 19; px > 12 && mei.offsetHeight && (mei.scrollHeight > mei.clientHeight + 1 || k.scrollWidth > k.clientWidth + 1 || k.offsetWidth > mei.clientWidth - 24); ) { px -= 1; k.style.fontSize = px + "px"; } };
+    fit(); setTimeout(fit, 50);   // 英語表示は、文字が置きかわったあとにもう一度合わせる
   }
 
   /* ---------- 腕試し：指の案内 → 3問 を4回。言葉は各レベルのお題から ---------- */
