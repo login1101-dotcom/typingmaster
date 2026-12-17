@@ -40,7 +40,8 @@
 .pt .mei .kyou .kyt > span { white-space:nowrap; }
 .pt .mei .kyou .kyt .kt { text-align:right; }
 .pt .mei .kyou .kyt .ksen { grid-column:1 / -1; border-top:1px solid #94a3b8; margin:2px 0; }
-.pt .mei .kyou .kyr > span:not(.kyh) { padding-left:1em; white-space:nowrap; }
+.pt .mei .kyou .kyb { height:1.45em; }
+.pt .mei .kyou .kyr > span:not(.kyh):not(.kyb) { padding-left:1em; white-space:nowrap; }
 .pt .mei .kyou b { color:#111; }
 .pt .mei .kyou .moku { display:block; margin-top:8px; font-size:1.1em; color:#b45309; }   /* 次の目安（10・30・50時間）まで */
 .pt .mei .kyou:empty { display:none; }
