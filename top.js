@@ -65,7 +65,7 @@
       applyLevelGuide(LV[lv].id);
     }
     if (ph === "hajime") {
-      box.innerHTML = `<div class="naka"><p class="big">12問出題されます</p><p>手元を見ずに、指定された使う指でタイピングしてください</p><button type="button" class="go" data-ude="hajimeru">スペースキーで腕試し</button><button type="button" class="lk" data-tab="r">腕試しをしないで、練習する</button></div>`;
+      box.innerHTML = `<div class="naka"><p class="big">12問出題されます</p><p>手元を見ずに、指定された使う指でタイピングしてください</p><button type="button" class="go" data-ude="hajimeru">スペースキーで腕試し</button></div>`;
       return;
     }
     if (ph === "kekka") {
