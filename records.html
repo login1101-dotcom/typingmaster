@@ -348,6 +348,19 @@
     .ads4-layout .side-ad { flex: 0 1 330px !important; }
     .ads4-layout .ads4-center { flex: 0 1 740px; min-width: 680px; }
     .ads4-center > .wrap { max-width: none; padding: 0; }
+    /* Topの「2. 練習」のタブと、タブ・箱・ボタンの場所と大きさを同じにする（行き来しても動かないように）。
+       数字を変えるときは top.css の --yo と .stage もいっしょに変える */
+    @media (min-width: 769px) {
+      :root { --yo: clamp(0px, calc(100vh - 696px), 60px); }
+      .ue-aki { height: 70px; margin-top: 6px; }   /* Topでは5つのタブと説明の1行がある所。左右の広告の上はしもここにそろえる */
+      h1 { margin-bottom: 0; }
+      .rthead, .ads4-center > .wrap > .card, .ads4-center > .wrap > .vbox { margin-left: 6px !important; margin-right: 6px !important; }
+      .rthead { height: 38px; }
+      .rtabs .grpBtn { line-height: 21px; }
+      .rtabs .matawa { width: 70px; }
+      .card.rbox:not(.fold) { height: calc(196px + var(--yo)); padding: calc(5px + var(--yo) / 3) 10px !important; gap: calc(10px + var(--yo) / 3); }
+    }
+    @media (min-width: 769px) and (max-width: 1399px) { .rtabs .matawa { width: 50px; } }
   </style>
 </head>
 <body>
@@ -381,6 +394,7 @@
   <div class="wrap">
     <h1>あなたの成長記録</h1>
 
+    <div class="ue-aki" data-adtop></div>
     <div class="rthead">
     <div class="rtabs"><button type="button" class="grpBtn" data-grp="yubi">指を決めて練習した結果</button><span class="matawa">または</span><button type="button" class="grpBtn" data-grp="tango">単語を決めて練習した結果</button></div>
     <div class="best" id="bestBox"></div>
