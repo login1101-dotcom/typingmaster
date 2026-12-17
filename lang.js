@@ -36,7 +36,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
   /* ---------- そのまま置きかえる文 ---------- */
   const D = {
     // メニュー・題名
-    "あなたの成長記録": "Your Progress", "タッチタイピングのコツ！": "Touch Typing Tips", "管理人と話す": "Contact",
+    "あなたの成長記録": "Your Progress", "成長記録": "Progress", "タッチタイピングのコツ！": "Touch Typing Tips", "管理人と話す": "Contact",
     "このサイトについて": "About", "新着更新情報を見る": "What's New", "プライバシーポリシー": "Privacy Policy",
     "タイピングマスターNEO 〜無職から神へ〜": "Typing Master NEO — From Jobless to God", "タイピングマスターNEO": "Typing Master NEO",
     "タイピング練習ゲーム（無料・登録なし）｜タイピングマスターNEO": "Typing Practice Game (free, no sign-up) | Typing Master NEO",
