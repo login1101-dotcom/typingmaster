@@ -132,6 +132,11 @@
     #viewSum .mg text { font-family:inherit; }
     #viewSum .mg .v { font-size:12px; font-weight:800; fill:#111; }
     #viewSum .mg .ax { font-size:11px; font-weight:700; fill:#64748b; }
+    #viewSum table.sg { margin:8px auto 0; border-collapse:collapse; font-size:14px; font-weight:700; color:#334155; }
+    #viewSum table.sg th { font-size:20px; font-weight:900; color:#111; padding:2px 10px 2px 0; text-align:center; min-width:26px; }
+    #viewSum table.sg td { padding:2px 4px; text-align:right; white-space:nowrap; line-height:26px; }
+    #viewSum table.sg td b { color:#111; font-size:16px; }
+    #viewSum table.sg td.rt { color:#b91c1c; font-weight:900; padding-left:8px; }
     #viewSum .nai { margin-top:8px; font-size:15px; line-height:58px; color:#64748b; }
     #viewSum .yaru { display:inline-block; margin:18px 0 0; border:2px solid #111; border-radius:8px; padding:7px 24px; font-size:18px; font-weight:800; color:#111; text-decoration:none; }
     #viewSum .yaru:hover { background:#f1f5f9; }
@@ -687,7 +692,16 @@
       if (!rs.length) { $("viewSum").innerHTML = `<p class="sbig">「${nm}」の練習の記録は、まだありません</p><a class="yaru" href="/?level=${level}">練習をする</a>`; return; }
       const miss = {};
       rs.slice(-10).forEach(r => Object.entries(r.miss || {}).forEach(([k, n]) => miss[k] = (miss[k] || 0) + n));
-      const weak = Object.entries(miss).sort((x, y) => y[1] - x[1]).slice(0, 3).map(x => x[0].replace("<", "&lt;"));
+      // 苦手なキー3つと、それぞれ何回打って何回まちがえたか。どちらも同じ最近10回から出す
+      // （キーごとの数は12/14からの記録にだけある。ある回だけで数え、ない回しかなければ、まちがえた回数だけで選ぶ）
+      const kRecs = rs.slice(-10).filter(r => r.keys), A = aggKeys(kRecs);
+      const weakK = kRecs.length ? Object.entries(A).filter(([, v]) => badOf(v) > 0).sort((x, y) => badOf(y[1]) - badOf(x[1]) || rateOf(y[1]) - rateOf(x[1])).slice(0, 3).map(x => x[0])
+        : Object.entries(miss).sort((x, y) => y[1] - x[1]).slice(0, 3).map(x => x[0]);
+      const nRecs = kRecs.length || Math.min(10, rs.length);
+      const esc = k => k.replace("&", "&amp;").replace("<", "&lt;"), weak = weakK.map(esc);
+      const seigo = weakK.length ? `<div class="mg"><p class="mt">何回打って、何回まちがえたか</p><table class="sg">${weakK.map(k => { const v = A[k];
+          return `<tr><th>${esc(k)}</th>${v && v.req ? `<td>${v.req}回中 <b>${badOf(v)}回</b> まちがい</td><td class="rt">${Math.round(rateOf(v))}%</td>` : `<td colspan="2">まちがい <b>${miss[k]}回</b></td>`}</tr>`; }).join("")}</table></div>`
+        : `<div class="mg"><p class="mt">何回打って、何回まちがえたか</p><p class="mn">まちがえたキーはありません</p></div>`;
       const kurabe = (V, kata, nai) => {   // V＝[何回目, 数字] の並び
         if (!V.length) return `<p class="nai">${nai}</p>`;
         const a = V[0], z = V[V.length - 1], hako = (na, v, up) => `<span><small>${na}</small><b class="${up ? "up" : ""}">${kata(v)}</b></span>`;
@@ -697,10 +711,10 @@
       $("viewSum").innerHTML = `<p class="sbig">${nm}の練習　${rs.length > 1 ? "どれだけ伸びたか" : "1回目の記録"}</p><div class="nm">` +
         `<div>スピード（キー/秒）${kurabe(ban.filter(([, r]) => okSpeed(r)).map(([i, r]) => [i, Number(r.speed)]), v => v.toFixed(1), "次の練習から出ます")}</div>` +
         `<div>正解率（%）${kurabe(ban.map(([i, r]) => [i, Number(r.acc)]), v => v, "")}</div>` +
-        `<div>苦手なキー<p class="kura"><span><small>最近${Math.min(10, rs.length)}回で、まちがいが多い順</small><b>${weak.length ? weak.join("・") : "なし"}</b></span></p></div></div>` +
+        `<div>苦手なキー<p class="kura"><span><small>最近${nRecs}回で、まちがいが多い順</small><b>${weak.length ? weak.join("・") : "なし"}</b></span></p></div></div>` +
         `<div class="mini">${mini("スピード（キー/秒）", ban.filter(([, r]) => okSpeed(r)).map(([i, r]) => [i, Number(r.speed)]), v => v.toFixed(1))}` +
         `${mini("正解率（%）", ban.map(([i, r]) => [i, Number(r.acc)]), v => v)}` +
-        `${mini("まちがい（回）", ban.map(([i, r]) => [i, Object.values(r.miss || {}).reduce((x, y) => x + y, 0)]), v => v)}</div>`;
+        `${seigo}</div>`;
     }
     // かんたんなグラフ：横＝何回目、縦＝数字。点にマウスをのせると、何回目の数字かが出る
     function mini(name, V, kata) {
