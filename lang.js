@@ -118,7 +118,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     // 本文（Topの下）
     "【重要性】1. なぜ今、タッチタイピングを身につけるのか": "[Why] 1. Why learn touch typing now?",
     "【メリット】2. タッチタイピングを習得する3つのメリット": "[Benefits] 2. Three benefits of touch typing",
-    "【コンセプト】3. 当サイト「タイピングマスターNEO」が目指すもの": "[Concept] 3. What Typing Master NEO aims for",
+    "【コンセプト】3. 当サイト「タイピングマスターNEO」が目指すもの": "[Concept] 3. What Typing Master NEO aims for", "当サイト「タイピングマスターNEO」が目指すもの": "What Typing Master NEO aims for",
     "音声認識技術やAIの進歩により、キーボードを使わなくても、文章の作成や情報の検索ができる時代になりました。": "Thanks to voice recognition and AI, you can now write and search without a keyboard.",
     "しかし、文章の細かな修正、プログラミング、表計算、ショートカットキーによる操作、声を出せない環境での作業など、": "But for fine edits, programming, spreadsheets, shortcut keys, and places where you can't speak, ",
     "キーボードが適している場面は依然として数多くあります": "the keyboard is still the better tool in many situations",
