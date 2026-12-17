@@ -716,7 +716,8 @@
         return `<p class="kura">${hako(a[0] + "回目", a[1])}${V.length > 1 ? `<i>→</i>${hako("最新", z[1], z[1] > a[1])}` : ""}</p>`;
       };
       const ban = rs.map((r, i) => [i + 1, r]);
-      $("viewSum").innerHTML = `<p class="sbig">${nm}の練習　${rs.length > 1 ? "どれだけ伸びたか" : "1回目の記録"}</p><div class="nm">` +
+      const TNM = { syokyu: "初級1 人差し指だけ", syokyu2: "初級2 人差し指と中指", cyukyu1: "中級 人差し指と中指と薬指", jyokyu1: "上級 すべての指" };   // 見出しは、使う指まで書く
+      $("viewSum").innerHTML = `<p class="sbig">${TNM[level] || nm}の練習結果まとめ</p><div class="nm">` +
         `<div>スピード（キー/秒）${kurabe(ban.filter(([, r]) => okSpeed(r)).map(([i, r]) => [i, Number(r.speed)]), v => v.toFixed(1), "次の練習から出ます")}</div>` +
         `<div>正解率（%）${kurabe(ban.map(([i, r]) => [i, Number(r.acc)]), v => v, "")}</div>` +
         `<div>苦手なキー<p class="kura"><span><small>最近${nRecs}回・${kRecs.length ? "まちがえた割合が高い順" : "まちがいが多い順"}</small><b>${weak.length ? weak.join("・") : "なし"}</b></span></p></div></div>` +
@@ -1028,7 +1029,7 @@
   </div></div>
 <script src="adalign.js?v=2"></script>
 <script src="newbadge.js?v=34"></script>
-<script src="lang.js?v=3"></script>
+<script src="lang.js?v=4"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>

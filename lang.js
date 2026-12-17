@@ -62,6 +62,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     "人差し指だけを使う": "Index fingers only", "人差し指と中指を使う": "Index + middle", "人差し指と中指と薬指を使う（小指も少し）": "Index, middle, ring (+ a little pinky)", "すべての指を使う": "All fingers",
     "初級1 人差指のみ": "Beginner 1 (index)", "初級2 人中": "Beginner 2 (index + middle)", "中級 人中薬小少": "Intermediate (3 fingers +)", "上級 人中薬小": "Advanced (all fingers)",
     "人差指のみ": "Index only", "人中": "Index + middle", "人中薬小少": "3 fingers + a little pinky", "人中薬小": "All fingers",
+    "初級1 人差し指だけ": "Beginner 1: index fingers", "初級2 人差し指と中指": "Beginner 2: index + middle", "中級 人差し指と中指と薬指": "Intermediate: index, middle, ring", "上級 すべての指": "Advanced: all fingers",
     "初級1 人差し指だけの結果": "Beginner 1: index fingers", "初級2 人差し指と中指の結果": "Beginner 2: index + middle",
     "中級 人差し指と中指と薬指の結果（小指も少し）": "Intermediate: 3 fingers (+ a little pinky)", "上級 すべての指の結果": "Advanced: all fingers",
     // 肩書き
@@ -240,6 +241,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     [/^(\d+)回目：(.+)$/, (m, a, b) => `#${a}: ${W(b)}`],
     [/^(\d+)回$/, (m, a) => `${a}×`],
     [/^(\d+)回中$/, (m, a) => `${a} typed,`],
+    [/^(.+)の練習結果まとめ$/, (m, a) => `${T(a)} — practice summary`],
     [/^(.+)の練習 (.+)$/, (m, a, b) => tr(a) == null ? null : `${T(a)} — ${T(b)}`],
     [/^最近(\d+)回・(.+)$/, (m, a, b) => `Last ${a} · ${T(b)}`],
     [/^「(.+)」の練習の記録は、まだありません$/, (m, a) => `No “${T(a)}” practice records yet`],
