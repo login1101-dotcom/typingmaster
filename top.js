@@ -38,7 +38,7 @@
     const k = $("kyou");
     k.style.fontSize = "";
     // 左：今日（レベルごとの表）　右：通算　下：次の目安まで
-    k.innerHTML = kyoLv.length ? `<span class="kyw"><span class="kyl"><span class="kyh">今日は</span><span class="kyt">${kyoLv.map(([id, n, ms]) => { const [kyu, ...yubi] = KY[id].split(" "); return `${yubi.length ? `<span class="kn">${kyu}</span><span class="kn">${yubi.join(" ")}</span>` : `<span class="kn" style="grid-column:span 2">${kyu}</span>`}<span>で<span class="kc">${n}</span>回</span><span class="kt">${fun(ms)}</span>`; }).join("")}<span class="ksen"></span><span class="kn">合計</span><span></span><span></span><span class="kt"><b>${fun(kyoMs)}</b></span></span><span class="kyh">挑戦しました！</span></span>`
+    k.innerHTML = kyoLv.length ? `<span class="kyw"><span class="kyl"><span class="kyh">今日は</span><span class="kyt">${kyoLv.map(([id, n, ms]) => { const [kyu, ...yubi] = KY[id].split(" "); return `${yubi.length ? `<span class="kn">${kyu}</span><span class="kn">${yubi.join(" ")}</span>` : `<span class="kn" style="grid-column:span 2">${kyu}</span>`}<span>で<span class="kc">${n}</span>回</span><span class="kt">${fun(ms)}</span>`; }).join("")}<span class="ksen"></span><span class="kn">合計</span><span></span><span></span><span class="kt"><b>${fun(kyoMs)}</b></span></span><span class="kyh">これだけ挑戦しました！</span></span>`
       + `<span class="kyr"><span class="kyh">通算では</span><span class="kysp"></span><span><span>挑戦時間は</span> <b>${fun(zenMs)}</b><span>になりました！</span></span><span class="kyb"></span><span><span>継続日数は</span> <b>${hibi}日</b><span>になりました！</span></span><span class="kysp"></span></span></span><span class="moku">${moku}</span>` : "";
     // 名言と同じ大きさ。たくさんのレベルをやって入りきらないときだけ、少しずつ小さくする
     const mei = k.parentElement;
