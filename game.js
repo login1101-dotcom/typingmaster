@@ -408,16 +408,18 @@
       const oldT = Number(localStorage.getItem(tKey) || 0);
       $("resultPre").textContent = `あなたは ${cpm}文字/分 で`;
       $("resultTitle").textContent = "「神」";
-      $("resultSub").innerHTML = `神まで <b style="font-size:26px;color:#111">${fmtTime(godMs)}</b>`;
+      $("resultMade").textContent = "";
+      $("resultSub").innerHTML = `神まで <b style="font-size:20px;color:#111">${fmtTime(godMs)}</b>`;
       if (!oldT || godMs < oldT) {
         localStorage.setItem(tKey, Math.round(godMs));
-        $("resultSub").innerHTML += oldT ? `<br><b>最速タイム更新！</b>（前回の最速：${fmtTime(oldT)}）` : "<br><b>はじめてのクリア！</b>";
-      } else $("resultSub").innerHTML += `<br>最速タイム：${fmtTime(oldT)}`;
+        $("resultSub").innerHTML += oldT ? `　<b>最速タイム更新！</b>（前回の最速：${fmtTime(oldT)}）` : "　<b>はじめてのクリア！</b>";
+      } else $("resultSub").innerHTML += `　最速タイム：${fmtTime(oldT)}`;
     } else {
       SND.end();
       $("resultPre").textContent = clear === "time" ? `あなたは ${cpm}文字/分・${gameSec < 60 ? gameSec + "秒" : gameSec / 60 + "分"} で` : `あなたは ${cpm}文字/分 で`;
       $("resultTitle").textContent = `「${RANKS[best].t}」`;
-      $("resultSub").innerHTML = `まで行きました（打てた言葉：${cleared}こ）`;
+      $("resultMade").textContent = "まで行きました";
+      $("resultSub").innerHTML = `（打てた言葉：${cleared}こ）`;
       if (best > old) $("resultSub").innerHTML += "　<b>自己ベスト更新！</b>";
       else if (old > 0) $("resultSub").innerHTML += `　自己ベスト：「${RANKS[old].t}」`;
     }
@@ -431,7 +433,7 @@
     showAnalysis();
   }
 
-  /* ---------- 結果の分析（左右に数字、下のキーボードにまちがえたキーを色分け） ---------- */
+  /* ---------- 結果の分析（数字4つ、下のキーボードにまちがえたキーを色分け） ---------- */
   function clearMissColors() {
     document.querySelectorAll("#keyboardBox .key").forEach(k => { k.classList.remove("m1", "m2", "m3"); const c = k.querySelector(".mc"); if (c) c.remove(); });
     $("missLegend").style.display = "none";
@@ -443,8 +445,7 @@
     const acc = okKeys + missKeys > 0 ? Math.round(okKeys / (okKeys + missKeys) * 100) : 0;
     const weak = Object.entries(missMap).sort((a, b) => b[1] - a[1]);
     const tile = (label, val, unit) => `<div class="tile"><div class="tl">${label}</div><div class="tv">${val}<small>${unit}</small></div></div>`;
-    $("endLeft").innerHTML = tile("速さ", speed, " キー/秒") + tile("正確さ", acc, " %");
-    $("endRight").innerHTML = tile("最大連続", maxWordRun, " 語") + tile("時間切れ", timeouts, " 回");
+    $("endTiles").innerHTML = tile("速さ", speed, " キー/秒") + tile("正確さ", acc, " %") + tile("最大連続", maxWordRun, " 語") + tile("時間切れ", timeouts, " 回");
     let advice;
     if (cleared === 0) advice = "まずは1つ、ゆっくりでいいので最後まで打ってみよう。";
     else if (weak.length && weak[0][1] >= 5 && weak[0][1] >= missKeys * 0.4) advice = `「${weak[0][0]}」だけ、まちがいが多いです（${weak[0][1]}回）。このキーの指を確かめよう。`;

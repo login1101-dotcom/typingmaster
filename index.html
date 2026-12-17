@@ -101,10 +101,12 @@
     #keyboardBox .key::after, #keyboardBox .kb-row::after { display:none !important; }
     #keyboardBox .key.next { box-shadow: 0 0 0 3px #e11d48; position:relative; z-index:1; font-weight:bold; }
 
-    /* 結果の分析：左に速さ・正確さ、右に連続・時間切れ */
+    /* 結果：1行目に肩書き、その下に数字4つを横並び */
     .panel.end { flex-direction:row; justify-content:space-between; gap:16px; padding:12px 20px; }
     .panel.end .mid { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; }
-    .panel.end .side { width:170px; display:flex; flex-direction:column; gap:10px; }
+    .result-line { display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; font-size:15px; color:#334155; }
+    .panel.end .tiles { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+    .panel.end .tiles .tile { flex:1 1 120px; }
     .panel.end .result-title { font-size:40px; line-height:1.1; }
     .panel.end p { font-size:15px; line-height:1.4; }
     .tile { border:1px solid #e2e8f0; border-radius:10px; padding:8px; text-align:center; }
@@ -126,11 +128,14 @@
       .panel.end .mid { gap:2px; }
       .panel.end .result-title { font-size:36px; line-height:40px; }
       .panel.end p { line-height:20px; }
-      .panel.end #resultSub b { line-height:28px; }
+      .panel.end #resultSub b { line-height:20px; }
       .panel.end .advice { margin:0 0 3px; }
-      .panel.end .side { flex:0 0 106px; width:106px; gap:8px; }
-      .panel.end .tile { padding:7px 2px; }
-      .panel.end .tile .tv { font-size:27px; white-space:nowrap; }
+      .result-line { flex-wrap:nowrap; white-space:nowrap; }
+      .panel.end .tiles { flex-wrap:nowrap; align-self:stretch; justify-content:center; }
+      .panel.end .tiles .tile { flex:0 1 150px; }
+      .panel.end .tile { padding:2px; }
+      .panel.end .tile .tl { font-size:13px; line-height:17px; }
+      .panel.end .tile .tv { font-size:24px; line-height:27px; white-space:nowrap; }
       .panel.end .tile .tv small { font-size:11px; }
       .end-btns { gap:6px; }
       .end-btns button { padding:5px 10px !important; }
@@ -537,11 +542,10 @@
       </div>
 
       <div class="panel end" id="endPanel" style="display:none">
-        <div class="side" id="endLeft"></div>
         <div class="mid">
-          <p id="resultPre">あなたは</p>
-          <div class="result-title" id="resultTitle"></div>
+          <div class="result-line"><span id="resultPre">あなたは</span><span class="result-title" id="resultTitle"></span><span id="resultMade"></span></div>
           <p id="resultSub"></p>
+          <div class="tiles" id="endTiles"></div>
           <div class="advice" id="advice"></div>
           <div class="end-btns">
             <button type="button" class="space" id="toLevels">レベル選択</button>
@@ -549,7 +553,6 @@
             <button type="button" class="space x-share" id="shareX">𝕏 でポスト</button>
           </div>
         </div>
-        <div class="side" id="endRight"></div>
       </div>
     </div>
 
@@ -636,11 +639,11 @@
 
   <script src="keyboard.js?v=43"></script>
   <script src="romaji.js?v=3"></script>
-  <script src="game.js?v=81"></script>
+  <script src="game.js?v=82"></script>
   <script src="start.js"></script>
 <script src="top.js?v=4"></script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=26"></script>
+<script src="newbadge.js?v=27"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>
