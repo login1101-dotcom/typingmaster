@@ -96,6 +96,9 @@
     /* 「キーボードで確認する」「データで確認する」を押したら、選んでいる項目と2つのボタンだけ残して、たたむ。もう一度押すと開く */
     .card.rbox.fold { height:auto; }
     .rbox.fold .levels .lvrow:not(:has(button.on)), .rbox.fold .levels button:not(.on) { display:none; }   /* 選んでいる項目だけを中央に残す */
+    /* 結果を見ているときの青い帯は、どのレベルでも同じ長さ（上級の帯・下の3つのボタンの列と同じはば） */
+    @media (min-width: 769px) { .rbox.fold .levels, .rbox.fold .levels .lvrow { width:704px; max-width:100%; } .rbox.fold .levels button.on { width:704px !important; max-width:100%; } .rbox.fold .levels button.on[data-lv="programming"] { font-size:18px; justify-content:center !important; } }
+    @media (min-width: 769px) and (max-width: 1399px) { .rbox.fold .levels, .rbox.fold .levels .lvrow, .rbox.fold .levels button.on { width:654px !important; } }
     .rbox .viewbtns { display:flex; gap:8px; justify-content:center; align-self:center; width:704px; max-width:100%; }
     @media (max-width: 1399px) { .rbox .viewbtns { width:654px; } }
     @media (max-width: 768px) { .rbox .viewbtns { width:100%; flex-wrap:wrap; } .rbox .vbtn { flex:0 0 240px !important; } }
