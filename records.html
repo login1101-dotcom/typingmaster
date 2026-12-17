@@ -385,6 +385,12 @@
       .card.rbox:not(.fold) { height: calc(196px + var(--yo)); padding: calc(5px + var(--yo) / 3) 10px !important; gap: calc(10px + var(--yo) / 3); }
     }
     @media (min-width: 769px) and (max-width: 1399px) { .rtabs .matawa { width: 50px; } }
+    /* 日付と最高到達点は、説明の行の右はしにいつも出す */
+    .sotowaku .setu { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+    .sotowaku .setu .best { height:auto; line-height:22px; padding-right:4px; }
+    /* 結果を見ているときは「指を決めて…／単語を決めて…」のタブをかくして、下が画面に入るようにする */
+    .sotowaku:has(.rbox.fold) .rthead { display:none; }
+    .card.rbox.fold { border-top-left-radius:12px; margin-top:3px; }
     @media (max-width: 768px) { .t5 a { flex:1 1 auto; font-size:14px; padding:6px 3px; } }
   </style>
 </head>
@@ -422,10 +428,9 @@
     <div class="t5" data-adtop><a href="/" data-tab="t">Top</a><a href="/" data-tab="u">1. 腕試し</a><a href="/" data-tab="r">2. 練習</a><a href="/records" class="on" aria-current="page">3. 成長記録</a><a href="/" data-tab="k">4. 記事</a></div>
     <script>document.querySelectorAll(".t5 [data-tab]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("neoTab", a.dataset.tab); } catch (e) {} }));   // Topの、押したタブを開く</script>
     <div class="sotowaku">
-    <p class="setu">成長が図と数値で明確にわかります</p>
+    <p class="setu"><span>成長が図と数値で明確にわかります</span><span class="best" id="bestBox"></span></p>
     <div class="rthead">
     <div class="rtabs"><button type="button" class="grpBtn" data-grp="yubi">指を決めて練習した結果</button><span class="matawa">または</span><button type="button" class="grpBtn" data-grp="tango">単語を決めて練習した結果</button></div>
-    <div class="best" id="bestBox"></div>
     </div>
     <div class="card topbar rbox">
       <div class="levels" id="levels"></div>
