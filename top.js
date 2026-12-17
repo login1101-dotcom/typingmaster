@@ -54,6 +54,12 @@
       let px = 26;
       while (px > 13 && mei.offsetHeight && (mei.scrollHeight > mei.clientHeight + 1 || yoko())) k.style.fontSize = --px + "px";
       if (mei.scrollHeight > mei.clientHeight + 1) mei.style.height = "auto";
+      // 名言の上（「今日は〜」の枠まで）と下（外の枠まで）のすきまを同じにする
+      const q = $("mei"); q.style.position = "relative"; q.style.top = "";
+      if (k.innerHTML && mei.offsetHeight && innerWidth > 768) {
+        const ue = q.getBoundingClientRect().top - k.getBoundingClientRect().bottom, sita = w.getBoundingClientRect().bottom - 2 - q.getBoundingClientRect().bottom;
+        q.style.top = Math.round((sita - ue) / 2) + "px";
+      }
     };
     // 「今日は〜」を出すときは、1行の名言だけ（2行の名言ははみ出すため）
     if (k.innerHTML) { while (Q[qi].includes("<br>")) qi = (qi + 1) % Q.length; $("mei").innerHTML = Q[qi]; }
