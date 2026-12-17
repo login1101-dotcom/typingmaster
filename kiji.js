@@ -30,10 +30,17 @@
   });
   // /home#kiji1 のように番号つきで来たら、その記事を開いて見せる（成長記録の「苦手なキーをなくすコツ」から）
   var hm = location.hash.match(/^#kiji(\d+)$/), hd = hm && document.querySelectorAll(".kiji")[hm[1] - 1];
-  if (hd) {   // 開いた記事を、ページのいちばん上から見せる（上のメニューに題名がかくれないように）
+  // 並び順（人気順・#1のオススメの位置）はいつもと同じまま、その記事の題名が上のメニューの下に見える所まで動かす
+  function mieru() {
+    if (!hd) return;
+    var nav = document.querySelector(".nav"), h = nav ? nav.getBoundingClientRect().height : 0;
+    window.scrollTo(0, Math.max(0, hd.getBoundingClientRect().top + window.scrollY - h - 8));
+  }
+  if (hd) {
     hd.open = true;
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    [0, 100, 600].forEach(function (t) { setTimeout(function () { window.scrollTo(0, 0); }, t); });
+    [0, 100, 600].forEach(function (t) { setTimeout(mieru, t); });
+    setTimeout(function () { hd = null; }, 4000);   // 4秒たったら、ふだんどおり（読んでいる間は並びを動かさない）
   }
   // 順位のメダル（1〜3位は金・銀・銅でリボンつき、4・5位は小さめの緑でリボンなし）
   function medal(n) {
@@ -58,7 +65,7 @@
   var now = "";
   function show(rank) {
     rank = rank.filter(function (id) { return list[id]; }).slice(0, 5);
-    if (!rank.length || rank.join() === now || document.querySelector(".kiji[open]")) return;   // 読んでいる間は動かさない
+    if (!rank.length || rank.join() === now || (!hd && document.querySelector(".kiji[open]"))) return;   // 読んでいる間は動かさない（リンクで開いて来た直後は、いつもの並びにする）
     now = rank.join();
     var all = Object.keys(list), head = document.querySelector(".khead");
     all.forEach(function (id) { var b = list[id].querySelector(".ninki"); if (b) b.remove(); list[id].classList.remove("n3", "n5"); });
@@ -69,6 +76,7 @@
     osusume();
     var order = rank.concat(all.filter(function (id) { return rank.indexOf(id) < 0; }));
     head.after.apply(head, order.map(function (id) { return list[id]; }));
+    mieru();
   }
   osusume();
   // 前に見たときの順位ですぐ並べておき、新しい順位が届いたら直す（画面がガタッと動くのをへらす）

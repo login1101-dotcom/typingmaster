@@ -157,13 +157,14 @@
     .kno { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; line-height: 1; color: #64748b; }
     .ninki { position: absolute; left: -94px; width: 84px; top: 50%; transform: translateY(-50%); line-height: 0; text-align: center; }
     .ninki svg { height: 44px; }
-    .kiji.n3:not([open]) > summary { font-size: 21px; padding-top: 18px; padding-bottom: 18px; }
+    .kiji.n3 > summary { font-size: 21px; padding-top: 18px; padding-bottom: 18px; }
     .kiji.n3 .ninki svg { height: 72px; }
-    .kiji.n5:not([open]) > summary { font-size: 19.5px; padding-top: 14px; padding-bottom: 14px; }
-    .kiji[open] .ninki { left: 42px; width: auto; }
-    .kiji[open] .ninki svg { height: 36px; }
+    .kiji.n5 > summary { font-size: 19.5px; padding-top: 14px; padding-bottom: 14px; }
+    /* 開いても「#1」と人気度（メダル・オススメ）と題名は、閉じているときと同じ場所のまま。外枠だけが左に広がって、それを囲む */
+    .kiji[open] > summary { padding-left: 140px; padding-right: 78px; }
+    .kiji[open] .kno { left: 100px; }
+    .kiji[open] .ninki { left: -6px; width: 84px; }
     .kiji .ninki.osusume svg { height: 84px; }
-    .kiji[open] .ninki.osusume svg { height: 72px; }
     .kiji > summary:hover { background: #f0fdfa; }
     .kiji > summary::after { content: "読む ▼"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 14px; color: #2563eb; }
     .kiji[open] > summary::after { content: "閉じる ▲"; }
@@ -451,9 +452,9 @@
   </script>
   <script src="start.js"></script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=38"></script>
+<script src="newbadge.js?v=39"></script>
 <script src="adclick.js?v=1"></script>
-<script src="kiji.js?v=8"></script>
+<script src="kiji.js?v=9"></script>
 </body>
 
 </html>
