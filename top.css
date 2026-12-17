@@ -77,8 +77,25 @@
 /* 高さを文字まかせにしない（ブラウザで文字の高さがちがい、腕試しとキーボードの位置がずれるため） */
 @media (min-width:769px) { .pr .status { height:38px; } .pr .grpBtn { line-height:21px; } }
 
+/* 5つのタブとも、枠を画面の下近くまで広げる。--yo＝画面に余っている高さ（小さい画面は0、大きい画面でも60pxまで）。
+   腕試しと練習は同じだけ広げるので、キーボードとスタートボタンの位置はそろったまま */
+@media (min-width:769px) {
+  :root { --yo:clamp(0px, calc(100vh - 696px), 60px); }
+  .waku { min-height:calc(562px + var(--yo)); }
+  .pt .mei { height:calc(262px + var(--yo)); }
+  .pu .ue { height:calc(278px + var(--yo)); }
+  .pu .naka:has(.go) { padding-bottom:calc(52px + var(--yo) / 3); }
+  .pu .naka .go, .pu .naka .lk { bottom:calc(13px + var(--yo) / 3); }
+  .waku .stage { height:calc(196px + var(--yo)); }
+  .waku .word { top:calc(34px + var(--yo) / 2); }
+  .waku .stage:has(#endPanel:not([style*="none"])) { height:calc(205px + var(--yo)) !important; }
+  .waku .panel.end .mid { gap:calc(4px + var(--yo) / 5); }
+  .waku #startPanel:not([style*="none"]) { padding:calc(5px + var(--yo) / 3) 10px; gap:calc(10px + var(--yo) / 3); }
+}
+@media (min-width:1400px) { #slotLB, #slotRB { box-sizing:border-box; min-height:calc(296px + var(--yo)); } }   /* 下の広告の枠も、下の線をそろえる */
+
 /* 成長記録・記事 */
-.ps .hako { text-align:center; padding:60px 10px 20px; }
+.ps .hako { text-align:center; padding:calc(60px + var(--yo, 0px) / 2) 10px 20px; }
 .ps .big { margin:0 0 6px; font-size:24px; font-weight:800; }
 .ps p { margin:4px 0; line-height:1.6; }
 .ps .nm { margin:18px 24px 26px; }

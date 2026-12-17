@@ -59,7 +59,7 @@
     const kb = ph !== "kekka";
     $("kbU").hidden = !kb; $("udeSetu").hidden = ph !== "hajime";
     const box = $("ude"); box.className = kb ? "ue" : "";
-    box.style.height = ph === "hajime" ? "243px" : "";   // 上の説明の1行があっても、キーボードの位置を変えない
+    box.style.height = ph === "hajime" ? "calc(243px + var(--yo, 0px))" : "";   // 上の説明の1行があっても、キーボードの位置を変えない
     if (kb) {
       document.querySelectorAll("#keyboardBox .key.next").forEach(k => k.classList.remove("next"));
       applyLevelGuide(LV[lv].id);
