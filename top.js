@@ -55,7 +55,8 @@
       while (px > 13 && mei.offsetHeight && (mei.scrollHeight > mei.clientHeight + 1 || yoko())) k.style.fontSize = --px + "px";
       if (mei.scrollHeight > mei.clientHeight + 1) mei.style.height = "auto";
     };
-    $("mei").style.display = k.innerHTML ? "none" : "";   // 「今日は〜」を出すときは名言を出さない（はみ出すため）
+    // 「今日は〜」を出すときは、1行の名言だけ（2行の名言ははみ出すため）
+    if (k.innerHTML) { while (Q[qi].includes("<br>")) qi = (qi + 1) % Q.length; $("mei").innerHTML = Q[qi]; }
     fit(); setTimeout(fit, 50);   // 英語表示は、文字が置きかわったあとにもう一度合わせる
   }
 
