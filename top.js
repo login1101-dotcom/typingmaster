@@ -20,7 +20,7 @@
     const KY = { syokyu: "初級1 人差指のみ", syokyu2: "初級2 人中", cyukyu1: "中級 人中薬小少", jyokyu1: "上級 人中薬小", nihongo: "日本語 単語", bunsho: "日本語 文章", eitango: "英語 単語", eibun: "英語 文章", programming: "プログラミング", kigou: "記号" };
     const all = load("neoRecords", {}), lv = load("neoLastPlayed", {}).lv, L = KY[lv] ? all[lv] || [] : [];
     const kyo = new Date().toDateString(), hi = L.map(r => new Date(r.date).toDateString());
-    $("kyou").textContent = L.length ? `「${KY[lv]}」で　今日 ${hi.filter(d => d === kyo).length}回 ／ 通算 ${new Set(hi).size}日　挑戦した` : "";
+    $("kyou").textContent = L.length ? `「${KY[lv]}」で　今日 ${hi.filter(d => d === kyo).length}回 ／ 通算 ${new Set(hi).size}日　挑戦しました` : "";
   }
 
   /* ---------- 腕試し：指の案内 → 3問 を4回。言葉は各レベルのお題から ---------- */
