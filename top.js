@@ -27,7 +27,14 @@
     const hibi = new Set(Object.keys(KY).flatMap(id => (all[id] || []).map(hiOf))).size;
     const k = $("kyou");
     k.style.fontSize = "";
-    k.innerHTML = kyoLv.length ? `今日は　${kyoLv.map(([id, n]) => `<span class="ky1">「${KY[id]}」で ${n}回</span>`).join("、")}<br>通算 ${hibi}日　挑戦しました！` : "";
+    // 練習時間：記録した時間（ms）。ない古い回は制限時間の設定（∞の回は0）。腕試しの時間も入れる
+    const msOf = r => r.ms > 0 ? r.ms : r.time > 0 ? r.time * 1000 : 0;
+    const zen = Object.keys(KY).flatMap(id => all[id] || []).concat(load("neoUdemeshi", []));
+    const kyoMs = zen.filter(r => hiOf(r) === kyo).reduce((a, r) => a + msOf(r), 0), zenMs = zen.reduce((a, r) => a + msOf(r), 0);
+    const fun = ms => { const m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h ? `${h}時間${m % 60 ? (m % 60) + "分" : ""}` : `${m}分`; };
+    const MOKU = [[10, "基本習得"], [30, "中級者"], [50, "上級"]], nx = MOKU.find(([h]) => zenMs < h * 3600000);
+    const moku = nx ? `${nx[1]}（${nx[0]}時間）まで　あと <b>${fun(Math.ceil((nx[0] * 3600000 - zenMs) / 60000) * 60000)}</b>` : `上級（50時間）達成！`;
+    k.innerHTML = kyoLv.length ? `今日は <b>${fun(kyoMs)}</b>　${kyoLv.map(([id, n]) => `<span class="ky1">「${KY[id]}」で ${n}回</span>`).join("、")}<br>通算 ${hibi}日・<b>${fun(zenMs)}</b>　挑戦しました！<br><span class="moku">${moku}</span>` : "";
     // 名言と同じ大きさ。たくさんのレベルをやって入りきらないときだけ、少しずつ小さくする
     const mei = k.parentElement;
     for (let px = 27; px > 15 && mei.offsetHeight && mei.scrollHeight > mei.clientHeight + 1; ) { px -= 1; k.style.fontSize = px + "px"; }
@@ -85,7 +92,7 @@
   function owari() {
     ph = "kekka";
     const i = st.findIndex(x => !dekita(x)), T = st.reduce((a, x) => ({ ok: a.ok + x.ok, ng: a.ng + x.ng, ms: a.ms + x.ms }), { ok: 0, ng: 0, ms: 0 });
-    kekka = { date: new Date().toISOString(), level: LV[i < 0 ? 3 : i].id, zenbu: i < 0, speed: spd(T), acc: acc(T), lv: st.map(x => [spd(x), acc(x)]) };
+    kekka = { date: new Date().toISOString(), level: LV[i < 0 ? 3 : i].id, zenbu: i < 0, speed: spd(T), acc: acc(T), lv: st.map(x => [spd(x), acc(x)]), ms: Math.round(performance.now() - hajimeta) };
     save("neoUdemeshi", JSON.stringify(load("neoUdemeshi", []).concat(kekka).slice(-100)));
     kiroku("udemeshi_owari", { level: kekka.level, byou: Math.round((performance.now() - hajimeta) / 1000) });
     drawUde();

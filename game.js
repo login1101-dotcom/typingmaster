@@ -357,6 +357,7 @@
       lives: maxLives,
       cpm: cpm,
       time: gameSec,
+      ms: Math.round(performance.now() - gameStart),   // 始めてから終わるまでの時間（漫画の時間も入る）。トップの「練習時間」に使う
       miss: missMap,
       keys: keys,
       practice: practice ? practice.join(",") : undefined
