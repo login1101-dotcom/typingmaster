@@ -39,7 +39,19 @@
       + `<span class="kyr"><span class="kyh">通算では</span><span class="kyb"></span><span><span>挑戦時間は</span> <b>${fun(zenMs)}</b><span>になりました！</span></span><span class="kyb"></span><span><span>継続日数は</span> <b>${hibi}日</b><span>になりました！</span></span></span></span><span class="moku">${moku}</span>` : "";
     // 名言と同じ大きさ。たくさんのレベルをやって入りきらないときだけ、少しずつ小さくする
     const mei = k.parentElement;
-    const fit = () => { k.style.fontSize = ""; mei.style.height = ""; for (let px = 19; px > 17 && mei.offsetHeight && (mei.scrollHeight > mei.clientHeight + 1 || k.scrollWidth > k.clientWidth + 1 || k.offsetWidth > mei.clientWidth - 24); ) { px -= 1; k.style.fontSize = px + "px"; } if (mei.scrollHeight > mei.clientHeight + 1) mei.style.height = "auto"; };
+    const fit = () => {
+      k.style.fontSize = ""; mei.style.height = "";
+      // 下の余白も使う：枠（waku）の下まで箱をのばし、字は24pxから入るところまで小さくする
+      const w = $("waku"), pt = mei.parentElement;
+      if (mei.offsetHeight && innerWidth > 768) { const yo = w.getBoundingClientRect().bottom - 14 - pt.getBoundingClientRect().bottom; if (yo > 0) mei.style.height = (mei.offsetHeight + yo) + "px"; }
+      k.style.fontSize = "24px";
+      // 高さ：入らなければ21pxまで小さくし、それでも入らない日は箱を下にのばす。横：はみ出すときは17pxまで小さくする
+      const yoko = () => k.scrollWidth > k.clientWidth + 1 || k.offsetWidth > mei.clientWidth - 4;
+      let px = 24;
+      while (px > 21 && mei.offsetHeight && (mei.scrollHeight > mei.clientHeight + 1 || yoko())) k.style.fontSize = --px + "px";
+      while (px > 17 && mei.offsetHeight && yoko()) k.style.fontSize = --px + "px";
+      if (mei.scrollHeight > mei.clientHeight + 1) mei.style.height = "auto";
+    };
     fit(); setTimeout(fit, 50);   // 英語表示は、文字が置きかわったあとにもう一度合わせる
   }
 
