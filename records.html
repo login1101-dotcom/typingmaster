@@ -124,6 +124,14 @@
     #viewSum .kura b { display:block; font-size:28px; font-weight:800; line-height:38px; }
     #viewSum .kura b.up { color:#15803d; }
     #viewSum .kura i { font-style:normal; font-size:22px; font-weight:800; line-height:38px; }
+    #viewSum .mini { align-self:stretch; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:10px 14px 0; }
+    #viewSum .mg { border:1px solid #e2e8f0; border-radius:10px; padding:6px 4px 4px; min-height:126px; box-sizing:border-box; }
+    #viewSum .mg svg { display:block; margin:0 auto; overflow:visible; max-width:100%; height:auto; }
+    #viewSum .mt { font-size:13px; font-weight:700; color:#64748b; }
+    #viewSum .mn { font-size:13px; color:#94a3b8; line-height:96px; }
+    #viewSum .mg text { font-family:inherit; }
+    #viewSum .mg .v { font-size:12px; font-weight:800; fill:#111; }
+    #viewSum .mg .ax { font-size:11px; font-weight:700; fill:#64748b; }
     #viewSum .nai { margin-top:8px; font-size:15px; line-height:58px; color:#64748b; }
     #viewSum .yaru { display:inline-block; margin:18px 0 28px; border:2px solid #111; border-radius:8px; padding:7px 24px; font-size:18px; font-weight:800; color:#111; text-decoration:none; }
     #viewSum .yaru:hover { background:#f1f5f9; }
@@ -707,7 +715,25 @@
       $("viewSum").innerHTML = `<p class="sbig">${nm}の練習　${rs.length > 1 ? "どれだけ伸びたか" : "1回目の記録"}</p><div class="nm">` +
         `<div>スピード（キー/秒）${kurabe(ban.filter(([, r]) => okSpeed(r)).map(([i, r]) => [i, Number(r.speed)]), v => v.toFixed(1), "次の練習から出ます")}</div>` +
         `<div>正解率（%）${kurabe(ban.map(([i, r]) => [i, Number(r.acc)]), v => v, "")}</div>` +
-        `<div>苦手なキー<p class="kura"><span><small>最近${Math.min(10, rs.length)}回で、まちがいが多い順</small><b>${weak.length ? weak.join("・") : "なし"}</b></span></p></div></div>`;
+        `<div>苦手なキー<p class="kura"><span><small>最近${Math.min(10, rs.length)}回で、まちがいが多い順</small><b>${weak.length ? weak.join("・") : "なし"}</b></span></p></div></div>` +
+        `<div class="mini">${mini("スピード（キー/秒）", ban.filter(([, r]) => okSpeed(r)).map(([i, r]) => [i, Number(r.speed)]), v => v.toFixed(1))}` +
+        `${mini("正解率（%）", ban.map(([i, r]) => [i, Number(r.acc)]), v => v)}` +
+        `${mini("まちがい（回）", ban.map(([i, r]) => [i, Object.values(r.miss || {}).reduce((x, y) => x + y, 0)]), v => v)}</div>`;
+    }
+    // かんたんなグラフ：横＝何回目、縦＝数字。点にマウスをのせると、何回目の数字かが出る
+    function mini(name, V, kata) {
+      const W = 210, H = 96, pl = 8, pr = 8, pt = 22, pb = 18;
+      if (V.length < 2) return `<div class="mg"><p class="mt">${name}</p><p class="mn">2回以上の記録で出ます</p></div>`;
+      const ys = V.map(v => v[1]), lo = Math.min(...ys), hi = Math.max(...ys), pad = (hi - lo) * 0.15 || 1;
+      const x = k => pl + (W - pl - pr) * k / (V.length - 1), y = v => pt + (H - pt - pb) * (1 - (v - lo + pad) / (hi - lo + pad * 2));
+      const pts = V.map((v, k) => `${x(k).toFixed(1)},${y(v[1]).toFixed(1)}`).join(" ");
+      const dot = V.length <= 30 ? V.map((v, k) => `<circle cx="${x(k)}" cy="${y(v[1])}" r="4" fill="#2563eb" stroke="#fff" stroke-width="2"><title>${v[0]}回目：${kata(v[1])}</title></circle>`).join("") : "";
+      const a = V[0], z = V[V.length - 1];
+      return `<div class="mg"><p class="mt">${name}</p><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${name}：${a[0]}回目 ${kata(a[1])}、最新 ${kata(z[1])}">` +
+        `<line x1="${pl}" x2="${W - pr}" y1="${H - pb + 4}" y2="${H - pb + 4}" stroke="#e2e8f0"/>` +
+        `<polyline points="${pts}" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${dot}` +
+        `<text x="${x(0)}" y="${y(a[1]) - 9}" text-anchor="start" class="v">${kata(a[1])}</text><text x="${x(V.length - 1)}" y="${y(z[1]) - 9}" text-anchor="end" class="v">${kata(z[1])}</text>` +
+        `<text x="${pl}" y="${H - 1}" text-anchor="start" class="ax">${a[0]}回目</text><text x="${W - pr}" y="${H - 1}" text-anchor="end" class="ax">${z[0]}回目</text></svg></div>`;
     }
     function fold(on) { document.querySelector(".rbox").classList.toggle("fold", on); }
 
