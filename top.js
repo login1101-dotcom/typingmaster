@@ -7,20 +7,6 @@
   const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const kiroku = (n, d) => { try { if (typeof gtag === "function") gtag("event", n, d); } catch (e) {} };
   const NAME = { syokyu: "初級1", syokyu2: "初級2", cyukyu1: "中級", jyokyu1: "上級", nihongo: "日本語 単語", bunsho: "日本語 文章", eitango: "英語 単語", eibun: "英語 文章", programming: "プログラミング", kigou: "記号" };
-  const hi = d => { d = new Date(d); return `${d.getMonth() + 1}/${d.getDate()}`; };
-
-  /* ---------- 成長のまとめ（いちばん最近に遊んだ練習の、はじめ → 今） ---------- */
-  function seichou() {
-    const all = load("neoRecords", {});
-    let lv = load("neoLastPlayed", {}).lv;
-    if (!lv || !(all[lv] || []).length) lv = Object.keys(all).filter(k => NAME[k] && (all[k] || []).length).pop();
-    if (!lv || !NAME[lv]) return null;
-    const futsu = all[lv].filter(r => !r.practice), rs = futsu.length ? futsu : all[lv];
-    const miss = {};
-    rs.slice(-10).forEach(r => Object.entries(r.miss || {}).forEach(([k, n]) => miss[k] = (miss[k] || 0) + n));
-    return { lv, name: NAME[lv], n: rs.length, a: rs[0], z: rs[rs.length - 1], weak: Object.entries(miss).sort((x, y) => y[1] - x[1]).slice(0, 3).map(x => x[0]) };
-  }
-  const maeUde = () => load("neoUdemeshi", []).slice(-1)[0];
 
   /* ---------- Top ---------- */
   const Q = ["成功は挑戦の山の頂にあります", "失敗など存在しません。<br>成功するまで挑戦するだけです", "挑戦と失敗の繰り返し<br>そしてたまに訪れる成功をまとめて<wbr>人生と呼びます", "挑戦のない成功は存在しません", "成功は、失敗の壁の向こう側にある", "同じ事の繰り返しでは変化はありません。<br>少しずつ前進しましょう"];
@@ -28,18 +14,6 @@
   function drawTop() {
     qi = (qi + 1) % Q.length;
     $("mei").innerHTML = Q[qi];
-  }
-
-  /* ---------- 成長記録 ---------- */
-  function drawSeichou() {
-    const s = seichou(), u = maeUde();
-    const mae = u ? `<p class="mae">前回の腕試し（${hi(u.date)}）：${NAME[u.level]}から　${Number(u.speed).toFixed(1)}キー/秒　正解率 ${u.acc}%</p>` : "";
-    if (!s) {
-      $("seichou").innerHTML = `<p class="big">まだ練習の記録がありません</p><p>練習をすると、ここに伸びが出ます。</p><p style="margin-top:18px"><button type="button" class="go" data-tab="${u ? "r" : "u"}">${u ? "練習をする" : "腕試しをする"}</button></p>${mae}`;
-      return;
-    }
-    const ya = (a, z) => s.n > 1 ? `${a} → <u>${z}</u>` : z;
-    $("seichou").innerHTML = `<p class="big">${s.name}　${s.n > 1 ? "はじめ → 今" : "1回目の記録"}</p><div class="nm"><div>スピード（キー/秒）<b>${ya(Number(s.a.speed).toFixed(1), Number(s.z.speed).toFixed(1))}</b></div><div>正解率（%）<b>${ya(s.a.acc, s.z.acc)}</b></div><div>苦手なキー<b>${s.weak.length ? s.weak.map(k => k.replace("<", "&lt;")).join("・") : "なし"}</b></div></div><a class="go" href="/records">あなたの成長記録をくわしく見る</a>${mae}`;
   }
 
   /* ---------- 腕試し：指の案内 → 3問 を4回。言葉は各レベルのお題から ---------- */
@@ -115,6 +89,7 @@
   let tab = waku.dataset.tab;
   window.neoTab = () => tab;
   function show(t) {
+    if (t === "s") { location.href = "/records"; return; }   // 成長記録は「あなたの成長記録」のページ（同じ5つのタブがついている）
     if (window.neoPlaying && neoPlaying()) {   // ゲームの途中：ページを開き直す（それまでの分は、ページを離れたときと同じように記録される）
       save("neoTab", t); location.href = "/"; return;
     }
@@ -126,7 +101,6 @@
     if (t === "u") { neoToStart(); $("kbU").appendChild($("kbCard")); drawUde(); }
     if (t === "r") { $("kbR").appendChild($("kbCard")); neoApplyBg(); }
     if (t === "t") drawTop();
-    if (t === "s") drawSeichou();
     scrollTo(0, 0);
   }
   document.querySelector(".game-wrap").addEventListener("click", e => {
@@ -134,7 +108,7 @@
     if (!b || b === waku) return;
     b.blur();
     const d = b.dataset;
-    if (d.tab) { show(d.tab); kiroku("tab_hiraku", { tab: { t: "top", u: "udemeshi", r: "renshu", s: "seichou", k: "kiji" }[d.tab] }); }
+    if (d.tab) { kiroku("tab_hiraku", { tab: { t: "top", u: "udemeshi", r: "renshu", s: "seichou", k: "kiji" }[d.tab] }); show(d.tab); }
     else if (d.ude === "hajimeru") hajimeru();
     else if (d.ude === "tsugi") mondai();
     else if (d.ude === "renshu") { const l = kekka.level; show("r"); neoSetLevel(l); }

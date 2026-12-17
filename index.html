@@ -424,7 +424,7 @@
     @media (max-width: 1399px) { .starthint { white-space: normal; max-width: calc(50% - 137px); justify-content: flex-end; line-height: 17px; } }
     @media (max-width: 768px) { .starthint { display: none !important; } }
   </style>
-  <link rel="stylesheet" href="top.css?v=6">
+  <link rel="stylesheet" href="top.css?v=7">
 </head>
 <body>
 
@@ -471,7 +471,7 @@
       var t = "t";
       try {
         var p = new URLSearchParams(location.search), m = localStorage.getItem("neoTab"), k = localStorage.getItem("neoRecords");
-        t = p.get("level") || p.get("practice") ? "r" : /^[tursk]$/.test(m || "") ? m : k && k !== "{}" ? "r" : "t";
+        t = p.get("level") || p.get("practice") ? "r" : /^[turk]$/.test(m || "") ? m : k && k !== "{}" ? "r" : "t";
       } catch (e) {}
       document.getElementById("waku").dataset.tab = t;
       document.querySelectorAll(".t5 button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === t); b.setAttribute("aria-selected", b.dataset.tab === t); });
@@ -491,11 +491,6 @@
       <p class="setu" id="udeSetu">1分で今の自分のレベルがわかります</p>
       <div id="ude"></div>
       <div id="kbU"></div>
-    </div>
-
-    <div class="ps">
-      <p class="setu">成長が図と数値で明確にわかります</p>
-      <div class="hako" id="seichou"></div>
     </div>
 
     <div class="pr">
@@ -641,9 +636,9 @@
   <script src="romaji.js?v=3"></script>
   <script src="game.js?v=82"></script>
   <script src="start.js"></script>
-<script src="top.js?v=8"></script>
+<script src="top.js?v=9"></script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=28"></script>
+<script src="newbadge.js?v=29"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>

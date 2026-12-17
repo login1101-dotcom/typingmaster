@@ -11,7 +11,7 @@
 .t5 .on:first-child::before, .t5 .on:last-child::after { display:none; }
 .waku { box-sizing:border-box; min-height:550px; border:2px solid #1e293b; border-top:0; border-radius:0 0 12px 12px; background:#fff; color:#111; }
 .waku > div { display:none; }
-.waku[data-tab="t"] > .pt, .waku[data-tab="u"] > .pu, .waku[data-tab="r"] > .pr, .waku[data-tab="s"] > .ps, .waku[data-tab="k"] > .pk { display:block; }
+.waku[data-tab="t"] > .pt, .waku[data-tab="u"] > .pu, .waku[data-tab="r"] > .pr, .waku[data-tab="k"] > .pk { display:block; }
 .waku .setu { margin:0; padding:7px 16px 6px 24px; text-align:left; font-size:17px; font-weight:600; color:#334155; line-height:22px; }
 .waku .go { display:inline-block; border:2px solid #111; border-radius:10px; background:#fff; color:#111; box-shadow:0 0 12px #fbbf24; font-family:inherit; font-weight:800; font-size:18px; line-height:1.5; padding:8px 34px; cursor:pointer; text-decoration:none; }
 .waku .lk { border:0; background:none; color:#2563eb; font-family:inherit; font-size:16px; font-weight:700; text-decoration:underline; cursor:pointer; }
@@ -94,15 +94,7 @@
 }
 @media (min-width:1400px) { #slotLB, #slotRB { box-sizing:border-box; min-height:calc(296px + var(--yo)); } }   /* 下の広告の枠も、下の線をそろえる */
 
-/* 成長記録・記事 */
-.ps .hako { text-align:center; padding:calc(60px + var(--yo, 0px) / 2) 10px 20px; }
-.ps .big { margin:0 0 6px; font-size:24px; font-weight:800; }
-.ps p { margin:4px 0; line-height:1.6; }
-.ps .nm { margin:18px 24px 26px; }
-.ps .nm div { padding:14px 4px; }
-.ps .nm b { font-size:26px; line-height:1.5; }
-.ps .nm b u { text-decoration:none; color:#15803d; }
-.ps .mae { margin-top:30px; font-weight:700; color:#334155; }
+/* 記事 */
 .pk .content-card { box-shadow:none !important; border-radius:0; padding:0 18px 12px !important; }
 .pk .motto { text-align:center; margin:14px 0 2px; }
 
@@ -130,5 +122,4 @@
   .waku .nm div { font-size:13px; }
   .pu table { font-size:13px; }
   .pu td, .pu th { padding:5px 3px; }
-  .ps .hako { padding-top:24px; }
 }

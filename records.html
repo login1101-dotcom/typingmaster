@@ -16,7 +16,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="common.css?v=48">
   <link rel="stylesheet" href="keyboard.css?v=101">
-  <link rel="stylesheet" href="top.css?v=6">
+  <link rel="stylesheet" href="top.css?v=7">
   <style>
     body { background:#f8fafc; }
     .wrap { max-width: 1000px; margin: 0 auto 40px; padding: 0 12px; }
@@ -91,17 +91,14 @@
     /* トップの「② スペースキーでスタート」と同じ場所・同じ形 */
     .rbox .totop { align-self:center; margin-top:0; font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:6px 16px; text-decoration:none; background:#fff; line-height:normal; box-sizing:border-box; width:240px; text-align:center; }
     .rbox .totop:hover { background:#f1f5f9; }
-    /* 箱のいちばん下（トップのスタートの場所）：見方を切りかえるボタン2つ */
+    /* 箱のいちばん下（トップのスタートの場所）：見方を切りかえるボタン3つ。3つで、上のレベルのボタンの列と同じはば */
     /* 「キーボードで確認する」「データで確認する」を押したら、選んでいる項目と2つのボタンだけ残して、たたむ。もう一度押すと開く */
     .card.rbox.fold { height:auto; }
     .rbox.fold .levels .lvrow:not(:has(button.on)), .rbox.fold .levels button:not(.on) { display:none; }   /* 選んでいる項目だけを中央に残す */
-    .rbox .viewbtns { display:flex; gap:8px; justify-content:center; position:relative; }
-    /* 「記録をみる→」：ボタンの左。どちらかを押したら消す（ボタンの位置は動かさない） */
-    .viewhint { position:absolute; right:calc(50% + 253px); top:50%; transform:translateY(-50%); font-size:16px; font-weight:900; color:#e11d48; white-space:nowrap; }
-    .viewbtns:has(.vbtn.on) .viewhint { display:none; }
-    @media (max-width: 1399px) { .viewhint { font-size:13px; right:calc(50% + 248px); } }
-    @media (max-width: 768px) { .viewhint { display:none; } }
-    .rbox .vbtn { box-sizing:border-box; width:240px; height:39px; font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:0; background:#fff; cursor:pointer; font-family:inherit; line-height:normal; }   /* 高さ39・間8は、上のレベルのボタンと同じ */
+    .rbox .viewbtns { display:flex; gap:8px; justify-content:center; align-self:center; width:704px; max-width:100%; }
+    @media (max-width: 1399px) { .rbox .viewbtns { width:654px; } }
+    @media (max-width: 768px) { .rbox .viewbtns { width:100%; flex-wrap:wrap; } .rbox .vbtn { flex:0 0 240px !important; } }
+    .rbox .vbtn { box-sizing:border-box; flex:1 1 0; max-width:240px; height:39px; font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:0; background:#fff; cursor:pointer; font-family:inherit; line-height:normal; }   /* 高さ39・間8は、上のレベルのボタンと同じ */
     .rbox .vbtn:hover { background:#f1f5f9; }
     .rbox .vbtn.on { background:#2563eb; border-color:#2563eb; color:#fff; }   /* 選んだほうは青に白い文字（レベルのボタンと同じ青） */
     .rbox .viewbtns:has(.vbtn.on) .vbtn:not(.on) { border-color:#2563eb; color:#2563eb; }   /* もう一方は白に青い文字 */
@@ -111,12 +108,21 @@
     .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn:hover { background:#fff3bf; }
     @keyframes vglow { 0%, 100% { box-shadow:0 0 0 0 rgba(255,193,7,0); } 45% { box-shadow:0 0 12px 4px rgba(255,193,7,.85); } }
     @keyframes vshine { 0%, 10% { transform:translateX(-110%); } 55%, 100% { transform:translateX(235%); } }
-    .viewhint { animation:vhint 1.2s ease-in-out infinite; }
-    @keyframes vhint { 0%, 100% { margin-right:4px; } 50% { margin-right:-3px; } }
-    @media (prefers-reduced-motion: reduce) { .viewhint, .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn, .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn::after { animation:none; } .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn { box-shadow:0 0 10px 3px rgba(255,193,7,.8); } }   /* 動きを減らす設定の人には、光だけ */
+    @media (prefers-reduced-motion: reduce) { .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn, .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn::after { animation:none; } .rbox .viewbtns:not(:has(.vbtn.on)) .vbtn { box-shadow:0 0 10px 3px rgba(255,193,7,.8); } }   /* 動きを減らす設定の人には、光だけ */
     .vbox { margin-top:6px; border:2px solid #1e293b; border-radius:12px; background:#fff; padding:6px; margin-bottom:5px; }
     .vbox > .card { margin-bottom:5px; }
     .vbox > .card:last-child { margin-bottom:0; }
+    /* まとめ：はじめ → 今 の数字3つと、前回の腕試し。箱の高さはキーボードの箱と同じ */
+    #viewSum { box-sizing:border-box; min-height:412px; text-align:center; color:#111; }
+    #viewSum:not([style*="none"]) { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    #viewSum .sbig { margin:0; font-size:24px; font-weight:800; }
+    #viewSum .nm { align-self:stretch; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:20px 24px 28px; }
+    #viewSum .nm div { border:1px solid #cbd5e1; border-radius:10px; padding:14px 4px; font-size:16px; font-weight:700; }
+    #viewSum .nm b { display:block; font-size:26px; font-weight:800; line-height:1.5; }
+    #viewSum .nm u { text-decoration:none; color:#15803d; }
+    #viewSum .mae { margin:0; font-size:16px; font-weight:700; color:#334155; }
+    #viewSum .yaru { display:inline-block; margin:18px 0 28px; border:2px solid #111; border-radius:8px; padding:7px 24px; font-size:18px; font-weight:800; color:#111; text-decoration:none; }
+    #viewSum .yaru:hover { background:#f1f5f9; }
     /* データの項目は折りたたみ：見出しを押すと開く（コツページと同じ形） */
     #viewData > .card { border:2px solid #cbd5e1; border-radius:10px; padding:0; }
     /* 全部閉じているとき、外側の箱の高さをキーボードの箱と同じ412に（412－枠と余白16－すき間5×6＝366 を7つで割り、枠4を引く） */
@@ -411,8 +417,9 @@
     </div>
     <div class="card topbar rbox">
       <div class="levels" id="levels"></div>
-      <div class="viewbtns"><span class="viewhint">記録をみる→</span><button type="button" class="vbtn" data-view="kb">キーボードで確認する</button><button type="button" class="vbtn" data-view="data">データで確認する</button></div>
+      <div class="viewbtns"><button type="button" class="vbtn" data-view="sum">まとめで確認する</button><button type="button" class="vbtn" data-view="kb">キーボードで確認する</button><button type="button" class="vbtn" data-view="data">データで確認する</button></div>
     </div>
+    <div class="vbox" id="viewSum" style="display:none"></div>
     <div class="vbox" id="viewKb">
     <div class="card" id="kbCard">
       <div class="legend"><span id="lgName" hidden>まちがえた回数：</span><span class="koi">間違いが多いキーは色が濃くなっています</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span></div>
@@ -673,8 +680,23 @@
         if (document.querySelector(".rbox").classList.contains("fold")) return fold(false);   // たたんでいるときに押すと、開いて選び直せる
         stop(); try { localStorage.setItem("neoRecPickAt", Date.now()); } catch (e) {} level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
         idx = Math.max(0, list().length - 1); renderLevels(); show();
-        fold(view !== "");   // どちらかを見ているときは、選んだらまたたたむ
+        fold(view !== "");   // どれかを見ているときは、選んだらまたたたむ
       });
+      renderSum();
+    }
+    // まとめ：選んでいるレベルの、はじめ → 今（苦手なキーの練習の回は、ふつうの回があれば入れない）と、前回の腕試し
+    function renderSum() {
+      const nm = id => { const l = LEVELS.find(x => x[0] === id); return grpOfLv(id) === "yubi" ? l[1] : (l[1] + " " + l[2]).trim(); };
+      let u = null; try { u = JSON.parse(localStorage.getItem("neoUdemeshi") || "[]").slice(-1)[0]; } catch (e) {}
+      const ud = u && okLv(u.level) ? new Date(u.date) : null;
+      const mae = ud ? `<p class="mae">前回の腕試し（${ud.getMonth() + 1}/${ud.getDate()}）：${nm(u.level)}から　${Number(u.speed).toFixed(1)}キー/秒　正解率 ${Number(u.acc)}%</p>` : "";
+      const L = list(), futsu = L.filter(r => !r.practice), rs = futsu.length ? futsu : L;
+      if (!rs.length) { $("viewSum").innerHTML = `<p class="sbig">「${nm(level)}」の記録は、まだありません</p><a class="yaru" href="/?level=${level}">練習をする</a>${mae}`; return; }
+      const a = rs[0], z = rs[rs.length - 1], miss = {};
+      rs.slice(-10).forEach(r => Object.entries(r.miss || {}).forEach(([k, n]) => miss[k] = (miss[k] || 0) + n));
+      const weak = Object.entries(miss).sort((x, y) => y[1] - x[1]).slice(0, 3).map(x => x[0].replace("<", "&lt;"));
+      const ya = (x, y) => rs.length > 1 ? `${x} → <u>${y}</u>` : y;
+      $("viewSum").innerHTML = `<p class="sbig">${nm(level)}　${rs.length > 1 ? "はじめ → 今" : "1回目の記録"}</p><div class="nm"><div>スピード（キー/秒）<b>${ya(Number(a.speed).toFixed(1), Number(z.speed).toFixed(1))}</b></div><div>正解率（%）<b>${ya(a.acc, z.acc)}</b></div><div>苦手なキー<b>${weak.length ? weak.join("・") : "なし"}</b></div></div>${mae}`;
     }
     function fold(on) { document.querySelector(".rbox").classList.toggle("fold", on); }
 
@@ -700,7 +722,7 @@
 
     /* ---------- キーごとのくわしい数（新しい記録だけに入っている） ---------- */
     let mode = "one";          // "total"＝通算、"one"＝1回ずつ
-    let view = "";   // ""＝まだ選んでいない（箱が開いている）／"kb"＝キーボードで確認／"data"＝データで確認
+    let view = "";   // ""＝まだ選んでいない（箱が開いている）／"sum"＝まとめで確認／"kb"＝キーボードで確認／"data"＝データで確認
     let selKey = null;         // キーボードで押したキー
     const keyRecs = () => list().filter(r => r.keys);
     function aggKeys(recs) {
@@ -914,6 +936,7 @@
     function renderView() {
       document.querySelectorAll(".viewbtns .vbtn").forEach(t => t.classList.toggle("on", t.dataset.view === view));
       fold(view !== "");
+      $("viewSum").style.display = view === "sum" ? "" : "none";
       $("viewKb").style.display = view === "kb" ? "" : "none";
       $("viewData").style.display = view === "data" ? "" : "none";
       if (view === "data") renderData(); else closeData();   // ほかへ移ったら、項目の一覧にもどしておく
@@ -962,7 +985,7 @@
       </div>
   </div></div>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=28"></script>
+<script src="newbadge.js?v=29"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>
