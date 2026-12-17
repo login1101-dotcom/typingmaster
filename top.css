@@ -34,7 +34,7 @@
 /* 今日（左の表）と通算（右）を並べ、下に次の目安。名言より小さめ。入りきらない日は top.js が少しずつ小さくする */
 .pt .mei .kyou { font-size:19px; line-height:1.45; }
 .pt .mei .kyou .kyw { display:flex; justify-content:center; align-items:flex-start; gap:24px; }   /* 「今日は」と「通算では」の行をそろえる */
-.pt .mei:has(.kyw) { padding:0 8px; gap:8px; }
+.pt .mei:has(.kyw) { padding:0 8px; gap:8px; align-content:start; }   /* 「今日は〜」の枠は、上の4つの箱と同じすきま（6px）で下に置く */
 .pt .mei .kyou:not(:empty) { border:1.5px solid #cbd5e1; border-radius:10px; padding:6px 18px 5px; }   /* 「今日は」から「です！」までを普通の枠で囲む */
 .pt .mei .kyou .kyw::before { content:""; order:1; align-self:center; width:1px; height:4.5em; background:#cbd5e1; }   /* 今日と通算のあいだの、うすい短い線 */
 .pt .mei .kyou .kyr { order:2; }
@@ -47,6 +47,7 @@
 .pt .mei .kyou .pace { display:block; font-size:.86em; color:#92400e; }   /* 今のペースなら あと○日 */
 .pt .mei .kyou .kyt .ksen { grid-column:1 / -1; border-top:1px solid #94a3b8; margin:2px 0; }
 .pt .mei .kyou .kyb { height:1em; }
+.pt .mei .kyou .kyb2 { height:.5em; }   /* 「通算では」の下のすきまは半分 */
 .pt .mei .kyou .kyr > span:not(.kyh):not(.kyb) { padding-left:1em; white-space:nowrap; }
 .pt .mei .kyou b { color:#111; }
 .pt .mei .kyou .moku { display:block; margin-top:3px; font-size:1.1em; color:#b45309; }   /* 次の目安（10・30・50時間）まで */
