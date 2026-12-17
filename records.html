@@ -719,7 +719,7 @@
       };
       const ban = rs.map((r, i) => [i + 1, r]);
       const TNM = { syokyu: "初級1 人差し指だけ", syokyu2: "初級2 人差し指と中指", cyukyu1: "中級 人差し指と中指と薬指", jyokyu1: "上級 すべての指" };   // 見出しは、使う指まで書く
-      $("viewSum").innerHTML = `<p class="sbig">${TNM[level] || nm}の練習結果まとめ</p><div class="nm">` +
+      $("viewSum").innerHTML = `<p class="sbig">${TNM[level] || nm}　の練習結果　まとめ</p><div class="nm">` +
         `<div>スピード（キー/秒）${kurabe(ban.filter(([, r]) => okSpeed(r)).map(([i, r]) => [i, Number(r.speed)]), v => v.toFixed(1), "次の練習から出ます")}</div>` +
         `<div>正解率（%）${kurabe(ban.map(([i, r]) => [i, Number(r.acc)]), v => v, "")}</div>` +
         `<div>苦手なキー<p class="kura"><span><small>最近${nRecs}回・${kRecs.length ? "まちがえた割合が高い順" : "まちがいが多い順"}</small><b>${weak.length ? weak.join("・") : "なし"}</b></span></p></div></div>` +
@@ -1039,7 +1039,7 @@
   </div></div>
 <script src="adalign.js?v=2"></script>
 <script src="newbadge.js?v=35"></script>
-<script src="lang.js?v=5"></script>
+<script src="lang.js?v=6"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>

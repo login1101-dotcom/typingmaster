@@ -242,7 +242,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     [/^(\d+)回$/, (m, a) => `${a}×`],
     [/^(\d+)回中$/, (m, a) => `${a} typed,`],
     [/^「(.+)」まで あと$/, (m, a) => `To “${T(a)}”:\u00a0`],
-    [/^(.+)の練習結果まとめ$/, (m, a) => `${T(a)} — practice summary`],
+    [/^(.+?) ?の練習結果 ?まとめ$/, (m, a) => `${T(a)} — practice summary`],
     [/^(.+)の練習 (.+)$/, (m, a, b) => tr(a) == null ? null : `${T(a)} — ${T(b)}`],
     [/^最近(\d+)回・(.+)$/, (m, a, b) => `Last ${a} · ${T(b)}`],
     [/^「(.+)」の練習の記録は、まだありません$/, (m, a) => `No “${T(a)}” practice records yet`],
