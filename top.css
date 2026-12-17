@@ -35,6 +35,7 @@
 .pu .ue { height:278px; display:flex; flex-direction:column; text-align:center; }
 .pu .naka { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; }
 .pu .naka p { margin:0; font-size:18px; line-height:1.5; }
+.pu .naka .mae { margin-top:14px; font-size:16px; font-weight:700; color:#475569; }
 .pu .naka .big { font-size:26px; font-weight:800; margin-bottom:6px; }
 /* スペースキーのボタンは、練習の「スペースキーでスタート」と同じ場所・同じ大きさ。となりのリンクも、練習の右の案内と同じ場所 */
 .pu .naka:has(.go) { position:relative; padding-bottom:52px; }

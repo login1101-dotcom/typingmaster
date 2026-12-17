@@ -8,6 +8,8 @@
   const kiroku = (n, d) => { try { if (typeof gtag === "function") gtag("event", n, d); } catch (e) {} };
   const NAME = { syokyu: "初級1", syokyu2: "初級2", cyukyu1: "中級", jyokyu1: "上級", nihongo: "日本語 単語", bunsho: "日本語 文章", eitango: "英語 単語", eibun: "英語 文章", programming: "プログラミング", kigou: "記号" };
 
+  const hi = d => { d = new Date(d); return `${d.getMonth() + 1}/${d.getDate()}`; };
+
   /* ---------- Top ---------- */
   const Q = ["成功は挑戦の山の頂にあります", "失敗など存在しません。<br>成功するまで挑戦するだけです", "挑戦と失敗の繰り返し<br>そしてたまに訪れる成功をまとめて<wbr>人生と呼びます", "挑戦のない成功は存在しません", "成功は、失敗の壁の向こう側にある", "同じ事の繰り返しでは変化はありません。<br>少しずつ前進しましょう"];
   let qi = Math.floor(Math.random() * Q.length);
@@ -39,7 +41,9 @@
       applyLevelGuide(LV[lv].id);
     }
     if (ph === "hajime") {
-      box.innerHTML = `<div class="naka"><p class="big">12問出題されます</p><p>手元を見ずに、指定された使う指でタイピングしてください</p><button type="button" class="go" data-ude="hajimeru">スペースキーを押すと開始</button></div>`;
+      const u = load("neoUdemeshi", []).slice(-1)[0];
+      const mae = u && NAME[u.level] ? `<p class="mae">前回の腕試し（${hi(u.date)}）：${NAME[u.level]}から　${Number(u.speed).toFixed(1)}キー/秒　正解率 ${Number(u.acc)}%</p>` : "";
+      box.innerHTML = `<div class="naka"><p class="big">12問出題されます</p><p>手元を見ずに、指定された使う指でタイピングしてください</p>${mae}<button type="button" class="go" data-ude="hajimeru">スペースキーを押すと開始</button></div>`;
       return;
     }
     if (ph === "kekka") {

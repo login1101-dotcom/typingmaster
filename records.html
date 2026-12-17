@@ -16,7 +16,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="common.css?v=48">
   <link rel="stylesheet" href="keyboard.css?v=101">
-  <link rel="stylesheet" href="top.css?v=7">
+  <link rel="stylesheet" href="top.css?v=8">
   <style>
     body { background:#f8fafc; }
     .wrap { max-width: 1000px; margin: 0 auto 40px; padding: 0 12px; }
@@ -116,11 +116,15 @@
     #viewSum { box-sizing:border-box; min-height:412px; text-align:center; color:#111; }
     #viewSum:not([style*="none"]) { display:flex; flex-direction:column; align-items:center; justify-content:center; }
     #viewSum .sbig { margin:0; font-size:24px; font-weight:800; }
-    #viewSum .nm { align-self:stretch; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:20px 24px 28px; }
+    #viewSum .nm { align-self:stretch; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:20px 14px 0; }
     #viewSum .nm div { border:1px solid #cbd5e1; border-radius:10px; padding:14px 4px; font-size:16px; font-weight:700; }
-    #viewSum .nm b { display:block; font-size:26px; font-weight:800; line-height:1.5; }
-    #viewSum .nm u { text-decoration:none; color:#15803d; }
-    #viewSum .mae { margin:0; font-size:16px; font-weight:700; color:#334155; }
+    #viewSum p { margin:0; }
+    #viewSum .kura { display:flex; justify-content:center; align-items:flex-end; gap:10px; margin-top:8px; }
+    #viewSum .kura small { display:block; font-size:13px; font-weight:700; color:#64748b; line-height:20px; }
+    #viewSum .kura b { display:block; font-size:28px; font-weight:800; line-height:38px; }
+    #viewSum .kura b.up { color:#15803d; }
+    #viewSum .kura i { font-style:normal; font-size:22px; font-weight:800; line-height:38px; }
+    #viewSum .nai { margin-top:8px; font-size:15px; line-height:58px; color:#64748b; }
     #viewSum .yaru { display:inline-block; margin:18px 0 28px; border:2px solid #111; border-radius:8px; padding:7px 24px; font-size:18px; font-weight:800; color:#111; text-decoration:none; }
     #viewSum .yaru:hover { background:#f1f5f9; }
     /* データの項目は折りたたみ：見出しを押すと開く（コツページと同じ形） */
@@ -684,19 +688,26 @@
       });
       renderSum();
     }
-    // まとめ：選んでいるレベルの、はじめ → 今（苦手なキーの練習の回は、ふつうの回があれば入れない）と、前回の腕試し
+    // まとめ：選んでいるレベルの練習の、1回目と最新（苦手なキーの練習の回は、ふつうの回があれば入れない）
+    // スピードは、時間切れのあった古い記録（正しく計算できていない）を使わない
+    const okSpeed = r => Number(r.speed) > 0 && (r.sp === 2 || !r.timeouts);
     function renderSum() {
-      const nm = id => { const l = LEVELS.find(x => x[0] === id); return grpOfLv(id) === "yubi" ? l[1] : (l[1] + " " + l[2]).trim(); };
-      let u = null; try { u = JSON.parse(localStorage.getItem("neoUdemeshi") || "[]").slice(-1)[0]; } catch (e) {}
-      const ud = u && okLv(u.level) ? new Date(u.date) : null;
-      const mae = ud ? `<p class="mae">前回の腕試し（${ud.getMonth() + 1}/${ud.getDate()}）：${nm(u.level)}から　${Number(u.speed).toFixed(1)}キー/秒　正解率 ${Number(u.acc)}%</p>` : "";
+      const l = LEVELS.find(x => x[0] === level), nm = grpOfLv(level) === "yubi" ? l[1] : (l[1] + " " + l[2]).trim();
       const L = list(), futsu = L.filter(r => !r.practice), rs = futsu.length ? futsu : L;
-      if (!rs.length) { $("viewSum").innerHTML = `<p class="sbig">「${nm(level)}」の記録は、まだありません</p><a class="yaru" href="/?level=${level}">練習をする</a>${mae}`; return; }
-      const a = rs[0], z = rs[rs.length - 1], miss = {};
+      if (!rs.length) { $("viewSum").innerHTML = `<p class="sbig">「${nm}」の練習の記録は、まだありません</p><a class="yaru" href="/?level=${level}">練習をする</a>`; return; }
+      const miss = {};
       rs.slice(-10).forEach(r => Object.entries(r.miss || {}).forEach(([k, n]) => miss[k] = (miss[k] || 0) + n));
       const weak = Object.entries(miss).sort((x, y) => y[1] - x[1]).slice(0, 3).map(x => x[0].replace("<", "&lt;"));
-      const ya = (x, y) => rs.length > 1 ? `${x} → <u>${y}</u>` : y;
-      $("viewSum").innerHTML = `<p class="sbig">${nm(level)}　${rs.length > 1 ? "はじめ → 今" : "1回目の記録"}</p><div class="nm"><div>スピード（キー/秒）<b>${ya(Number(a.speed).toFixed(1), Number(z.speed).toFixed(1))}</b></div><div>正解率（%）<b>${ya(a.acc, z.acc)}</b></div><div>苦手なキー<b>${weak.length ? weak.join("・") : "なし"}</b></div></div>${mae}`;
+      const kurabe = (V, kata, nai) => {   // V＝[何回目, 数字] の並び
+        if (!V.length) return `<p class="nai">${nai}</p>`;
+        const a = V[0], z = V[V.length - 1], hako = (na, v, up) => `<span><small>${na}</small><b class="${up ? "up" : ""}">${kata(v)}</b></span>`;
+        return `<p class="kura">${hako(a[0] + "回目", a[1])}${V.length > 1 ? `<i>→</i>${hako("最新", z[1], z[1] > a[1])}` : ""}</p>`;
+      };
+      const ban = rs.map((r, i) => [i + 1, r]);
+      $("viewSum").innerHTML = `<p class="sbig">${nm}の練習　${rs.length > 1 ? "どれだけ伸びたか" : "1回目の記録"}</p><div class="nm">` +
+        `<div>スピード（キー/秒）${kurabe(ban.filter(([, r]) => okSpeed(r)).map(([i, r]) => [i, Number(r.speed)]), v => v.toFixed(1), "次の練習から出ます")}</div>` +
+        `<div>正解率（%）${kurabe(ban.map(([i, r]) => [i, Number(r.acc)]), v => v, "")}</div>` +
+        `<div>苦手なキー<p class="kura"><span><small>最近${Math.min(10, rs.length)}回で、まちがいが多い順</small><b>${weak.length ? weak.join("・") : "なし"}</b></span></p></div></div>`;
     }
     function fold(on) { document.querySelector(".rbox").classList.toggle("fold", on); }
 

@@ -232,7 +232,11 @@
     raf = requestAnimationFrame(tick);
   }
 
+  // 最後まで打てなかった言葉も、打った分のキーは数えるので、かかった時間も足す（足さないと、実際より速く出てしまう）
+  function tochuTime() { if (state === "play" && matcher && !matcher.isDone()) typeMs += performance.now() - startAt; }
+
   function passBy() {
+    tochuTime();
     state = "show";
     $("word").className = "word pass";
     timeouts++; wordRun = 0;
@@ -347,6 +351,7 @@
       godMs: clear ? Math.round(godMs) : null,
       words: cleared,
       speed: sec > 0 ? Math.round(okKeys / sec * 10) / 10 : 0,
+      sp: 2,   // 2＝時間切れの言葉の時間も入れた、正しい速さ（これがない古い記録は、時間切れがあると速く出ている）
       acc: Math.round(okKeys / (okKeys + missKeys) * 100),
       timeouts: timeouts,
       lives: maxLives,
@@ -367,7 +372,7 @@
 
   // 途中でページを離れたときも、それまでの分を1回として記録する
   window.addEventListener("pagehide", () => {
-    if (state === "play" || state === "show") { state = "end"; saveRecord(false); }
+    if (state === "play" || state === "show") { tochuTime(); state = "end"; saveRecord(false); }
   });
 
   function elapsedMs() { return performance.now() - gameStart - mangaMs; }   // 漫画を見ている時間はのぞく
@@ -391,6 +396,7 @@
 
   function endGame(clear) {
     if (state === "end") return;
+    tochuTime();
     state = "end";
     kiroku("game_owari", { level: level, katagaki: clear === true ? "神" : RANKS[best].t, owarikata: clear === true ? "kami" : clear === "time" ? "jikan" : "life", byou: Math.round((performance.now() - gameStart) / 1000) });
     clearInterval(clock);
