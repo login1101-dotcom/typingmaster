@@ -74,7 +74,9 @@
       list[id].classList.add(i < 3 ? "n3" : "n5"); list[id].querySelector(".kno").after(b);
     });
     osusume();
-    var order = rank.concat(all.filter(function (id) { return rank.indexOf(id) < 0; }));
+    // オススメ（#1。1〜5位に入っていないとき）は、人気No.1の上に置く
+    var top = list.article0 && rank.indexOf("article0") < 0 ? ["article0"] : [];
+    var order = top.concat(rank, all.filter(function (id) { return rank.indexOf(id) < 0 && top.indexOf(id) < 0; }));
     head.after.apply(head, order.map(function (id) { return list[id]; }));
     mieru();
   }
