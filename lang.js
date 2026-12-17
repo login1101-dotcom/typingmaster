@@ -93,7 +93,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     "「神」になるときに必要な速さ（1分間に打つかな文字の数）。無職のときはこの6割から始まります": "Speed needed to become “God” (kana per minute). As “Jobless” you start at 60% of it.",
     "1問の速さ": "Speed per word", "文字/分": "/min", "ゲーム全体の制限時間。∞＝神になるか♥が尽きるまで": "Time limit for the whole game. ∞ = until God or out of ♥",
     "制限時間": "Time limit", "1分": "1 min", "秒": "sec", "分": "min",
-    "使う指を選び、": "Pick fingers & ", "設定": "settings", "を確認したら→": " →", "使う単語を決め、": "Pick words & ",
+    "使う指を選び、": "Pick fingers & ", "設定": "Settings", "でいろいろ変更できます": ": change options", "で結果を確認できます": "\u00a0shows your results", "を確認したら→": " →", "使う単語を決め、": "Pick words & ",
     "で開始→": "→", "スペースキーを押すと開始": "Press Space to start", "→結果は": "→ Results: ", "へ": "",
     "レベル選択": "Choose level", "同じ設定でもう一度": "Play again", "（スペースキー）": "(Space)", "𝕏 でポスト": "Post on 𝕏",
     "「神」": "“God”", "神まで": "Time to God:", "まで行きました": "", "最速タイム更新！": "New best time!", "はじめてのクリア！": "First clear!",
