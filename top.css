@@ -46,7 +46,7 @@
 .pt .mei .kyou .kyt > span { white-space:nowrap; }
 .pt .mei .kyou .kyt .kt { text-align:right; }
 .pt .mei .kyou .kc { display:inline-block; min-width:3ch; text-align:right; }   /* 回数は3けたぶんの幅で右よせ（「回」がそろう） */
-.pt .mei .kyou .pace { display:block; font-size:.86em; color:#92400e; }   /* 今のペースなら あと○日 */
+.pt .mei .kyou .pace { display:block; color:#92400e; }   /* 目安の行と同じ大きさ */   /* 今のペースなら あと○日 */
 .pt .mei .kyou .kyt .ksen { grid-column:1 / -1; border-top:1px solid #94a3b8; margin:2px 0; }
 .pt .mei .kyou .kyb { height:1em; }
 .pt .mei .kyou .kyr { align-self:stretch; }
