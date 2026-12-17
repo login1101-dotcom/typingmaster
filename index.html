@@ -360,7 +360,7 @@
     .drum .it.ura { z-index: 1; animation: ura .55s; }   /* 上と下を行き来するものは、うしろ側を回る */
     @keyframes ura { 0% { opacity: .75; } 25%, 70% { opacity: 0; } 100% { opacity: .75; } }
     .panes { display: grid; }   /* 3つの文を同じ場所に重ねるので、箱の大きさはいつも一番長い文のまま */
-    .game-wrap .tm-fold .pane ol { margin-top:14px !important; margin-bottom:14px !important; }   /* 1.の上と4.の下に少しすきま */
+    .game-wrap .tm-fold .pane ol { margin-top:28px !important; margin-bottom:28px !important; }   /* 1.の上と4.の下に少しすきま */
     .pane { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(14px); }
     .pane.on { visibility: visible; opacity: 1; transform: none; transition: opacity .45s .15s, transform .45s .15s; }
     @media (prefers-reduced-motion: reduce) { .game-wrap .tm-fold .drum h3.it, .pane.on { transition: none; } .drum .it.ura { animation: none; } }
@@ -625,7 +625,7 @@
   <script src="start.js"></script>
 <script src="top.js?v=40"></script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=69"></script>
+<script src="newbadge.js?v=70"></script>
 <script src="lang.js?v=26"></script>
 <script src="adclick.js?v=1"></script>
 </body>
