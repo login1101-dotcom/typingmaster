@@ -48,13 +48,14 @@
       const w = $("waku"), pt = mei.parentElement;
       // 箱は、外の枠の下か画面の下の、近いほうまで（画面の下で見切れないように）
       if (mei.offsetHeight && innerWidth > 768) { const yo = Math.min(w.getBoundingClientRect().bottom - 14, innerHeight - 12) - pt.getBoundingClientRect().bottom; if (yo > 0) mei.style.height = (mei.offsetHeight + yo) + "px"; }
-      k.style.fontSize = "24px";
+      k.style.fontSize = "26px";
       // 入らなければ14pxまで小さくする。それでも入らない日だけ箱を下にのばす
       const yoko = () => k.scrollWidth > k.clientWidth + 1 || k.offsetWidth > mei.clientWidth - 4;
-      let px = 24;
-      while (px > 14 && mei.offsetHeight && (mei.scrollHeight > mei.clientHeight + 1 || yoko())) k.style.fontSize = --px + "px";
+      let px = 26;
+      while (px > 13 && mei.offsetHeight && (mei.scrollHeight > mei.clientHeight + 1 || yoko())) k.style.fontSize = --px + "px";
       if (mei.scrollHeight > mei.clientHeight + 1) mei.style.height = "auto";
     };
+    $("mei").style.display = k.innerHTML ? "none" : "";   // 「今日は〜」を出すときは名言を出さない（はみ出すため）
     fit(); setTimeout(fit, 50);   // 英語表示は、文字が置きかわったあとにもう一度合わせる
   }
 
