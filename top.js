@@ -39,7 +39,7 @@
       + `<span class="kyr"><span class="kyh">通算では</span><span class="kyb"></span><span><span>挑戦時間は</span> <b>${fun(zenMs)}</b><span>になりました！</span></span><span class="kyb"></span><span><span>継続日数は</span> <b>${hibi}日</b><span>になりました！</span></span></span></span><span class="moku">${moku}</span>` : "";
     // 名言と同じ大きさ。たくさんのレベルをやって入りきらないときだけ、少しずつ小さくする
     const mei = k.parentElement;
-    const fit = () => { k.style.fontSize = ""; mei.style.height = ""; for (let px = 19; px > 15 && mei.offsetHeight && (mei.scrollHeight > mei.clientHeight + 1 || k.scrollWidth > k.clientWidth + 1 || k.offsetWidth > mei.clientWidth - 24); ) { px -= 1; k.style.fontSize = px + "px"; } if (mei.scrollHeight > mei.clientHeight + 1) mei.style.height = "auto"; };
+    const fit = () => { k.style.fontSize = ""; mei.style.height = ""; for (let px = 19; px > 17 && mei.offsetHeight && (mei.scrollHeight > mei.clientHeight + 1 || k.scrollWidth > k.clientWidth + 1 || k.offsetWidth > mei.clientWidth - 24); ) { px -= 1; k.style.fontSize = px + "px"; } if (mei.scrollHeight > mei.clientHeight + 1) mei.style.height = "auto"; };
     fit(); setTimeout(fit, 50);   // 英語表示は、文字が置きかわったあとにもう一度合わせる
   }
 

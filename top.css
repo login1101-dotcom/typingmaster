@@ -33,7 +33,10 @@
 .pt .mei .kyou { color:#334155; }
 /* 今日（左の表）と通算（右）を並べ、下に次の目安。名言より小さめ。入りきらない日は top.js が少しずつ小さくする */
 .pt .mei .kyou { font-size:19px; line-height:1.45; }
-.pt .mei .kyou .kyw { display:flex; justify-content:center; align-items:flex-start; gap:44px; }
+.pt .mei .kyou .kyw { display:flex; justify-content:center; align-items:center; gap:30px; }
+.pt .mei .kyou:not(:empty) { border:1.5px solid #cbd5e1; border-radius:10px; padding:10px 22px 8px; }   /* 「今日は」から「です！」までを普通の枠で囲む */
+.pt .mei .kyou .kyw::before { content:""; order:1; align-self:center; width:1px; height:4.5em; background:#cbd5e1; }   /* 今日と通算のあいだの、うすい短い線 */
+.pt .mei .kyou .kyr { order:2; }
 .pt .mei .kyou .kyl, .pt .mei .kyou .kyr { display:flex; flex-direction:column; align-items:flex-start; text-align:left; }
 .pt .mei .kyou .kyh { color:#111; }
 .pt .mei .kyou .kyt { display:grid; grid-template-columns:auto auto auto; column-gap:14px; padding-left:1em; }
