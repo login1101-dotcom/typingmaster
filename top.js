@@ -39,7 +39,7 @@
     k.style.fontSize = "";
     // 左：今日（レベルごとの表）　右：通算　下：次の目安まで
     k.innerHTML = kyoLv.length ? `<span class="kyw"><span class="kyl"><span class="kyh">今日は</span><span class="kyt">${kyoLv.map(([id, n, ms]) => { const [kyu, ...yubi] = KY[id].split(" "); return `${yubi.length ? `<span class="kn">${kyu}</span><span class="kn">${yubi.join(" ")}</span>` : `<span class="kn" style="grid-column:span 2">${kyu}</span>`}<span>で<span class="kc">${n}</span>回</span><span class="kt">${fun(ms)}</span>`; }).join("")}<span class="ksen"></span><span class="kn">合計</span><span></span><span></span><span class="kt"><b>${fun(kyoMs)}</b></span></span><span class="kyh">挑戦しました！</span></span>`
-      + `<span class="kyr"><span class="kyh">通算では</span><span class="kyb kyb2"></span><span><span>挑戦時間は</span> <b>${fun(zenMs)}</b><span>になりました！</span></span><span class="kyb"></span><span><span>継続日数は</span> <b>${hibi}日</b><span>になりました！</span></span></span></span><span class="moku">${moku}</span>` : "";
+      + `<span class="kyr"><span class="kyh">通算では</span><span class="kysp"></span><span><span>挑戦時間は</span> <b>${fun(zenMs)}</b><span>になりました！</span></span><span class="kyb"></span><span><span>継続日数は</span> <b>${hibi}日</b><span>になりました！</span></span><span class="kysp"></span></span></span><span class="moku">${moku}</span>` : "";
     // 名言と同じ大きさ。たくさんのレベルをやって入りきらないときだけ、少しずつ小さくする
     const mei = k.parentElement;
     const fit = () => {
@@ -51,9 +51,7 @@
       k.style.fontSize = "26px";
       // 入らなければ14pxまで小さくする。それでも入らない日だけ箱を下にのばす
       const yoko = () => k.scrollWidth > k.clientWidth + 1 || k.offsetWidth > mei.clientWidth - 20;
-      // 「継続日数は〜」の下のすきまを倍に（今のすきまと同じだけ下をあける）
-      const zoku = k.querySelector(".kyr > span:last-child"), moku = k.querySelector(".moku");
-      const bai = () => { if (!zoku || !moku) return; zoku.style.marginBottom = ""; const fs = parseFloat(getComputedStyle(k).fontSize), mt = parseFloat(getComputedStyle(moku).marginTop) || 0, g = Math.min(moku.getBoundingClientRect().top - zoku.getBoundingClientRect().bottom, fs * 2); if (g > 0) zoku.style.marginBottom = (2 * g - mt) + "px"; };   // レベルが多い日に広がりすぎないよう、元のすきまは2行ぶんまでで計算
+      const bai = () => {};
       let px = 26; bai();
       while (px > 13 && mei.offsetHeight && (mei.scrollHeight > mei.clientHeight + 1 || yoko())) { px -= 0.5; k.style.fontSize = px + "px"; bai(); }
       if (mei.scrollHeight > mei.clientHeight + 1) mei.style.height = "auto";
