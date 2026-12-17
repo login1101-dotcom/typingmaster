@@ -18,9 +18,19 @@
     $("mei").innerHTML = Q[qi];
     // 最後に練習したレベルで、今日何回・通算何日やったか（記録がない人には出さない）
     const KY = { syokyu: "初級1 人差指のみ", syokyu2: "初級2 人中", cyukyu1: "中級 人中薬小少", jyokyu1: "上級 人中薬小", nihongo: "日本語 単語", bunsho: "日本語 文章", eitango: "英語 単語", eibun: "英語 文章", programming: "プログラミング", kigou: "記号" };
-    const all = load("neoRecords", {}), lv = load("neoLastPlayed", {}).lv, L = KY[lv] ? all[lv] || [] : [];
-    const kyo = new Date().toDateString(), hi = L.map(r => new Date(r.date).toDateString());
-    $("kyou").innerHTML = L.length ? `今日は　「${KY[lv]}」で<br>${hi.filter(d => d === kyo).length}回 ／ 通算 ${new Set(hi).size}日　挑戦しました！` : "";   // 名言と同じ大きさなので、2行に分ける
+    // 今日練習したレベルを全部（最近やった順）。今日まだなら、最後に練習したレベルを0回で出す。通算は、どのレベルでも練習した日の数
+    const all = load("neoRecords", {}), kyo = new Date().toDateString(), hiOf = r => new Date(r.date).toDateString();
+    const kyoLv = Object.keys(KY).map(id => { const t = (all[id] || []).filter(r => hiOf(r) === kyo); return [id, t.length, t.length ? Math.max(...t.map(r => +new Date(r.date))) : 0]; })
+      .filter(x => x[1] > 0).sort((a, b) => b[2] - a[2]);
+    const last = load("neoLastPlayed", {}).lv;
+    if (!kyoLv.length && KY[last] && (all[last] || []).length) kyoLv.push([last, 0]);
+    const hibi = new Set(Object.keys(KY).flatMap(id => (all[id] || []).map(hiOf))).size;
+    const k = $("kyou");
+    k.style.fontSize = "";
+    k.innerHTML = kyoLv.length ? `今日は　${kyoLv.map(([id, n]) => `<span class="ky1">「${KY[id]}」で ${n}回</span>`).join("、")}<br>通算 ${hibi}日　挑戦しました！` : "";
+    // 名言と同じ大きさ。たくさんのレベルをやって入りきらないときだけ、少しずつ小さくする
+    const mei = k.parentElement;
+    for (let px = 27; px > 15 && mei.offsetHeight && mei.scrollHeight > mei.clientHeight + 1; ) { px -= 1; k.style.fontSize = px + "px"; }
   }
 
   /* ---------- 腕試し：指の案内 → 3問 を4回。言葉は各レベルのお題から ---------- */
