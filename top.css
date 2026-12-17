@@ -34,8 +34,8 @@
 /* 今日（左の表）と通算（右）を並べ、下に次の目安。名言より小さめ。入りきらない日は top.js が少しずつ小さくする */
 .pt .mei .kyou { font-size:19px; line-height:1.45; }
 .pt .mei .kyou .kyw { display:flex; justify-content:center; align-items:flex-start; gap:24px; }   /* 「今日は」と「通算では」の行をそろえる */
-.pt .mei:has(.kyw) { padding:0 8px; }
-.pt .mei .kyou:not(:empty) { border:1.5px solid #cbd5e1; border-radius:10px; padding:10px 18px 8px; }   /* 「今日は」から「です！」までを普通の枠で囲む */
+.pt .mei:has(.kyw) { padding:0 8px; gap:8px; }
+.pt .mei .kyou:not(:empty) { border:1.5px solid #cbd5e1; border-radius:10px; padding:6px 18px 5px; }   /* 「今日は」から「です！」までを普通の枠で囲む */
 .pt .mei .kyou .kyw::before { content:""; order:1; align-self:center; width:1px; height:4.5em; background:#cbd5e1; }   /* 今日と通算のあいだの、うすい短い線 */
 .pt .mei .kyou .kyr { order:2; }
 .pt .mei .kyou .kyl, .pt .mei .kyou .kyr { display:flex; flex-direction:column; align-items:flex-start; text-align:left; }
@@ -43,11 +43,13 @@
 .pt .mei .kyou .kyt { display:grid; grid-template-columns:auto auto auto auto;   /* 級／指／回数／時間。級と指はそれぞれ頭をそろえる */ column-gap:14px; padding-left:1em; }
 .pt .mei .kyou .kyt > span { white-space:nowrap; }
 .pt .mei .kyou .kyt .kt { text-align:right; }
+.pt .mei .kyou .kc { display:inline-block; min-width:3ch; text-align:right; }   /* 回数は3けたぶんの幅で右よせ（「回」がそろう） */
+.pt .mei .kyou .pace { display:block; font-size:.86em; color:#92400e; }   /* 今のペースなら あと○日 */
 .pt .mei .kyou .kyt .ksen { grid-column:1 / -1; border-top:1px solid #94a3b8; margin:2px 0; }
-.pt .mei .kyou .kyb { height:1.45em; }
+.pt .mei .kyou .kyb { height:1em; }
 .pt .mei .kyou .kyr > span:not(.kyh):not(.kyb) { padding-left:1em; white-space:nowrap; }
 .pt .mei .kyou b { color:#111; }
-.pt .mei .kyou .moku { display:block; margin-top:8px; font-size:1.1em; color:#b45309; }   /* 次の目安（10・30・50時間）まで */
+.pt .mei .kyou .moku { display:block; margin-top:3px; font-size:1.1em; color:#b45309; }   /* 次の目安（10・30・50時間）まで */
 .pt .mei .kyou:empty { display:none; }
 .pt .mei p { margin:0; font-size:27px; font-weight:800; line-height:1.6; color:#111; word-break:keep-all; }
 
