@@ -132,6 +132,7 @@
     #viewSum .mn { font-size:13px; color:#94a3b8; line-height:96px; }
     #viewSum .mg text { font-family:inherit; }
     #viewSum .mg .v { font-size:12px; font-weight:800; fill:#111; }
+    #viewSum .mg .mt2 { margin:6px 0 0; }
     #viewSum .mg .mv { font-size:11px; font-weight:800; fill:#b45309; }
     #viewSum .mg .ax { font-size:11px; font-weight:700; fill:#64748b; }
     #viewSum .ima { margin:2px 0 0; font-size:13px; font-weight:700; color:#64748b; }
@@ -736,12 +737,13 @@
       const pts = V.map((v, k) => `${x(k).toFixed(1)},${y(v[1]).toFixed(1)}`).join(" ");
       const dot = V.length <= 30 ? V.map((v, k) => `<circle cx="${x(k)}" cy="${y(v[1])}" r="4" fill="#2563eb" stroke="#fff" stroke-width="2"><title>${v[0]}回目：${kata(v[1])}</title></circle>`).join("") : "";
       const a = V[0], z = V[V.length - 1];
-      return `<div class="mg"><p class="mt">${name}</p><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${name}：${a[0]}回目 ${kata(a[1])}、最新 ${kata(z[1])}">` +
+      const mt = kind ? "" : `<p class="mt">${name}</p>`;   // スピードと正解率は、グラフの名前をグラフの下（最新のレベルの上）に
+      return `<div class="mg">${mt}<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${name}：${a[0]}回目 ${kata(a[1])}、最新 ${kata(z[1])}">` +
         `<line x1="${pl}" x2="${W - pr}" y1="${H - pb + 4}" y2="${H - pb + 4}" stroke="#e2e8f0"/>` +
         (mv == null ? "" : `<line x1="${pl}" x2="${W - pr}" y1="${y(mv)}" y2="${y(mv)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W / 2}" y="${y(mv) - 4}" text-anchor="middle" class="mv">普通レベル（${kind === "speed" ? mv + "キー/秒" : mv + "%"}）</text>`) +
         `<polyline points="${pts}" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${dot}` +
         `<text x="${x(0)}" y="${y(a[1]) - 9}" text-anchor="start" class="v">${kata(a[1])}</text><text x="${x(V.length - 1)}" y="${y(z[1]) - 9}" text-anchor="end" class="v">${kata(z[1])}</text>` +
-        `<text x="${pl}" y="${H - 1}" text-anchor="start" class="ax">${a[0]}回目</text><text x="${W - pr}" y="${H - 1}" text-anchor="end" class="ax">${z[0]}回目</text></svg>${ima}</div>`;
+        `<text x="${pl}" y="${H - 1}" text-anchor="start" class="ax">${a[0]}回目</text><text x="${W - pr}" y="${H - 1}" text-anchor="end" class="ax">${z[0]}回目</text></svg>${kind ? `<p class="mt mt2">${name}</p>` : ""}${ima}</div>`;
     }
     function fold(on) { document.querySelector(".rbox").classList.toggle("fold", on); }
 
