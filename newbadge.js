@@ -27,7 +27,7 @@
 // 中身を大きく変えたページにも「NEW!」を出す。そのページを開くと消える。14日たっても消える。
 // ページを変えたら、下の日付を新しくするだけでまた出る（同じ日に2回目なら、うしろに -2 をつける）
 (function () {
-  var UPDATED = { "/": "2026-12-17-32", "/records": "2026-12-17-11", "/home": "2026-12-17-5", "/board": "2026-12-16-3", "/about": "2026-12-16-2" };
+  var UPDATED = { "/": "2026-12-17-33", "/records": "2026-12-17-11", "/home": "2026-12-17-5", "/board": "2026-12-16-3", "/about": "2026-12-16-2" };
   var KEY = "neoPageSeen", seen = {};
   try { seen = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
   var path = location.pathname.replace(/\.html$/, "").replace(/^\/index$/, "/");

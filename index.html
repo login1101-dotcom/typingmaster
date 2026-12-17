@@ -354,8 +354,9 @@
     .drum .it[data-pos="1"] { transform: translateY(32px) rotateX(-28deg) scale(.84); opacity: .8; z-index: 2; }
     .drum .it[data-pos="2"] { transform: translateY(-32px) rotateX(28deg) scale(.84); opacity: .8; z-index: 2; }
     .drum .it[data-pos="1"]:hover, .drum .it[data-pos="2"]:hover { opacity: 1; }
-    .drum:has(.it:only-child) { height:40px; border:none; border-radius:0; background:none; }   /* 見出しが1つだけのとき：枠なし・黒字 */
-    .drum .it:only-child button { border:none !important; color:#111; background:none !important; }
+    .drum:has(.it:only-child) { height:48px; border:none; border-radius:0; background:none; }
+    .game-wrap .tm-fold .drum h3.it:only-child { height:44px; margin-top:-22px !important; }   /* 見出しが1つだけのとき：枠なし・黒字 */
+    .drum .it:only-child button { border:none !important; color:#111; background:none !important; font-size:25px; }
     .drum .it.ura { z-index: 1; animation: ura .55s; }   /* 上と下を行き来するものは、うしろ側を回る */
     @keyframes ura { 0% { opacity: .75; } 25%, 70% { opacity: 0; } 100% { opacity: .75; } }
     .panes { display: grid; }   /* 3つの文を同じ場所に重ねるので、箱の大きさはいつも一番長い文のまま */
@@ -427,7 +428,7 @@
     @media (max-width: 1399px) { .starthint { white-space: normal; max-width: calc(50% - 137px); justify-content: flex-end; line-height: 17px; } }
     @media (max-width: 768px) { .starthint { display: none !important; } }
   </style>
-  <link rel="stylesheet" href="top.css?v=31">
+  <link rel="stylesheet" href="top.css?v=32">
 </head>
 <body>
 
@@ -623,7 +624,7 @@
   <script src="start.js"></script>
 <script src="top.js?v=40"></script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=67"></script>
+<script src="newbadge.js?v=68"></script>
 <script src="lang.js?v=26"></script>
 <script src="adclick.js?v=1"></script>
 </body>
