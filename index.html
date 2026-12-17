@@ -77,7 +77,8 @@
     /* 題名の行：メニューの下5px。その下の行に設定と♥ */
     .game-wrap { margin-top:0 !important; }
     .status { margin-top:0 !important; }
-    .gtitle { text-align:center; white-space:nowrap; margin-bottom:3px; }
+    .gtitle { text-align:center; white-space:nowrap; margin-bottom:3px; display:flex; justify-content:center; }   /* 題名が真ん中の列より長くても、左右に同じだけはみ出して真ん中に */
+    .gtitle h1 { flex:none; }
     .gtitle h1 { font-size:26px; margin:0; color:#111; line-height:1.2; }
     .gtitle .catch { font-size:16px; font-weight:900; color:#b45309; }
     .panel .catch { font-size:18px; font-weight:900; color:#b45309; }
@@ -424,7 +425,7 @@
     @media (max-width: 1399px) { .starthint { white-space: normal; max-width: calc(50% - 137px); justify-content: flex-end; line-height: 17px; } }
     @media (max-width: 768px) { .starthint { display: none !important; } }
   </style>
-  <link rel="stylesheet" href="top.css?v=11">
+  <link rel="stylesheet" href="top.css?v=12">
 </head>
 <body>
 
@@ -460,7 +461,7 @@
 
       <div class="game-center">
   <div class="game-wrap">
-    <div class="gtitle"><h1>タイピングマスターNEO　〜無職から神へ〜</h1></div>
+    <div class="gtitle"><h1>〜絶対に成長する！〜　タイピングマスターNEO　〜無職から神へ〜</h1></div>
     <div class="t5" role="tablist" data-adtop>
       <button type="button" role="tab" data-tab="t" class="on">Top</button><button type="button" role="tab" data-tab="u">1. 腕試し</button><button type="button" role="tab" data-tab="r">2. 練習</button><button type="button" role="tab" data-tab="s">3. 成長記録</button><button type="button" role="tab" data-tab="k">4. 記事</button>
     </div>
@@ -636,10 +637,10 @@
   <script src="romaji.js?v=3"></script>
   <script src="game.js?v=83"></script>
   <script src="start.js"></script>
-<script src="top.js?v=14"></script>
+<script src="top.js?v=15"></script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=39"></script>
-<script src="lang.js?v=13"></script>
+<script src="newbadge.js?v=40"></script>
+<script src="lang.js?v=16"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>

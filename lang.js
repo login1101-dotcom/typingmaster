@@ -9,7 +9,7 @@
   /* ---------- 切りかえボタン（上のメニューの右はし） ---------- */
   const st = document.createElement("style");
   st.textContent = `.langsw{display:inline-flex;border:1.5px solid #cbd5e1;border-radius:8px;overflow:hidden;position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:1}
-@media (max-width:1239px){.langsw{top:calc(100% + 6px);transform:none}}
+@media (max-width:1239px){.langsw{right:auto;left:6px}.nav .langsw button{font-size:0;padding:5px 7px}.langsw button::after{font-size:11px}.langsw button[data-l=ja]::after{content:"JA"}.langsw button[data-l=en]::after{content:"EN"}}
 .langsw button{border:0;background:#fff;color:#475569;font:700 13px/1 system-ui,sans-serif;padding:6px 10px;cursor:pointer}
 .langsw button.on{background:#2563eb;color:#fff}
 html[lang=en] .rbox .levels button.on .lvn::after{content:none}
@@ -39,7 +39,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     // メニュー・題名
     "あなたの成長記録": "Your Progress", "成長記録": "Progress", "タッチタイピングのコツ！": "Touch Typing Tips", "管理人と話す": "Contact",
     "このサイトについて": "About", "新着更新情報を見る": "What's New", "プライバシーポリシー": "Privacy Policy",
-    "タイピングマスターNEO 〜無職から神へ〜": "Typing Master NEO — From Jobless to God", "タイピングマスターNEO": "Typing Master NEO",
+    "タイピングマスターNEO 〜無職から神へ〜": "Typing Master NEO — From Jobless to God", "〜絶対に成長する！〜 タイピングマスターNEO 〜無職から神へ〜": "~ You WILL improve! ~ Typing Master NEO — From Jobless to God", "タイピングマスターNEO": "Typing Master NEO",
     "タイピング練習ゲーム（無料・登録なし）｜タイピングマスターNEO": "Typing Practice Game (free, no sign-up) | Typing Master NEO",
     "あなたの成長記録｜タイピングマスターNEO": "Your Progress | Typing Master NEO",
     // 5つのタブとTop
@@ -220,7 +220,8 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     [/^使う単語「(.+)」$/, (m, a) => `Words: “${T(a)}”`],
     [/^(.+?)：(ON|OFF)$/, (m, a, b) => tr(a) == null ? null : `${T(a)}: ${b}`],
     [/^ライフ：(.*)$/, (m, a) => `Lives: ${a}`],
-    [/^今日は 「(.+)」で (\d+)回 ／ 通算 (\d+)日 挑戦しました！$/, (m, a, b, c) => `${T(a)}: ${b} today · ${c} day${c === "1" ? "" : "s"} in total`],
+    [/^今日は 「(.+)」で$/, (m, a) => `Today on ${T(a)}:`],
+    [/^(\d+)回 ／ 通算 (\d+)日 挑戦しました！$/, (m, b, c) => `${b} play${b === "1" ? "" : "s"} · ${c} day${c === "1" ? "" : "s"} in total!`],
     [/^前回の腕試し（(.+?)）：(.+?)から (.+?)キー\/秒 正解率 (\d+)%$/, (m, a, b, c, d) => `Last test (${a}): start at ${T(b)} · ${c} keys/sec · accuracy ${d}%`],
     [/^(.+)を練習する$/, (m, a) => `Practice ${T(a)}`],
     [/^(\d+)問目$/, (m, a) => `Question ${a}`],

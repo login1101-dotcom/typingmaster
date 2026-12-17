@@ -16,11 +16,11 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="common.css?v=48">
   <link rel="stylesheet" href="keyboard.css?v=101">
-  <link rel="stylesheet" href="top.css?v=11">
+  <link rel="stylesheet" href="top.css?v=12">
   <style>
     body { background:#f8fafc; }
     .wrap { max-width: 1000px; margin: 0 auto 40px; padding: 0 12px; }
-    h1 { text-align:center; font-size:26px; line-height:1.2; margin:0 0 3px; color:#111; }   /* Topと同じ：メニューの下5px、下3px */
+    h1 { text-align:center; font-size:26px; line-height:1.2; margin:0 0 3px; color:#111; white-space:nowrap; display:flex; justify-content:center; }   /* Topと同じ1行・真ん中（長くても2行にしない） */   /* Topと同じ：メニューの下5px、下3px */
     .card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 18px; margin-bottom:5px; }
 
     /* レベルのタブ */
@@ -464,7 +464,7 @@
 
 
   <div class="wrap">
-    <h1>タイピングマスターNEO　〜無職から神へ〜</h1>
+    <h1>〜絶対に成長する！〜　タイピングマスターNEO　〜無職から神へ〜</h1>
 
     <div class="t5" data-adtop><a href="/" data-tab="t">Top</a><a href="/" data-tab="u">1. 腕試し</a><a href="/" data-tab="r">2. 練習</a><a href="/records" class="on" aria-current="page">3. 成長記録</a><a href="/" data-tab="k">4. 記事</a></div>
     <script>document.querySelectorAll(".t5 [data-tab]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("neoTab", a.dataset.tab); } catch (e) {} }));   // Topの、押したタブを開く</script>
@@ -1062,8 +1062,8 @@
       </div>
   </div></div>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=39"></script>
-<script src="lang.js?v=13"></script>
+<script src="newbadge.js?v=40"></script>
+<script src="lang.js?v=16"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>
