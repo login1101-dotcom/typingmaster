@@ -30,6 +30,11 @@
     { id: "cyukyu1", yubi: "左右の人差し指と中指と薬指で", sub: "小指は「A」だけ使います", tsukau: "人差し指と中指と薬指", q: [["おに", "o ni"], ["さくら", "sa ku ra"], ["きもの", "ki mo no"]] },
     { id: "jyokyu1", yubi: "左右のすべての指で", tsukau: "すべての指", q: [["やさい", "ya sa i"], ["アプリ", "a pu ri"], ["メール", "me - ru"]] }
   ];
+  // どのくらいのレベルか（「あなたの成長記録」と同じ区切り）
+  const HYOKA = {
+    speed: v => v < 2 ? "初心者" : v < 3 ? "やや慣れてる人" : v < 5 ? "普通レベル" : v < 7 ? "速い人" : "達人",
+    acc: v => v < 80 ? "初心者" : v < 90 ? "やや慣れてる人" : v < 95 ? "普通レベル" : v < 98 ? "正確な人" : "達人"
+  };
   const GOUKAKU = { speed: 1.3, acc: 85 };   // このレベルは「できた」とする目安（キー/秒、％）
   let ph = "hajime", lv = 0, qn = 0, m = null, typed = "", t0 = 0, st = [], hajimeta = 0, kekka = null;
   const acc = x => x.ok ? Math.round(x.ok / (x.ok + x.ng) * 100) : 0;
@@ -54,7 +59,7 @@
     if (ph === "kekka") {
       const k = kekka;
       box.innerHTML = `<div class="kekka"><p>あなたは</p><div class="lvl">${NAME[k.level]}</div><p>${k.zenbu ? "全部できました。上級で速さをきたえましょう" : "から始めるのがオススメです"}</p>
-        <div class="nm"><div>スピード<b>${k.speed.toFixed(1)}<small>キー/秒</small></b></div><div>正解率<b>${k.acc}<small>%</small></b></div></div>
+        <div class="nm"><div>スピード<b>${k.speed.toFixed(1)}<small>キー/秒</small></b><em>${HYOKA.speed(k.speed)}</em></div><div>正解率<b>${k.acc}<small>%</small></b><em>${HYOKA.acc(k.acc)}</em></div></div>
         <table>${st.map((x, i) => { const koko = !k.zenbu && LV[i].id === k.level; return `<tr class="${koko ? "koko" : ""}"><th>${NAME[LV[i].id]}</th><td>${LV[i].tsukau}</td><td>${spd(x).toFixed(1)}キー/秒</td><td>${acc(x)}%</td><td>${dekita(x) ? "できた" : koko ? "ここから" : "これから"}</td></tr>`; }).join("")}</table>
         <button type="button" class="go" data-ude="renshu">${NAME[k.level]}を練習する</button><br><button type="button" class="mou" data-ude="hajimeru">もう一度、腕試しをする</button></div>`;
       return;

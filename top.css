@@ -67,6 +67,7 @@
 .waku .nm div { border:1px solid #cbd5e1; border-radius:10px; padding:6px; font-size:16px; font-weight:700; }
 .waku .nm b { display:block; font-size:34px; font-weight:800; line-height:1.2; }
 .waku .nm small { font-size:16px; margin-left:4px; }
+.waku .nm em { display:block; font-style:normal; font-size:16px; font-weight:700; color:#475569; }
 .pu table { width:min(600px, 100%); margin:0 auto 14px; border-collapse:collapse; font-size:16px; line-height:1.5; }
 .pu td, .pu th { padding:5px 8px; border-bottom:1px solid #e2e8f0; text-align:left; }
 .pu .koko { background:#fff1f3; color:#e11d48; }

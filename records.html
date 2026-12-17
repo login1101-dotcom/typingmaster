@@ -16,7 +16,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="common.css?v=48">
   <link rel="stylesheet" href="keyboard.css?v=101">
-  <link rel="stylesheet" href="top.css?v=10">
+  <link rel="stylesheet" href="top.css?v=11">
   <style>
     body { background:#f8fafc; }
     .wrap { max-width: 1000px; margin: 0 auto 40px; padding: 0 12px; }
@@ -666,10 +666,10 @@
       $("levels").dataset.grp = window.rGrp;
       $("levels").innerHTML = [0, 1, 2].map(r => `<div class="lvrow">${mine.filter(([id]) => ROW[id] === r).map(btn).join("")}</div>`).join("");
       $("levels").querySelectorAll("button").forEach(b => b.onclick = () => {
-        if (document.querySelector(".rbox").classList.contains("fold")) return fold(false);   // たたんでいるときに押すと、開いて選び直せる
+        // 結果を見ているときに押すと、下の3つのボタンを白にもどして、レベルを選び直せるようにする（結果は、3つのどれかを押したら出る）
+        if (view) { view = ""; renderView(); return; }
         stop(); try { localStorage.setItem("neoRecPickAt", Date.now()); } catch (e) {} level = b.dataset.lv; history.replaceState(null, "", "?level=" + level);
         idx = Math.max(0, list().length - 1); renderLevels(); show();
-        fold(view !== "");   // どれかを見ているときは、選んだらまたたたむ
       });
       renderSum();
     }
