@@ -47,7 +47,7 @@
 .pt .mei .kyou .pace { display:block; font-size:.86em; color:#92400e; }   /* 今のペースなら あと○日 */
 .pt .mei .kyou .kyt .ksen { grid-column:1 / -1; border-top:1px solid #94a3b8; margin:2px 0; }
 .pt .mei .kyou .kyb { height:1em; }
-.pt .mei .kyou .kyb2 { height:.5em; }   /* 「通算では」の下のすきまは半分 */
+.pt .mei .kyou .kyb2 { height:.25em; }   /* 「通算では」の下のすきまは半分 */
 .pt .mei .kyou .kyr > span:not(.kyh):not(.kyb) { padding-left:1em; white-space:nowrap; }
 .pt .mei .kyou b { color:#111; }
 .pt .mei .kyou .moku { display:block; margin-top:3px; font-size:1.1em; color:#b45309; }   /* 次の目安（10・30・50時間）まで */
