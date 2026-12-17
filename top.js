@@ -26,9 +26,6 @@
   const Q = ["成功は挑戦の山の頂にあります", "失敗など存在しません。<br>成功するまで挑戦するだけです", "挑戦と失敗の繰り返し<br>そしてたまに訪れる成功をまとめて<wbr>人生と呼びます", "挑戦のない成功は存在しません", "成功は、失敗の壁の向こう側にある", "同じ事の繰り返しでは変化はありません。<br>少しずつ前進しましょう"];
   let qi = Math.floor(Math.random() * Q.length);
   function drawTop() {
-    const u = maeUde(), s = seichou();
-    if (u) $("tuText").textContent = `前回：${NAME[u.level]}から（${hi(u.date)}）`;
-    if (s) $("tsText").textContent = s.n > 1 ? `${s.name}　${s.a.speed} → ${s.z.speed}キー/秒　正解率 ${s.z.acc}%` : `${s.name}　${s.z.speed}キー/秒　正解率 ${s.z.acc}%`;
     qi = (qi + 1) % Q.length;
     $("mei").innerHTML = Q[qi];
   }
@@ -36,13 +33,13 @@
   /* ---------- 成長記録 ---------- */
   function drawSeichou() {
     const s = seichou(), u = maeUde();
-    const mae = u ? `<p class="mae">前回の腕試し（${hi(u.date)}）：${NAME[u.level]}から　${u.speed}キー/秒　正解率 ${u.acc}%</p>` : "";
+    const mae = u ? `<p class="mae">前回の腕試し（${hi(u.date)}）：${NAME[u.level]}から　${Number(u.speed).toFixed(1)}キー/秒　正解率 ${u.acc}%</p>` : "";
     if (!s) {
       $("seichou").innerHTML = `<p class="big">まだ練習の記録がありません</p><p>練習をすると、ここに伸びが出ます。</p><p style="margin-top:18px"><button type="button" class="go" data-tab="${u ? "r" : "u"}">${u ? "練習をする" : "腕試しをする"}</button></p>${mae}`;
       return;
     }
     const ya = (a, z) => s.n > 1 ? `${a} → <u>${z}</u>` : z;
-    $("seichou").innerHTML = `<p class="big">${s.name}　${s.n > 1 ? "はじめ → 今" : "1回目の記録"}</p><div class="nm"><div>スピード（キー/秒）<b>${ya(s.a.speed, s.z.speed)}</b></div><div>正解率（%）<b>${ya(s.a.acc, s.z.acc)}</b></div><div>苦手なキー<b>${s.weak.length ? s.weak.map(k => k.replace("<", "&lt;")).join("・") : "なし"}</b></div></div><a class="go" href="/records">あなたの成長記録をくわしく見る</a>${mae}`;
+    $("seichou").innerHTML = `<p class="big">${s.name}　${s.n > 1 ? "はじめ → 今" : "1回目の記録"}</p><div class="nm"><div>スピード（キー/秒）<b>${ya(Number(s.a.speed).toFixed(1), Number(s.z.speed).toFixed(1))}</b></div><div>正解率（%）<b>${ya(s.a.acc, s.z.acc)}</b></div><div>苦手なキー<b>${s.weak.length ? s.weak.map(k => k.replace("<", "&lt;")).join("・") : "なし"}</b></div></div><a class="go" href="/records">あなたの成長記録をくわしく見る</a>${mae}`;
   }
 
   /* ---------- 腕試し：指の案内 → 3問 を4回。言葉は各レベルのお題から ---------- */
