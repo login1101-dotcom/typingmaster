@@ -117,7 +117,7 @@
     #viewSum { box-sizing:border-box; min-height:412px; padding-bottom:11px; text-align:center; color:#111; }
     #viewSum:not([style*="none"]) { display:flex; flex-direction:column; align-items:center; justify-content:center; }
     #viewSum .sbig { margin:0; font-size:24px; font-weight:800; }
-    #viewSum .nm { align-self:stretch; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:20px 14px 0; }
+    #viewSum .nm { align-self:stretch; display:grid; grid-template-columns:var(--gw) var(--gw) minmax(0, 1fr); gap:10px; margin:20px 14px 0; }
     #viewSum .nm div { padding:0 4px; font-size:16px; font-weight:700; }
     #viewSum p { margin:0; }
     #viewSum .kura { display:flex; justify-content:center; align-items:flex-end; gap:10px; margin-top:8px; }
@@ -125,7 +125,8 @@
     #viewSum .kura b { display:block; font-size:28px; font-weight:800; line-height:38px; }
     #viewSum .kura b.up { color:#15803d; }
     #viewSum .kura i { font-style:normal; font-size:22px; font-weight:800; line-height:38px; }
-    #viewSum .mini { align-self:stretch; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:10px 14px 0; }
+    #viewSum { --gw:200px; }
+    #viewSum .mini { align-self:stretch; display:grid; grid-template-columns:var(--gw) var(--gw) minmax(0, 1fr); gap:10px; margin:10px 14px 0; }
     #viewSum .mg { padding:0 4px; min-height:116px; box-sizing:border-box; }
     #viewSum .mg svg { display:block; margin:0 auto; overflow:visible; max-width:100%; height:auto; }
     #viewSum .mt { font-size:13px; font-weight:700; color:#64748b; }
@@ -134,6 +135,14 @@
     #viewSum .mg .v { font-size:12px; font-weight:800; fill:#111; }
     #viewSum .tsugi { margin:2px 0 0; white-space:nowrap; font-size:12px; font-weight:700; color:#64748b; }
     #viewSum .tsugi b { color:#111; font-size:14px; margin-left:3px; }
+    /* 3つの列は同じ幅。グラフは縮めず同じ大きさ、下の3行も高さを決めて、左右で同じ高さにそろえる（Firefox でもずれないように） */
+    #viewSum .mg svg { width:196px; height:90px; max-width:none; }
+    #viewSum .mg .mt { white-space:nowrap; }
+    #viewSum .mg .mt2 { height:20px; line-height:20px; }
+    #viewSum .mg .ima { height:24px; line-height:24px; white-space:nowrap; }
+    #viewSum .mg .tsugi { height:20px; line-height:20px; letter-spacing:-0.05em; }
+    #viewSum .mg table.sg td { padding:2px 3px; }
+    @media (max-width: 1399px) { #viewSum .mg .tsugi { font-size:11px; } #viewSum .mg .tsugi b { font-size:13px; } }
     #viewSum .mg .mt2 { margin:6px 0 0; }
     #viewSum .mg .mv { font-size:11px; font-weight:800; fill:#b45309; }
     #viewSum .mg .ax { font-size:11px; font-weight:700; fill:#64748b; }
@@ -145,7 +154,7 @@
     #viewSum table.sg tr.zen th, #viewSum table.sg tr.zen td { border-top:1px solid #cbd5e1; }
     #viewSum table.sg tr.zen th { font-size:14px; white-space:nowrap; }
     #viewSum .nm small { white-space:nowrap; }
-    @media (max-width: 1399px) { #viewSum table.sg { font-size:12px; } #viewSum table.sg td b { font-size:14px; } #viewSum table.sg th { padding-right:4px; } #viewSum table.sg td { padding:2px 2px; } #viewSum table.sg tr.zen th { font-size:12px; } #viewSum .mg { padding:0; } }
+    @media (max-width: 1399px) { #viewSum { --gw:186px; } #viewSum .mg svg { width:182px; height:83px; } #viewSum table.sg { font-size:12px; } #viewSum table.sg td b { font-size:14px; } #viewSum table.sg th { padding-right:4px; } #viewSum table.sg td { padding:2px 2px; } #viewSum table.sg tr.zen th { font-size:12px; } #viewSum .mg { padding:0; } }
     #viewSum table.sg td b { color:#111; font-size:16px; }
     #viewSum table.sg td.rt { color:#b91c1c; font-weight:900; padding-left:8px; }
     #viewSum .nai { margin-top:8px; font-size:15px; line-height:58px; color:#64748b; }
