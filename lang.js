@@ -8,7 +8,8 @@
 
   /* ---------- 切りかえボタン（上のメニューの右はし） ---------- */
   const st = document.createElement("style");
-  st.textContent = `.langsw{display:inline-flex;border:1.5px solid #cbd5e1;border-radius:8px;overflow:hidden;margin-left:14px;vertical-align:middle;flex:none}
+  st.textContent = `.langsw{display:inline-flex;border:1.5px solid #cbd5e1;border-radius:8px;overflow:hidden;position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:1}
+@media (max-width:1239px){.langsw{top:calc(100% + 6px);transform:none}}
 .langsw button{border:0;background:#fff;color:#475569;font:700 13px/1 system-ui,sans-serif;padding:6px 10px;cursor:pointer}
 .langsw button.on{background:#2563eb;color:#fff}
 html[lang=en] .rbox .levels button.on .lvn::after{content:none}
