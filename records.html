@@ -16,6 +16,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="common.css?v=48">
   <link rel="stylesheet" href="keyboard.css?v=101">
+  <link rel="stylesheet" href="top.css?v=6">
   <style>
     body { background:#f8fafc; }
     .wrap { max-width: 1000px; margin: 0 auto 40px; padding: 0 12px; }
@@ -348,16 +349,25 @@
     .ads4-layout .side-ad { flex: 0 1 330px !important; }
     .ads4-layout .ads4-center { flex: 0 1 740px; min-width: 680px; }
     .ads4-center > .wrap { max-width: none; padding: 0; }
-    /* Topと枠をそろえる：上の線＝Topの5つのタブの上、左右＝外枠、箱の下の線＝練習の箱の下。中はボタンの間を均等に広くとる。
-       --yo は top.css と同じ（画面に余っている高さ） */
+    /* Topと同じ5つのタブと外枠（タブの形は top.css の .t5）。中のタブ・箱・ボタンは、Topの「2. 練習」と同じ場所・同じ大きさ。
+       --yo は top.css と同じ（画面に余っている高さ）。数字を変えるときは top.css の .stage もいっしょに変える */
+    .t5 a { flex:1 1 0; position:relative; z-index:0; color:#45494e; font-size:20px; font-weight:700; line-height:22px; padding:4px 5px; white-space:nowrap; text-align:center; text-decoration:none; }
+    .t5 a:not(.on):hover::before { content:""; position:absolute; inset:2px 5px; border-radius:8px; background:#eceef1; z-index:-1; }
+    .t5 a:not(.on):not(:last-child)::after { content:""; position:absolute; right:0; top:7px; height:16px; width:1px; background:#80868b; }
+    .t5 a:has(+ .on)::after { display:none; }
+    .t5 .on { color:#111; }
+    .sotowaku { box-sizing:border-box; border:2px solid #1e293b; border-top:0; border-radius:0 0 12px 12px; background:#fff; padding:0 4px; }
+    .sotowaku .setu { margin:0; padding:7px 16px 6px 20px; text-align:left; font-size:17px; font-weight:600; color:#334155; line-height:22px; }
     @media (min-width: 769px) {
       :root { --yo: clamp(0px, calc(100vh - 696px), 60px); }
-      h1 { margin-bottom: 6px; }
-      .rthead { height: 38px; }
+      .sotowaku { min-height: calc(562px + var(--yo)); }
+      .rthead { height: 38px; margin-top: 3px; }
       .rtabs .grpBtn { line-height: 21px; }
-      .card.rbox:not(.fold) { height: calc(266px + var(--yo)); padding: 0 10px !important; gap: 0; justify-content: space-evenly; }
-      .rbox:not(.fold) .levels { display: contents; }
+      .rtabs .matawa { width: 70px; }
+      .card.rbox:not(.fold) { height: calc(196px + var(--yo)); padding: calc(5px + var(--yo) / 3) 10px !important; gap: calc(10px + var(--yo) / 3); }
     }
+    @media (min-width: 769px) and (max-width: 1399px) { .rtabs .matawa { width: 50px; } }
+    @media (max-width: 768px) { .t5 a { flex:1 1 auto; font-size:14px; padding:6px 3px; } }
   </style>
 </head>
 <body>
@@ -391,6 +401,10 @@
   <div class="wrap">
     <h1>あなたの成長記録</h1>
 
+    <div class="t5" data-adtop><a href="/" data-tab="t">Top</a><a href="/" data-tab="u">1. 腕試し</a><a href="/" data-tab="r">2. 練習</a><a href="/records" class="on" aria-current="page">3. 成長記録</a><a href="/" data-tab="k">4. 記事</a></div>
+    <script>document.querySelectorAll(".t5 [data-tab]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("neoTab", a.dataset.tab); } catch (e) {} }));   // Topの、押したタブを開く</script>
+    <div class="sotowaku">
+    <p class="setu">成長が図と数値で明確にわかります</p>
     <div class="rthead">
     <div class="rtabs"><button type="button" class="grpBtn" data-grp="yubi">指を決めて練習した結果</button><span class="matawa">または</span><button type="button" class="grpBtn" data-grp="tango">単語を決めて練習した結果</button></div>
     <div class="best" id="bestBox"></div>
@@ -481,6 +495,7 @@
         <input type="file" id="loadFile" accept=".json,application/json" style="display:none">
       </div>
       <p class="note" id="ioMsg"></p>
+    </div>
     </div>
   </div>
 
@@ -947,7 +962,7 @@
       </div>
   </div></div>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=27"></script>
+<script src="newbadge.js?v=28"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>
