@@ -202,11 +202,17 @@
     #viewData .chart svg, #viewData .card.chart svg { width:auto; max-width:100%; height:215px; margin:0 auto; }
     #viewData .cmp { margin-top:2px; line-height:1.4; }
     #kbCard { position:relative; padding-bottom:9px; padding-top:1px; }   /* キーボードの下10（余白9＋線1） */   /* 色の目安の上下を同じ10に（外の枠2＋余白6＋線1＋1） */   /* 「記録を連続で見返す」を上へ寄せる */
-    #viewer .pager.total > :not(#totalBtn):not(#now) { display:none; }
+    #viewer .pager.total > :not(#totalBtn):not(.nowbox), #viewer .pager.total .nowbox > :not(#now) { display:none; }
+    #viewer .pager.total .nowbox { display:flex; flex:1; }
     #viewer .pager.total #now { flex:1; width:auto; text-align:center; padding-right:90px; }   /* 左のボタンの分をあけて、まん中に */
     /* ◀ 12回目 ▶：せまくして右はしへ。はばは全部の回数のけた数で決める（押しても◀ ▶が動かないように） */
     #viewer .pager #prev, #viewer .pager #next { flex:none; width:26px; min-width:0; padding:0; font-size:15px; }
-    #viewer .pager #prev { margin-left:auto; }
+    /* 右の列（日時の列と同じはば）：1段目「今は」、2段目「◀ ○回目 ▶」、3段目「の結果を表示しています」、4段目に日時 */
+    #viewer { position:relative; }
+    #viewer .pager .imaha { margin-left:auto; width:calc(147px + var(--keta, 2) * 13.5px); text-align:center; font-size:15px; font-weight:700; color:#334155; white-space:nowrap; }
+    #viewer .pager:not(.total) .nowbox { position:absolute; right:0; top:29px; width:calc(147px + var(--keta, 2) * 13.5px); display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 4px; }
+    #viewer .nowbox .kh { flex-basis:100%; margin:3px 0 0; text-align:center; font-size:14px; font-weight:700; color:#334155; white-space:nowrap; line-height:20px; }
+    #viewer .nowbox .nowdt { flex-basis:100%; margin:2px 0 0; text-align:center; font-size:17px; font-weight:900; color:#111; white-space:nowrap; line-height:22px; }
     #viewer .pager:not(.total) #now { width:calc(35px + var(--keta, 2) * 13.5px); min-width:0; margin:0 -2px; }
     #viewer .pager .spd { margin:0 0 0 6px; display:inline-flex; align-items:center; gap:5px; }
     #viewer .pager #play { flex:none; width:102px; padding:0; }   /* 「■ 止める」になっても動かないように */
@@ -478,10 +484,8 @@
         <button type="button" class="play" id="totalBtn" title="押すと、通算と個別結果が入れかわります"><span>通算</span><span>個別</span></button>
         <label class="spd">1回目から<select id="spd" aria-label="1回を何秒ずつ見るか"><option value="0.5">0.5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select>秒ずつ</label>
         <button type="button" class="play" id="play">順に再生 ▶</button>
-        <button type="button" id="prev">◀</button>
-        <div class="now" id="now"></div>
-        <button type="button" id="next">▶</button>
-        <span class="wo">を表示</span>
+        <span class="imaha">今は</span>
+        <div class="nowbox"><button type="button" id="prev">◀</button><div class="now" id="now"></div><button type="button" id="next">▶</button><p class="kh">の結果を表示しています</p><p class="nowdt" id="nowDt"></p></div>
       </div>
       <div class="info" id="info"></div>
       <div class="irobar" id="iroBar"><span class="ib"><i class="mk" id="mk_speed">▼</i><i class="irograd"></i><i class="l">まだまだ</i><i class="r">よい</i></span><span class="ib"><i class="mk" id="mk_acc">▼</i><i class="irograd"></i><i class="l">まだまだ</i><i class="r">よい</i></span><span class="ib"><i class="mk" id="mk_miss">▼</i><i class="irograd"></i><i class="l">まだまだ</i><i class="r">よい</i></span></div>
@@ -949,7 +953,8 @@
         `<span>速さ<i class="val" style="width:112px"><b style="color:${iro("speed", Number(r.speed))}">${Number(r.speed).toFixed(1)}</b> キー/秒</i>${hyoka("speed", Number(r.speed))}</span>` +
         `<span>正確さ<i class="val" style="width:64px"><b style="color:${iro("acc", r.acc)}">${r.acc}</b> %</i>${hyoka("acc", r.acc)}</span>` +
         `<span>まちがい<i class="val" style="width:64px"><b style="color:${iro("miss", total)}">${total}</b> 回</i>${hyoka("miss", total)}</span>` +
-        `<span><i class="dt"><i><i class="d2">${d.getMonth() + 1}</i>月<i class="d2">${d.getDate()}</i>日</i><i>${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}</i></i></span>`;   // 日時は、右の「○回目」のすぐ下
+        `<span></span>`;   // 4つ目の列は右の「今は ◀ ○回目 ▶」の場所としてあけておく
+      $("nowDt").textContent = `${d.getMonth() + 1}月${d.getDate()}日　${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;   // 日時は「の結果を表示しています」の下
       [["speed", Number(r.speed)], ["acc", r.acc], ["miss", total]].forEach(([k, v]) => { $("mk_" + k).style.left = iroT(k, v) * 100 + "%"; });   // 回が変わると、印が動く
       paint(r.miss);
       renderKeyDetail();
@@ -1051,8 +1056,8 @@
       </div>
   </div></div>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=36"></script>
-<script src="lang.js?v=8"></script>
+<script src="newbadge.js?v=37"></script>
+<script src="lang.js?v=10"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>

@@ -154,7 +154,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     "最高到達点": "Best rank", "指を決めて練習した結果": "Finger practice", "単語を決めて練習した結果": "Word practice",
     "まとめで確認する": "See summary", "キーボードで確認する": "See keyboard", "データで確認する": "See data",
     "まとめで確認中": "Viewing summary", "キーボードで確認中": "Viewing keyboard", "データで確認中": "Viewing data",
-    "どれだけ伸びたか": "how much you improved", "1回目の記録": "first record", "最新": "Latest", "最新は": "Latest:", "いちばん上のレベルです": "You are at the top level", "今は": "Now:", "今のあなたは": "You are now:", "苦手なキーをなくすコツ #1 を読む ▶": "Tip #1 to fix weak keys ▶", "苦手なキー": "Weak keys",
+    "どれだけ伸びたか": "how much you improved", "1回目の記録": "first record", "最新": "Latest", "最新は": "Latest:", "いちばん上のレベルです": "You are at the top level", "今は": "Now:", "今のあなたは": "You are now:", "の結果を表示しています": "is shown", "苦手なキーをなくすコツ #1 を読む ▶": "Tip #1 to fix weak keys ▶", "苦手なキー": "Weak keys",
     "まちがえた割合が高い順": "highest miss rate first", "まちがいが多い順": "most misses first", "なし": "none",
     "何回打って、何回まちがえたか": "Typed vs. missed", "全キー": "All keys", "まちがい": "missed", "まちがえたキーはありません": "No missed keys",
     "2回以上の記録で出ます": "Shown after 2+ plays", "次の練習から出ます": "Shown from your next practice",
@@ -162,7 +162,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     "まちがえた回数：": "Misses:", "間違いが多いキーは色が濃くなっています": "Keys you miss more are darker", "10回以上": "10+",
     "まちがえた割合：": "Miss rate:", "30%以上": "30%+", "キーを押すと、そのキーのくわしい数が出ます。": "Click a key to see its details.",
     "通算": "All", "個別": "Each", "1回目から": "From #1,", "秒ずつ": "sec each", "順に再生 ▶": "Play ▶", "■ 止める": "■ Stop", "を表示": "",
-    "まだまだ": "Needs work", "よい": "Good", "月": "/", "日": "",
+    "まだまだ": "Low", "よい": "Good", "月": "/", "日": "",
     "速さはどう変わったか": "How your speed changed", "正確さはどう変わったか": "How your accuracy changed",
     "何ができるようになってきたか": "What you've improved", "何ができないか": "What you can't do yet",
     "苦手なキーの順位（まちがえた割合が高い順）": "Weak keys (highest miss rate first)", "まちがえた割合はどう変わったか": "How your miss rate changed",
@@ -237,6 +237,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     [/^点線は一般的な目安です（(.+)）$/, (m, a) => `Dotted lines are typical benchmarks (${W(a)})`],
     [/^(.+?)（(.+)）$/, (m, a, b) => tr(a) == null ? null : `${T(a)} (${W(b)})`],
     [/^(.+)より手前$/, (m, a) => `Below ${T(a)}`],
+    [/^(\d+)月(\d+)日 (\d+:\d+)$/, (m, a, b, c) => `${a}/${b} ${c}`],
     [/^(\d+)回目$/, (m, a) => `#${a}`],
     [/^(\d+)回目：(.+)$/, (m, a, b) => `#${a}: ${W(b)}`],
     [/^(\d+)回$/, (m, a) => `${a}×`],
@@ -273,7 +274,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     const p = n.parentElement;
     if (!p || p.closest(SKIP)) return;
     const s = v.replace(/[\s　]+/g, " ").trim();
-    const r = p.closest("#info") && s === "キー/秒" ? "keys/s" : tr(s);   // キーボードで確認の下の行は、せまいので短く
+    const r = p.closest("#info") && s === "キー/秒" ? "k/s" : p.closest("#info") && s === "まちがい" ? "Misses" : tr(s);   // キーボードで確認の下の行は、せまいので短く
     if (r == null) return;
     const lead = /^[\s　]/.test(v) ? " " : "", tail = /[\s　]$/.test(v) ? " " : "";
     n.nodeValue = lead + r + tail;
