@@ -33,7 +33,7 @@
     const MOKU = [[10, "基本習得"], [30, "中級者"], [50, "上級"]], nx = MOKU.find(([h]) => zenMs < h * 3600000);
     const nokori = nx ? nx[0] * 3600000 - zenMs : 0, heikin = hibi ? zenMs / hibi : 0;   // 1日平均＝練習した日の平均
     const nichi = heikin >= 60000 ? Math.ceil(nokori / heikin) : 0, tuki = nichi >= 45 ? `<span>（約${Math.round(nichi / 30)}か月）</span>` : "";
-    const moku = nx ? `<span>${nx[1]}（${nx[0]}時間）達成まで　あと</span> <b>${fun(Math.ceil(nokori / 60000) * 60000)}</b><span>です！</span>`
+    const moku = nx ? `<span>${nx[0] === 10 ? "平均達成時間（10時間）到達まで" : `${nx[1]}（${nx[0]}時間）達成まで`}　あと</span> <b>${fun(Math.ceil(nokori / 60000) * 60000)}</b><span>です！</span>`
       + (nichi ? `<span class="pace"><span>今のペース（1日</span> <b>${fun(Math.round(heikin / 60000) * 60000)}</b><span>）なら　あと</span> <b>${nichi}日</b>${tuki}</span>` : "") : `<span>上級（50時間）達成！</span>`;
     const k = $("kyou");
     k.style.fontSize = "";
