@@ -60,6 +60,8 @@
 .pu .ro.ng { animation:shake .18s; }
 .pu .kekka { text-align:center; padding:14px 10px 10px; }
 .pu .kekka p { margin:2px 0; font-size:18px; font-weight:700; line-height:1.5; }
+/* 結果の2つのボタンは、同じ大きさ（文字の大きさも同じ） */
+.pu .kekka .go, .pu .kekka .mou { box-sizing:border-box; width:280px; height:46px; padding:0; font-size:18px; line-height:1; }
 .pu .lvl { font-size:54px; font-weight:800; color:#e11d48; line-height:1.2; }
 .waku .nm { display:grid; grid-template-columns:repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow:column; gap:10px; margin:10px 60px; }
 .waku .nm div { border:1px solid #cbd5e1; border-radius:10px; padding:6px; font-size:16px; font-weight:700; }
