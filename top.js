@@ -11,7 +11,7 @@
   const hi = d => { d = new Date(d); return `${d.getMonth() + 1}/${d.getDate()}`; };
 
   /* ---------- Top ---------- */
-  const Q = ["成功は挑戦の山の頂にあります", "失敗など存在しません。<br>成功するまで挑戦するだけです", "挑戦と失敗の繰り返し<br>そしてたまに訪れる成功をまとめて<wbr>人生と呼びます", "挑戦のない成功は存在しません", "成功は、失敗の壁の向こう側にある", "同じ事の繰り返しでは変化はありません。<br>少しずつ前進しましょう"];
+  const Q = ["成功は挑戦の山の頂にあります", "失敗など存在しません<br>成功するまで挑戦するだけです", "挑戦と失敗の繰り返し<br>そしてたまに訪れる成功をまとめて<wbr>人生と呼びます", "挑戦のない成功は存在しません", "成功は、失敗の壁の向こう側にある", "同じ事の繰り返しでは変化はありません。<br>少しずつ前進しましょう"];
   let qi = Math.floor(Math.random() * Q.length);
   function drawTop() {
     qi = (qi + 1) % Q.length;
@@ -20,7 +20,7 @@
     const KY = { syokyu: "初級1 人差指のみ", syokyu2: "初級2 人中", cyukyu1: "中級 人中薬小少", jyokyu1: "上級 人中薬小", nihongo: "日本語 単語", bunsho: "日本語 文章", eitango: "英語 単語", eibun: "英語 文章", programming: "プログラミング", kigou: "記号" };
     const all = load("neoRecords", {}), lv = load("neoLastPlayed", {}).lv, L = KY[lv] ? all[lv] || [] : [];
     const kyo = new Date().toDateString(), hi = L.map(r => new Date(r.date).toDateString());
-    $("kyou").textContent = L.length ? `「${KY[lv]}」で　今日 ${hi.filter(d => d === kyo).length}回 ／ 通算 ${new Set(hi).size}日　挑戦しました` : "";
+    $("kyou").textContent = L.length ? `今日は　「${KY[lv]}」で　${hi.filter(d => d === kyo).length}回 ／ 通算 ${new Set(hi).size}日　挑戦しました！` : "";
   }
 
   /* ---------- 腕試し：指の案内 → 3問 を4回。言葉は各レベルのお題から ---------- */
