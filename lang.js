@@ -154,7 +154,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     "最高到達点": "Best rank", "指を決めて練習した結果": "Finger practice", "単語を決めて練習した結果": "Word practice",
     "まとめで確認する": "See summary", "キーボードで確認する": "See keyboard", "データで確認する": "See data",
     "まとめで確認中": "Viewing summary", "キーボードで確認中": "Viewing keyboard", "データで確認中": "Viewing data",
-    "どれだけ伸びたか": "how much you improved", "1回目の記録": "first record", "最新": "Latest", "最新は": "Latest:", "いちばん上のレベルです": "You are at the top level", "今は": "Now:", "苦手なキー": "Weak keys",
+    "どれだけ伸びたか": "how much you improved", "1回目の記録": "first record", "最新": "Latest", "最新は": "Latest:", "いちばん上のレベルです": "You are at the top level", "今は": "Now:", "今のあなたは": "You are now:", "苦手なキーをなくすコツ #1 を読む ▶": "Tip #1 to fix weak keys ▶", "苦手なキー": "Weak keys",
     "まちがえた割合が高い順": "highest miss rate first", "まちがいが多い順": "most misses first", "なし": "none",
     "何回打って、何回まちがえたか": "Typed vs. missed", "全キー": "All keys", "まちがい": "missed", "まちがえたキーはありません": "No missed keys",
     "2回以上の記録で出ます": "Shown after 2+ plays", "次の練習から出ます": "Shown from your next practice",

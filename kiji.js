@@ -28,6 +28,9 @@
     });
     d.addEventListener("toggle", function () { if (d.open) read(id, function () { return d.open; }); });
   });
+  // /home#kiji1 のように番号つきで来たら、その記事を開いて見せる（成長記録の「苦手なキーをなくすコツ」から）
+  var hm = location.hash.match(/^#kiji(\d+)$/), hd = hm && document.querySelectorAll(".kiji")[hm[1] - 1];
+  if (hd) { hd.open = true; setTimeout(function () { hd.scrollIntoView({ block: "start" }); }, 0); }
   // 順位のメダル（1〜3位は金・銀・銅でリボンつき、4・5位は小さめの緑でリボンなし）
   function medal(n) {
     var C = [["#f5c518", "#d99a00", "#7a5200"], ["#cfd5db", "#9aa3ad", "#48515b"], ["#d98a4b", "#a85f25", "#5a2d0c"]][n - 1] || ["#5fb3a5", "#2f8577", "#ffffff"];
