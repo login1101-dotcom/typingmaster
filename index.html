@@ -123,9 +123,9 @@
 
     /* 終わったあとの画面：始める前と同じ高さにおさめる（下が見切れないように） */
     @media (min-width:769px) {
-      .stage:has(#endPanel:not([style*="none"])) { height:196px !important; }
+      .stage:has(#endPanel:not([style*="none"])) { height:205px !important; }   /* キーボードの下をつめた9px分。キーの位置はゲーム中と同じになる */
       .panel.end { padding:4px 10px; gap:10px; }
-      .panel.end .mid { gap:2px; }
+      .panel.end .mid { gap:4px; }
       .panel.end .result-title { font-size:36px; line-height:40px; }
       .panel.end p { line-height:20px; }
       .panel.end #resultSub b { line-height:20px; }
@@ -140,9 +140,9 @@
       .end-btns { gap:6px; }
       .end-btns button { padding:5px 10px !important; }
       /* キーボードの下の説明が増える分は、キーボードのまわりの余白をへらしておさめる */
-      #kbCard:has(#missLegend:not([style*="none"])) { padding-top:5px; padding-bottom:6px; }
+      #kbCard:has(#missLegend:not([style*="none"])) { padding-top:5px; padding-bottom:7px; margin-bottom:0 !important; background:none; }
       #kbCard:has(#missLegend:not([style*="none"])) #keyboardBox { padding-top:4px !important; padding-bottom:4px !important; }
-      .miss-legend { margin-top:8px !important; line-height:17px; }
+      .miss-legend { margin-top:5px !important; line-height:17px; }
     }
     /* まちがえたキー：回数で色分け */
     #keyboardBox .key.m1 { background:#fed7aa !important; }
