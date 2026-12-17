@@ -34,8 +34,10 @@
 /* 今日（左の表）と通算（右）を並べ、下に次の目安。名言より小さめ。入りきらない日は top.js が少しずつ小さくする */
 .pt .mei .kyou { font-size:19px; line-height:1.45; }
 .pt .mei .kyou .kyw { display:flex; justify-content:center; align-items:flex-start; gap:24px; }   /* 「今日は」と「通算では」の行をそろえる */
-.pt .mei:has(.kyw) { padding:0 8px; gap:8px; align-content:start; }   /* 「今日は〜」の枠は、上の4つの箱と同じすきま（6px）で下に置く */
-.pt .mei .kyou:not(:empty) { border:1.5px solid #cbd5e1; border-radius:10px; padding:6px 18px 5px; }   /* 「今日は」から「です！」までを普通の枠で囲む */
+.pt .mei:has(.kyw) { padding:0 10px; gap:4px; align-content:start; justify-items:stretch; }   /* 枠の横幅は上の1〜4の箱と同じ。名言の上下のすきまは半分 */
+.pt .mei .kyou:not(:empty) { box-sizing:border-box; width:100%; }
+.pt .mei .kyou .kyw { justify-content:space-evenly; }   /* 「今日は〜」の枠は、上の4つの箱と同じすきま（6px）で下に置く */
+.pt .mei .kyou:not(:empty) { border:1.5px solid #cbd5e1; border-radius:10px; padding:6px 12px 5px; }   /* 「今日は」から「です！」までを普通の枠で囲む */
 .pt .mei .kyou .kyw::before { content:""; order:1; align-self:center; width:1px; height:4.5em; background:#cbd5e1; }   /* 今日と通算のあいだの、うすい短い線 */
 .pt .mei .kyou .kyr { order:2; }
 .pt .mei .kyou .kyl, .pt .mei .kyou .kyr { display:flex; flex-direction:column; align-items:flex-start; text-align:left; }

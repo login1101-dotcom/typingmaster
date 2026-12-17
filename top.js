@@ -47,15 +47,15 @@
       // 下の余白も使う：枠（waku）の下まで箱をのばし、字は24pxから入るところまで小さくする
       const w = $("waku"), pt = mei.parentElement;
       // 箱は、外の枠の下か画面の下の、近いほうまで（画面の下で見切れないように）
-      if (mei.offsetHeight && innerWidth > 768) { const yo = Math.min(w.getBoundingClientRect().bottom - 14, innerHeight - 12) - pt.getBoundingClientRect().bottom; if (yo > 0) mei.style.height = (mei.offsetHeight + yo) + "px"; }
+      if (mei.offsetHeight && innerWidth > 768) { const yo = Math.min(w.getBoundingClientRect().bottom - 7, innerHeight - 6) - pt.getBoundingClientRect().bottom; if (yo > 0) mei.style.height = (mei.offsetHeight + yo) + "px"; }
       k.style.fontSize = "26px";
       // 入らなければ14pxまで小さくする。それでも入らない日だけ箱を下にのばす
-      const yoko = () => k.scrollWidth > k.clientWidth + 1 || k.offsetWidth > mei.clientWidth - 4;
+      const yoko = () => k.scrollWidth > k.clientWidth + 1 || k.offsetWidth > mei.clientWidth - 20;
       // 「継続日数は〜」の下のすきまを倍に（今のすきまと同じだけ下をあける）
       const zoku = k.querySelector(".kyr > span:last-child"), moku = k.querySelector(".moku");
       const bai = () => { if (!zoku || !moku) return; zoku.style.marginBottom = ""; const fs = parseFloat(getComputedStyle(k).fontSize), mt = parseFloat(getComputedStyle(moku).marginTop) || 0, g = Math.min(moku.getBoundingClientRect().top - zoku.getBoundingClientRect().bottom, fs * 2); if (g > 0) zoku.style.marginBottom = (2 * g - mt) + "px"; };   // レベルが多い日に広がりすぎないよう、元のすきまは2行ぶんまでで計算
       let px = 26; bai();
-      while (px > 13 && mei.offsetHeight && (mei.scrollHeight > mei.clientHeight + 1 || yoko())) { k.style.fontSize = --px + "px"; bai(); }
+      while (px > 13 && mei.offsetHeight && (mei.scrollHeight > mei.clientHeight + 1 || yoko())) { px -= 0.5; k.style.fontSize = px + "px"; bai(); }
       if (mei.scrollHeight > mei.clientHeight + 1) mei.style.height = "auto";
       // 名言の上（「今日は〜」の枠まで）と下（外の枠まで）のすきまを同じにする
       const q = $("mei"); q.style.position = "relative"; q.style.top = "";
