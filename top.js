@@ -23,14 +23,14 @@
   const maeUde = () => load("neoUdemeshi", []).slice(-1)[0];
 
   /* ---------- Top ---------- */
-  const Q = ["成功は挑戦の山の頂にあります", "失敗など存在しません。<br>成功するまで挑戦するだけです", "挑戦と失敗の繰り返し<br>そしてたまに訪れる成功をまとめて<wbr>人生と呼びます", "挑戦のない成功は存在しません", "失敗の先に成功があります", "同じ事の繰り返しでは変化はありません。<br>少しずつ前進しましょう"];
+  const Q = ["成功は挑戦の山の頂にあります", "失敗など存在しません。<br>成功するまで挑戦するだけです", "挑戦と失敗の繰り返し<br>そしてたまに訪れる成功をまとめて<wbr>人生と呼びます", "挑戦のない成功は存在しません", "成功は、失敗の壁の向こう側にある", "同じ事の繰り返しでは変化はありません。<br>少しずつ前進しましょう"];
   let qi = Math.floor(Math.random() * Q.length);
   function drawTop() {
     const u = maeUde(), s = seichou();
     if (u) $("tuText").textContent = `前回：${NAME[u.level]}から（${hi(u.date)}）`;
     if (s) $("tsText").textContent = s.n > 1 ? `${s.name}　${s.a.speed} → ${s.z.speed}キー/秒　正解率 ${s.z.acc}%` : `${s.name}　${s.z.speed}キー/秒　正解率 ${s.z.acc}%`;
     qi = (qi + 1) % Q.length;
-    $("mei").innerHTML = `「${Q[qi]}」`;
+    $("mei").innerHTML = Q[qi];
   }
 
   /* ---------- 成長記録 ---------- */
