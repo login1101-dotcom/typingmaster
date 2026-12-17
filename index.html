@@ -354,6 +354,8 @@
     .drum .it[data-pos="1"] { transform: translateY(32px) rotateX(-28deg) scale(.84); opacity: .8; z-index: 2; }
     .drum .it[data-pos="2"] { transform: translateY(-32px) rotateX(28deg) scale(.84); opacity: .8; z-index: 2; }
     .drum .it[data-pos="1"]:hover, .drum .it[data-pos="2"]:hover { opacity: 1; }
+    .drum:has(.it:only-child) { height:44px; }   /* 見出しが1つだけのとき */
+    .drum .it:only-child button { border:none !important; }
     .drum .it.ura { z-index: 1; animation: ura .55s; }   /* 上と下を行き来するものは、うしろ側を回る */
     @keyframes ura { 0% { opacity: .75; } 25%, 70% { opacity: 0; } 100% { opacity: .75; } }
     .panes { display: grid; }   /* 3つの文を同じ場所に重ねるので、箱の大きさはいつも一番長い文のまま */
@@ -561,27 +563,9 @@
       <div class="tm-fold">
       <section>
         <div class="drum">
-          <h3 class="it"><button type="button">【重要性】1. なぜ今、タッチタイピングを身につけるのか</button></h3>
-          <h3 class="it"><button type="button">【メリット】2. タッチタイピングを習得する3つのメリット</button></h3>
           <h3 class="it"><button type="button">【コンセプト】3. 当サイト「タイピングマスターNEO」が目指すもの</button></h3>
         </div>
         <div class="panes">
-        <div class="pane">
-          <p>音声認識技術やAIの進歩により、キーボードを使わなくても、文章の作成や情報の検索ができる時代になりました。</p>
-          <p>しかし、文章の細かな修正、プログラミング、表計算、ショートカットキーによる操作、声を出せない環境での作業など、<strong>キーボードが適している場面は依然として数多くあります</strong>。</p>
-          <p>タッチタイピング（ブラインドタッチ）とは、<strong>キーボードを見ずに文字を入力する技術</strong>です。</p>
-          <p><strong class="aka">キーの位置と指の動きを覚える</strong>ことで、文字入力やキーボード操作をスムーズに行い、<strong class="aka">本来の作業に集中</strong><strong>しやすくなります</strong>。</p>
-          <p>音声入力とキーボード入力は、どちらか一方を選ぶものではありません。それぞれの長所を生かし、<strong>目的や状況に応じて使い分けることが大切です</strong>。</p>
-          <p>タッチタイピングを身につけることは、デジタル機器をより自由に、効率よく使いこなすための<strong>選択肢を増やすこと</strong>でもあります。</p>
-        </div>
-        <div class="pane">
-          <h4>① 入力ミスに気づきやすくなる</h4>
-          <p><strong class="aka">手元を見ながら打った後、画面を見たらめちゃくちゃだった</strong>ことはありませんか？<br>タッチタイピングができると画面を見ながら入力できるため、<strong>打ち間違いに気づき、その場で修正しやすくなります</strong>。正確な指の動きを身につけることで、入力の正確性の向上も期待できます。</p>
-          <h4>② 文字入力の効率が向上する</h4>
-          <p>キーを探す時間が減り、<strong>考えたことをスムーズに文字にできる</strong>ようになります。日常的に文字を入力する人ほど、時間短縮の恩恵を受けられます。</p>
-          <h4>③ 本来の作業に集中できる</h4>
-          <p>文字入力に意識を取られることが少なくなり、<strong>文章の構成や内容、考えていることに集中しやすくなります</strong>。また、キーボードと画面の間で視線を移動させる回数も減らせます。</p>
-        </div>
         <div class="pane">
           <p>練習サイトは無数にあります。しかし、お遊びで終わってしまうものも少なくありません。<br>このサイトは<strong class="aka">「絶対にできるようになる」</strong>を意識して作りました。</p>
           <p>時間は有限です。<strong>「できるだけ早くできるようになって、卒業してほしい」</strong><br>そのために、何をどう練習するか。どうすれば続くのか。どうすれば日々の成長を実感できるか。それを考えて作りました。</p>
@@ -639,7 +623,7 @@
   <script src="start.js"></script>
 <script src="top.js?v=40"></script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=63"></script>
+<script src="newbadge.js?v=64"></script>
 <script src="lang.js?v=25"></script>
 <script src="adclick.js?v=1"></script>
 </body>
