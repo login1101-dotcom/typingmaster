@@ -1,0 +1,109 @@
+/* トップの5つのタブ（Top／腕試し／練習／成長記録／記事） */
+.t5 { display:flex; background:#dee1e6; border:2px solid #1e293b; border-bottom:0; border-radius:12px 12px 0 0; margin-top:6px; }
+.t5 button { flex:1 1 0; position:relative; z-index:0; border:0; background:none; color:#45494e; font-family:inherit; font-size:20px; font-weight:700; line-height:22px; padding:4px 5px; white-space:nowrap; cursor:pointer; }
+.t5 button:not(.on):hover::before { content:""; position:absolute; inset:2px 5px; border-radius:8px; background:#eceef1; z-index:-1; }
+.t5 button:not(.on):not(:last-child)::after { content:""; position:absolute; right:0; top:7px; height:16px; width:1px; background:#80868b; }
+.t5 button:has(+ .on)::after { display:none; }
+.t5 .on { background:#fff; color:#111; font-weight:800; border-radius:10px 10px 0 0; z-index:1; }
+.t5 .on::before, .t5 .on::after { content:""; position:absolute; bottom:0; width:10px; height:10px; }
+.t5 .on::before { left:-10px; background:radial-gradient(circle at 0 0, transparent 9.5px, #fff 10px); }
+.t5 .on::after { right:-10px; background:radial-gradient(circle at 100% 0, transparent 9.5px, #fff 10px); }
+.t5 .on:first-child::before, .t5 .on:last-child::after { display:none; }
+.waku { box-sizing:border-box; min-height:544px; border:2px solid #1e293b; border-top:0; border-radius:0 0 12px 12px; background:#fff; color:#111; }
+.waku > div { display:none; }
+.waku[data-tab="t"] > .pt, .waku[data-tab="u"] > .pu, .waku[data-tab="r"] > .pr, .waku[data-tab="s"] > .ps, .waku[data-tab="k"] > .pk { display:block; }
+.waku .setu { margin:0; padding:7px 16px 6px 24px; text-align:left; font-size:17px; font-weight:600; color:#334155; line-height:22px; }
+.waku .go { display:inline-block; border:2px solid #111; border-radius:10px; background:#fff; color:#111; box-shadow:0 0 12px #fbbf24; font-family:inherit; font-weight:800; font-size:18px; line-height:1.5; padding:8px 34px; cursor:pointer; text-decoration:none; }
+.waku .lk { border:0; background:none; color:#2563eb; font-family:inherit; font-size:16px; font-weight:700; text-decoration:underline; cursor:pointer; }
+.waku .mou { border:2px solid #94a3b8; border-radius:10px; background:#fff; color:#111; font-family:inherit; font-weight:700; font-size:16px; line-height:1.5; padding:7px 24px; margin-top:12px; cursor:pointer; }
+.waku .mou:hover { background:#f1f5f9; }
+
+/* 左右の広告の上はしを、タブの上はしにそろえる（common.css の34pxを、このページだけ37pxに） */
+.game-three > .side-ad > :first-child { margin-top:37px !important; }
+
+/* Top */
+.pt .hd { box-sizing:border-box; width:calc(100% - 20px); margin:0 10px 6px; border:2px solid #1e293b; border-radius:12px; background:#fff; color:#111; font-family:inherit; display:flex; align-items:center; gap:10px; padding:7px 8px 7px 14px; text-align:left; line-height:1.5; cursor:pointer; }
+.pt .hd:hover { background:#f1f5f9; }
+.pt .hd b { font-size:23px; font-weight:800; min-width:126px; white-space:nowrap; }
+.pt .hd span { flex:1; font-size:17px; font-weight:600; color:#334155; white-space:nowrap; }
+.pt .hd i { font-style:normal; display:inline-block; width:134px; }
+.pt .hd em { font-style:normal; color:#2563eb; font-weight:700; font-size:17px; white-space:nowrap; }
+.pt .mei { height:250px; display:grid; place-items:center; text-align:center; padding:0 16px; }
+.pt .mei p { margin:0; font-size:27px; font-weight:800; line-height:1.6; color:#111; word-break:keep-all; }
+
+/* 腕試し */
+.pu .ue { height:264px; display:flex; flex-direction:column; text-align:center; }
+.pu .naka { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.pu .naka p { margin:0; font-size:18px; line-height:1.5; }
+.pu .naka .big { font-size:26px; font-weight:800; margin-bottom:6px; }
+.pu .naka .go { margin:18px 0 12px; }
+.pu .mtop { display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline; padding:9px 22px 0; text-align:left; font-size:18px; font-weight:700; }
+.pu .mtop b { font-size:22px; font-weight:800; }
+.pu .mtop small { font-size:16px; color:#64748b; }
+.pu .mtop em { font-style:normal; text-align:right; color:#475569; }
+.pu .shinko { display:grid; grid-template-columns:repeat(12, 1fr); gap:4px; margin:8px 22px 0; }
+.pu .shinko u { height:8px; border-radius:4px; background:#dbe1e8; }
+.pu .shinko .sumi { background:#93b4f5; }
+.pu .shinko .ima { background:#2563eb; }
+.pu .anna { font-size:36px; font-weight:800; line-height:1.4; }
+.pu .sub { font-size:16px; font-weight:600; color:#475569; min-height:22px; line-height:22px; }
+.pu .anna ~ .go { margin:8px 0 0; }
+.pu .hi { font-size:60px; font-weight:800; line-height:1.2; }
+.pu .ro { font:700 40px/1.3 Menlo, Consolas, monospace; letter-spacing:3px; }
+.pu .ro s { text-decoration:none; color:#c3cad3; }
+.pu .ro.ng { animation:shake .18s; }
+.pu .kekka { text-align:center; padding:14px 10px 10px; }
+.pu .kekka p { margin:2px 0; font-size:18px; font-weight:700; line-height:1.5; }
+.pu .lvl { font-size:54px; font-weight:800; color:#e11d48; line-height:1.2; }
+.waku .nm { display:grid; grid-template-columns:repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow:column; gap:10px; margin:10px 60px; }
+.waku .nm div { border:1px solid #cbd5e1; border-radius:10px; padding:6px; font-size:16px; font-weight:700; }
+.waku .nm b { display:block; font-size:34px; font-weight:800; line-height:1.2; }
+.waku .nm small { font-size:16px; margin-left:4px; }
+.pu table { width:min(600px, 100%); margin:0 auto 14px; border-collapse:collapse; font-size:16px; line-height:1.5; }
+.pu td, .pu th { padding:5px 8px; border-bottom:1px solid #e2e8f0; text-align:left; }
+.pu .koko { background:#fff1f3; color:#e11d48; }
+.pu .koko td { font-weight:800; }
+
+/* 練習：枠がせまくなった分、まわりの余白をつめる */
+.pr { padding:0 4px; }
+.waku .kb-card { margin:6px 0 0 !important; border:0; border-top:1px solid #e2e8f0; border-radius:0; padding:8px 4px 6px; }
+.pu .kb-card { margin:0 4px !important; }
+
+@media (min-width:769px) { .waku .stage { height:196px; } .waku .word { top:34px; } }   /* ゲーム中も始める前と同じ高さ（キーボードが下に切れない・動かない） */
+
+/* 成長記録・記事 */
+.ps .hako { text-align:center; padding:60px 10px 20px; }
+.ps .big { margin:0 0 6px; font-size:24px; font-weight:800; }
+.ps p { margin:4px 0; line-height:1.6; }
+.ps .nm { margin:18px 24px 26px; }
+.ps .nm div { padding:14px 4px; }
+.ps .nm b { font-size:26px; line-height:1.5; }
+.ps .nm b u { text-decoration:none; color:#15803d; }
+.ps .mae { margin-top:30px; font-weight:700; color:#334155; }
+.pk .content-card { box-shadow:none !important; border-radius:0; padding:0 18px 12px !important; }
+.pk .motto { text-align:center; margin:14px 0 2px; }
+
+@media (min-width:769px) and (max-width:1399px) { .pt .hd i { width:116px; } }   /* せまい画面で「開く」がはみ出さないように */
+
+@media (max-width:768px) {
+  .t5 button { flex:1 1 auto; font-size:14px; padding:6px 3px; }
+  .waku { min-height:0; padding-bottom:10px; }
+  .waku .setu { font-size:15px; padding:8px 12px; }
+  .pt .hd { flex-wrap:wrap; gap:0 10px; }
+  .pt .hd b { flex:1; font-size:20px; }
+  .pt .hd span { order:3; flex:0 0 100%; white-space:normal; font-size:15px; }
+  .pt .hd i { width:auto; margin-right:12px; }
+  .pt .mei { height:auto; padding:26px 12px; }
+  .pt .mei p { font-size:20px; }
+  .pu .anna { font-size:24px; }
+  .pu .naka { padding:0 10px; }
+  .pu .naka p { font-size:16px; }
+  .pu .mtop { padding:8px 10px 0; font-size:14px; }
+  .pu .mtop b { font-size:18px; }
+  .waku .nm { margin:10px 4px; }
+  .waku .nm b { font-size:20px; }
+  .waku .nm div { font-size:13px; }
+  .pu table { font-size:13px; }
+  .pu td, .pu th { padding:5px 3px; }
+  .ps .hako { padding-top:24px; }
+}

@@ -147,11 +147,7 @@
     .miss-legend { margin-top:10px; display:flex; justify-content:center; align-items:center; gap:14px; font-size:14px; font-weight:700; color:#334155; }
     .miss-legend i { display:inline-block; width:16px; height:16px; border:1px solid #ccc; border-radius:3px; vertical-align:-3px; margin-right:4px; }
 
-    /* 下の文章（トップから移した） */
-    details.tm-fold > summary { cursor: pointer; list-style: none; font-size: 1.3rem; font-weight: bold; color: #00796b; padding: 10px 0; border-bottom: 2px solid #00796b; text-align: center; }
-    details.tm-fold > summary::-webkit-details-marker { display: none; }
-    details.tm-fold > summary::before { content: "▶"; display: inline-block; font-size: 0.8em; margin-right: 8px; transition: transform .15s; }
-    details.tm-fold[open] > summary::before { transform: rotate(90deg); }
+    /* 記事のタブの文章 */
     .content-card {
       max-width: 900px;
       margin: 40px auto;
@@ -203,28 +199,6 @@
       color: #444;
     }
 
-    /* TOPに戻る */
-    .back-to-top {
-      text-align: center;
-      margin-top: 40px;
-      padding-top: 30px;
-      border-top: 2px solid #e0e0e0;
-    }
-
-    .back-to-top a {
-      display: inline-block;
-      padding: 12px 30px;
-      background: #00796b;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-    }
-
-    .back-to-top a:hover {
-      background: #005a4d;
-    }
     .game-wrap .content-card { margin:16px auto 0; padding:5px 20px 20px; }
 
     /* ===== 漫画の演出 ===== */
@@ -356,17 +330,14 @@
     #kbCard { margin-bottom: 5px !important; }
     .game-wrap > .content-card { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 5px !important; padding-bottom: 5px !important; }
     .game-wrap .tm-fold { margin: 0 !important; padding: 0 !important; }
-    .game-wrap .tm-fold > summary { margin: 0 !important; padding: 2px 0 4px !important; line-height: 28px !important; }
-    /* 「重要性」の文を読んでいる間は、上の箱とキーボードを隠して、題名のすぐ下から始める */
-    .game-wrap.reading > :not(.gtitle):not(.content-card) { display: none !important; }
-    .game-wrap.reading .content-card { padding-top: 8px !important; padding-bottom: 8px !important; }   /* 2つの「TOPに戻る」の上下の空きは、どれも8 */
-    .game-wrap.reading .tm-fold h3 { margin: 12px 0 6px !important; }
-    .game-wrap.reading .tm-fold p { margin: 0 0 6px !important; line-height: 24px !important; }
+    /* 記事のタブの文 */
+    .game-wrap .pk .tm-fold h3 { margin: 12px 0 6px !important; }
+    .game-wrap .pk .tm-fold p { margin: 0 0 6px !important; line-height: 24px !important; }
     .tm-fold .pane strong { font-weight: 700; color: #111; }
     .tm-fold .pane strong.aka { color: #dc2626; }
-    .game-wrap.reading .tm-fold h4 { margin: 4px 0 2px !important; font-size: 17px; line-height: 24px; color: #00796b; }
-    .game-wrap.reading .tm-fold ul, .game-wrap.reading .tm-fold ol { margin: 0 0 6px !important; padding-left: 1.6em !important; }
-    .game-wrap.reading .tm-fold li { margin: 0 !important; line-height: 24px !important; }
+    .game-wrap .pk .tm-fold h4 { margin: 4px 0 2px !important; font-size: 17px; line-height: 24px; color: #00796b; }
+    .game-wrap .pk .tm-fold ul, .game-wrap .pk .tm-fold ol { margin: 0 0 6px !important; padding-left: 1.6em !important; }
+    .game-wrap .pk .tm-fold li { margin: 0 !important; line-height: 24px !important; }
     /* 3つの見出しはルーレット：選んだものがまん中の手前、ほかの2つは上と下。押すと回る */
     .drum { position: relative; height: 96px; margin: 6px 0 6px; border: 2px solid #00796b; border-radius: 12px; overflow: hidden; perspective: 500px;
       background: linear-gradient(#b9d4d0, #f3faf9 28%, #fff 40%, #fff 60%, #f3faf9 72%, #b9d4d0); }
@@ -383,13 +354,7 @@
     .pane { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(14px); }
     .pane.on { visibility: visible; opacity: 1; transform: none; transition: opacity .45s .15s, transform .45s .15s; }
     @media (prefers-reduced-motion: reduce) { .game-wrap .tm-fold .drum h3.it, .pane.on { transition: none; } .drum .it.ura { animation: none; } }
-    .game-wrap .back-to-top { margin: 6px 0 0 !important; padding: 0 !important; border-top: none !important; }
-    .game-wrap .back-to-top.ue { display: none; margin: 0 0 2px !important; }   /* 上のボタンは、文を読んでいる間だけ */
-    .game-wrap.reading .back-to-top { margin: 2px 0 0 !important; font-size: 0; }
-    .game-wrap.reading .back-to-top a { font-size: 16px; vertical-align: top; }
-    .game-wrap.reading .back-to-top.ue { display: block; margin: 0 0 3px !important; }
-    .game-wrap.reading .pane > p:last-child { margin-bottom: 6px !important; }
-    .game-wrap .back-to-top a { padding-top: 0 !important; padding-bottom: 0 !important; height: 34px; line-height: 34px !important; }
+    .game-wrap .pk .pane > p:last-child { margin-bottom: 6px !important; }
   </style>
   <style>
     /* スタートボタンの左の案内（成長記録の「記録をみる→」と同じ赤）。設定のタブでは出さない */
@@ -454,6 +419,7 @@
     @media (max-width: 1399px) { .starthint { white-space: normal; max-width: calc(50% - 137px); justify-content: flex-end; line-height: 17px; } }
     @media (max-width: 768px) { .starthint { display: none !important; } }
   </style>
+  <link rel="stylesheet" href="top.css?v=1">
 </head>
 <body>
 
@@ -490,8 +456,47 @@
       <div class="game-center">
   <div class="game-wrap">
     <div class="gtitle"><h1>タイピングマスターNEO　〜無職から神へ〜</h1></div>
+    <div class="t5" role="tablist" data-adtop>
+      <button type="button" role="tab" data-tab="t" class="on">Top</button><button type="button" role="tab" data-tab="u">1. 腕試し</button><button type="button" role="tab" data-tab="r">2. 練習</button><button type="button" role="tab" data-tab="s">3. 成長記録</button><button type="button" role="tab" data-tab="k">4. 記事</button>
+    </div>
+    <div class="waku" id="waku" data-tab="t">
+    <script>
+    // 最初に開くタブ：練習へのリンクから来た人は練習。前に見たタブがあればそれ。なければ、記録がある人は練習、初めての人はTop
+    (function () {
+      var t = "t";
+      try {
+        var p = new URLSearchParams(location.search), m = localStorage.getItem("neoTab"), k = localStorage.getItem("neoRecords");
+        t = p.get("level") || p.get("practice") ? "r" : /^[tursk]$/.test(m || "") ? m : k && k !== "{}" ? "r" : "t";
+      } catch (e) {}
+      document.getElementById("waku").dataset.tab = t;
+      document.querySelectorAll(".t5 button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === t); b.setAttribute("aria-selected", b.dataset.tab === t); });
+    })();
+    </script>
+
+    <div class="pt">
+      <p class="setu">絶対に成長するタッチタイピングサイトへようこそ。どれからでも開始できます。</p>
+      <button type="button" class="hd" data-tab="u"><b>1. 腕試し</b><span id="tuText"><i>己を知る</i>1分で今の自分のレベルがわかります</span><em>開く ▶</em></button>
+      <button type="button" class="hd" data-tab="r"><b>2. 練習</b><span><i>修練を積む</i>レベルに合った練習で、ぐんぐん成長します</span><em>開く ▶</em></button>
+      <button type="button" class="hd" data-tab="s"><b>3. 成長記録</b><span id="tsText"><i>奇跡の軌跡</i>成長が図と数値で明確にわかります</span><em>開く ▶</em></button>
+      <button type="button" class="hd" data-tab="k"><b>4. 記事</b><span><i>成長へのtips</i>知っておきたいヒントがたくさんあります</span><em>開く ▶</em></button>
+      <div class="mei"><p id="mei"></p></div>
+    </div>
+
+    <div class="pu">
+      <p class="setu" id="udeSetu">1分で今の自分のレベルがわかります</p>
+      <div id="ude"></div>
+      <div id="kbU"></div>
+    </div>
+
+    <div class="ps">
+      <p class="setu">成長が図と数値で明確にわかります</p>
+      <div class="hako" id="seichou"></div>
+    </div>
+
+    <div class="pr">
+    <p class="setu">レベルに合った練習で、ぐんぐん成長します</p>
     <div class="status">
-      <div class="leftbtns" data-adtop>
+      <div class="leftbtns">
       <button type="button" class="grpBtn" data-grp="yubi">使う指を決めて練習する</button>
       <span class="matawa">または</span>
       <button type="button" class="grpBtn" data-grp="tango">使う単語を決めて練習する</button>
@@ -548,14 +553,13 @@
       </div>
     </div>
 
-    <div class="kb-card" id="kbCard"><div id="keyboardBox"></div><div class="miss-legend" id="missLegend" style="display:none"></div></div>
+    <div id="kbR"><div class="kb-card" id="kbCard"><div id="keyboardBox"></div><div class="miss-legend" id="missLegend" style="display:none"></div></div></div>
+    </div>
 
-    <!-- ★ 下部文章（全文・省略なし） -->
+    <div class="pk">
+    <p class="setu">知っておきたいヒントがたくさんあります</p>
     <div class="content-card">
-      <div class="back-to-top ue"><a href="#" class="backTop">TOPに戻る</a></div>
-      <details class="tm-fold">
-        <summary onclick="setTimeout(()=>this.blur(),0)">タッチタイピングの重要性と習得するメリット</summary>
-
+      <div class="tm-fold">
       <section>
         <div class="drum">
           <h3 class="it"><button type="button">【重要性】1. なぜ今、タッチタイピングを身につけるのか</button></h3>
@@ -593,15 +597,10 @@
         </div>
         </div>
       </section>
-      </details>
-
-
-
-
-
-      <div class="back-to-top">
-        <a href="#" class="backTop">TOPに戻る</a>
+      <p class="motto"><a class="go" href="/home">「タッチタイピングのコツ！」の記事を見る</a></p>
       </div>
+    </div>
+    </div>
     </div>
   </div>
       </div>
@@ -637,39 +636,11 @@
 
   <script src="keyboard.js?v=43"></script>
   <script src="romaji.js?v=3"></script>
-  <script src="game.js?v=80"></script>
+  <script src="game.js?v=81"></script>
   <script src="start.js"></script>
-<script>
-// 「重要性」の文：押すと、箱とキーボードを隠して題名のすぐ下から読める。もう一度押すか「TOPに戻る」で元にもどる
-(function () {
-  var fold = document.querySelector("details.tm-fold"), wrap = document.querySelector(".game-wrap"), card = wrap.querySelector(".content-card"), tabs = wrap.querySelector("[data-adtop]");
-  fold.addEventListener("toggle", function () {
-    var on = fold.open && !(window.neoPlaying && window.neoPlaying());
-    wrap.classList.toggle("reading", on);
-    (on ? tabs : card).removeAttribute("data-adtop"); (on ? card : tabs).setAttribute("data-adtop", "");   // 左右の広告の上はしをそろえる目印
-    if (!fold.open) turn(0);   // 次に開いたときは、1つ目から
-    scrollTo(0, 0);
-  });
-  // 3つの見出しのルーレット。data-pos は 0＝まん中、1＝下、2＝上
-  var its = fold.querySelectorAll(".drum .it"), panes = fold.querySelectorAll(".pane");
-  function turn(sel) {
-    its.forEach(function (it, i) {
-      var was = it.dataset.pos, pos = String((i - sel + 3) % 3);
-      it.classList.toggle("ura", !!was && was !== pos && was !== "0" && pos !== "0");
-      it.dataset.pos = pos;
-      it.firstElementChild.setAttribute("aria-pressed", pos === "0");
-      panes[i].classList.toggle("on", pos === "0");
-    });
-  }
-  its.forEach(function (it, i) { it.firstElementChild.onclick = function () { turn(i); }; });
-  turn(0);
-  // 読んでいる間は、キーを押してもゲームを始めない（スペースはふつうに下へ動く）
-  window.addEventListener("keydown", function (e) { if (wrap.classList.contains("reading")) e.stopImmediatePropagation(); }, true);
-  wrap.querySelectorAll(".backTop").forEach(function (a) { a.onclick = function () { fold.open = false; scrollTo(0, 0); return false; }; });
-})();
-</script>
+<script src="top.js?v=1"></script>
 <script src="adalign.js?v=2"></script>
-<script src="newbadge.js?v=25"></script>
+<script src="newbadge.js?v=26"></script>
 <script src="adclick.js?v=1"></script>
 </body>
 </html>

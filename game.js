@@ -492,10 +492,19 @@
     nextWord();
   }
 
+  // タブの切りかえ（top.js）から使う
+  window.neoToStart = () => backToStart();
+  window.neoApplyBg = () => applyBg();
+  window.neoSetLevel = async lv => {
+    backToStart(); showSettings(false);
+    level = lv; grp = grpOf(lv); practice = null; history.replaceState(null, "", "?level=" + lv);
+    loadSpeed(); renderSpeed(); renderLevels(); applyBg(); await loadWords();
+  };
   window.neoPlaying = () => state !== "idle" && state !== "end";   // ゲーム中か（「重要性」の文を開くときに使う）
 
   /* ---------- キー入力 ---------- */
   document.addEventListener("keydown", e => {
+    if (window.neoTab && window.neoTab() !== "r") return;   // 練習のタブを開いているときだけ反応する（top.js）
     if (e.code === "Space") e.preventDefault();
     if ((state === "idle" || state === "end") && e.code === "Space") { if (!words.length) return; audio(); startGame(); return; }   // 言葉を読みこむ前は始めない
     if (state !== "play" || !matcher || e.key.length !== 1) return;
