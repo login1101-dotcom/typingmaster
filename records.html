@@ -16,7 +16,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="common.css?v=48">
   <link rel="stylesheet" href="keyboard.css?v=101">
-  <link rel="stylesheet" href="top.css?v=8">
+  <link rel="stylesheet" href="top.css?v=9">
   <style>
     body { background:#f8fafc; }
     .wrap { max-width: 1000px; margin: 0 auto 40px; padding: 0 12px; }
@@ -335,7 +335,7 @@
     .quote { text-align:center; font-size:17px; color:#334155; margin:14px auto 2px; max-width:640px; line-height:1.7; font-weight:700; }
     /* 今日の回数と名言の箱：上・間・下・上の箱とのすき間を全部5に */
     #secCount { padding:5px 10px !important; }
-    .vbox[style*="none"] + .vbox[style*="none"] ~ #secCount { margin-top:5px; }   /* キーボードもデータも閉じているとき */
+    .rbox:not(.fold) ~ .notice { margin-top:5px; }   /* どれも開いていないとき、注意点の箱を上の箱から5あける */
     #secCount .sub { margin:0; line-height:18px; }
     #secCount .quote { margin:5px auto 0; line-height:20px; }
     .lines { list-style:none; margin:0; padding:0; font-size:17px; line-height:1.8; color:#1e293b; text-align:left; max-width:640px; margin:0 auto; }
@@ -491,11 +491,6 @@
     </div>
 
 
-    <div class="card" id="secCount">
-      <div id="countBody"></div>
-      <div class="quote" id="quote"></div>
-    </div>
-
     <div class="card empty" id="empty" style="display:none"></div>
 
     <div class="card notice">
@@ -541,28 +536,10 @@
     function list() { return all[level] || []; }
     const RANKS = ["無職","お局さま","課長","部長","引き抜き","専務","社長","会長","フィクサー","政治家","都知事","大臣","総理","神"];
     const OLD_RANK = { "正社員": 1, "大王": 12, "皇帝": 12 };   // 前の肩書きで残っている記録
-    const QUOTES = [
-      "成功は挑戦の山の頂にある",
-      "失敗など存在しない。成功するまで挑戦するだけ",
-      "挑戦と失敗の繰り返しそしてたまに訪れる成功をまとめて人生と呼ぶ",
-      "挑戦のない成功は存在しない",
-      "失敗の先に成功がある",
-      "同じ事の繰り返しでは変化はない。少しずつ前進しよう"
-    ];
     const rankOf = r => r.clear ? RANKS.length - 1 : Math.max(0, RANKS.includes(r.best) ? RANKS.indexOf(r.best) : (OLD_RANK[r.best] || 0));
     const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
     const r1 = n => Math.round(n * 10) / 10;
     const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-
-    function renderCount() {
-      const L = list(), now = new Date();
-      const total = LEVELS.reduce((n, [id]) => n + (all[id] || []).length, 0);
-      const today = L.filter(r => sameDay(new Date(r.date), now)).length;
-      const days = new Set(L.map(r => new Date(r.date).toDateString())).size;
-      const lv = LEVELS.find(l => l[0] === level), name = lv[1] + " " + lv[2];
-      $("countBody").innerHTML =
-        `<div class="sub">「${name}」で　今日 ${today}回 ／ 通算 ${days}日　挑戦した</div>`;
-    }
 
     function renderBest() {
       let b = null; list().forEach(x => { if (!b || rankOf(x) > rankOf(b)) b = x; });   // 同じ肩書きなら、初めて着いた回
@@ -855,7 +832,7 @@
     function show() {
       const L = list();
       const has = L.length > 0;
-      renderCount(); renderBest();
+      renderBest();
       $("iroBar").classList.toggle("on", has && mode === "one");
       ["secWeak", "secGood", "secSpeed", "secAcc"].forEach(id => $(id).style.display = "");   // 記録がなくても項目は出す（箱の大きさが変わらないように）
       {
@@ -999,11 +976,6 @@
       createKeyboard();
       document.querySelectorAll(".irograd").forEach(e => e.style.background = "linear-gradient(to right," + Array.from({ length: 21 }, (_, i) => iroC(i / 20)).join(",") + ")");
       $("grad").style.background = "linear-gradient(to right," + [1,2,3,4,5,6,7,8,9,10].map(missColor).join(",") + ")";
-      // 開くたびにランダム。前と同じ言葉は続けて出さない
-      let last = ""; try { last = localStorage.getItem("neoQuote") || ""; } catch (e) {}
-      const qs = QUOTES.filter(q => q !== last), q = qs[Math.floor(Math.random() * qs.length)];
-      try { localStorage.setItem("neoQuote", q); } catch (e) {}
-      $("quote").textContent = "「" + q + "」";
       idx = Math.max(0, list().length - 1);   // 最初は、いちばん新しい回を見せる
       renderLevels(); show();
     });
