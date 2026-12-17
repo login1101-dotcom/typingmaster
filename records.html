@@ -934,7 +934,7 @@
     $("keyboardBox").addEventListener("click", e => { const k = e.target.closest(".key"); if (!k) return; selKey = selKey === k.dataset.key ? null : k.dataset.key; renderKeyDetail(); });
     // キーボードで確認／数値データで確認
     function renderView() {
-      document.querySelectorAll(".viewbtns .vbtn").forEach(t => t.classList.toggle("on", t.dataset.view === view));
+      document.querySelectorAll(".viewbtns .vbtn").forEach(t => { const on = t.dataset.view === view; t.classList.toggle("on", on); t.textContent = t.textContent.replace(/確認(する|中)$/, on ? "確認中" : "確認する"); });   // 見ている間は「〜で確認中」
       fold(view !== "");
       $("viewSum").style.display = view === "sum" ? "" : "none";
       $("viewKb").style.display = view === "kb" ? "" : "none";
