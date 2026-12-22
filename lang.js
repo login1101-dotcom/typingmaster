@@ -44,6 +44,8 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     "あなたの成長記録｜タイピングマスターNEO": "Your Progress | Typing Master NEO",
     // 5つのタブとTop
     "1. 腕試し": "1. Skill Test", "2. 練習": "2. Practice", "3. 成長記録": "3. Progress", "4. 記事": "4. Articles",
+    "絶対に成長するタッチタイピングサイトへようこそ。どれからでも開始できます。初めての方は腕試しをどうぞ。練習結果データは収集し、分析できます。": "Welcome! Start from any section. New here? Try the skill test. Your practice results are recorded so you can analyze them.",
+    "今日はまだです。": "Not yet today.", "1回やってみましょう！": "Give it one try!", "やれば、あと": "a day, and you're there in", "5分": "5 min",
     "絶対に成長するタッチタイピングサイトへようこそ。どれからでも開始できます。": "Welcome! This touch typing site will make you better, guaranteed. Start anywhere.",
     "己を知る": "Know yourself", "1分で今の自分のレベルがわかります": "Find your level in 1 minute", "開く ▶": "Open ▶",
     "修練を積む": "Train", "レベルに合った練習で、ぐんぐん成長します": "Practice at your level and improve fast",

@@ -187,3 +187,12 @@
 @media (min-width: 769px) {
   .waku .pu .naka .go, .waku .pu .naka .lk { bottom:calc(15px + var(--yo) / 5); }
 }
+
+/* トップのいちばん上の1行：上下のすきまを同じにして、左へ流す */
+.waku .pt > .setu.nagare { padding:11px 0 0; margin:0 10px; line-height:22px; overflow:hidden; white-space:nowrap; }
+.pt > .setu.nagare > span { display:inline-flex; animation:nagare 28s linear infinite; }
+.pt > .setu.nagare > span > span { padding-right:4em; }
+.pt > .setu.nagare + .hd { margin-top:11px; }
+@keyframes nagare { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .pt > .setu.nagare { white-space:normal; } .pt > .setu.nagare > span { display:block; animation:none; } .pt > .setu.nagare > span > span[aria-hidden] { display:none; } }
+html[lang="en"] .pt .mei .kyou .pace .ichi { display:none; }   /* 英語は「5 min a day」だけ */

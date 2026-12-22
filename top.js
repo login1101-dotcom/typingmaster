@@ -31,14 +31,14 @@
     const kyoMs = kyoLv.reduce((a, x) => a + x[2], 0) + ude.filter(r => hiOf(r) === kyo).reduce((a, r) => a + msOf(r), 0), zenMs = zen.reduce((a, r) => a + msOf(r), 0);
     const fun = ms => { if (ms > 0 && ms < 3600000) { const t = Math.round(ms / 1000), m = Math.floor(t / 60), s = t % 60; return (m ? m + "分" : "") + (s || !m ? s + "秒" : ""); } const m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h ? `${h}時間${m % 60 ? (m % 60) + "分" : ""}` : `${m}分`; };
     const MOKU = [[10, "基本習得"], [30, "中級者"], [50, "上級"]], nx = MOKU.find(([h]) => zenMs < h * 3600000);
-    const nokori = nx ? nx[0] * 3600000 - zenMs : 0, heikin = hibi ? zenMs / hibi : 0;   // 1日平均＝練習した日の平均
-    const nichi = heikin >= 60000 ? Math.ceil(nokori / heikin) : 0, tuki = nichi >= 45 ? `<span>（約${Math.round(nichi / 30)}か月）</span>` : "";
+    const nokori = nx ? nx[0] * 3600000 - zenMs : 0;
+    const nichi = Math.ceil(nokori / 300000), tuki = nichi >= 45 ? `<span>（約${Math.round(nichi / 30)}か月）</span>` : "";   // 1日5分やったときの日数
     const moku = nx ? `<span>${nx[0] === 10 ? "平均達成時間（10時間）到達まで" : `${nx[1]}（${nx[0]}時間）達成まで`}　あと</span> <b>${fun(Math.ceil(nokori / 60000) * 60000)}</b><span>です！</span>`
-      + (nichi ? `<span class="pace"><span>今のペース（1日</span> <b>${fun(Math.round(heikin / 60000) * 60000)}</b><span>）なら　あと</span> <b>${nichi}日</b>${tuki}</span>` : "") : `<span>上級（50時間）達成！</span>`;
+      + `<span class="pace"><span class="ichi">1日</span> <b>5分</b> <span>やれば、あと</span> <b>${nichi}日</b>${tuki}</span>` : `<span>上級（50時間）達成！</span>`
     const k = $("kyou");
     k.style.fontSize = "";
     // 左：今日（レベルごとの表）　右：通算　下：次の目安まで
-    k.innerHTML = kyoLv.length ? `<span class="kyw"><span class="kyl"><span class="kyh">今日はこれだけ挑戦しました！</span><span class="kyt">${kyoLv.map(([id, n, ms]) => { const [kyu, ...yubi] = KY[id].split(" "); return `${yubi.length ? `<span class="kn">${kyu}</span><span class="kn">${yubi.join(" ")}</span>` : `<span class="kn" style="grid-column:span 2">${kyu}</span>`}<span>で<span class="kc">${n}</span>回</span><span class="kt">${fun(ms)}</span>`; }).join("")}<span class="ksen"></span><span class="kn">合計</span><span></span><span></span><span class="kt"><b>${fun(kyoMs)}</b></span></span></span>`
+    k.innerHTML = kyoLv.length ? `<span class="kyw">${kyoLv.some(x => x[1]) || ude.some(r => hiOf(r) === kyo) ? `<span class="kyl"><span class="kyh">今日はこれだけ挑戦しました！</span><span class="kyt">${kyoLv.map(([id, n, ms]) => { const [kyu, ...yubi] = KY[id].split(" "); return `${yubi.length ? `<span class="kn">${kyu}</span><span class="kn">${yubi.join(" ")}</span>` : `<span class="kn" style="grid-column:span 2">${kyu}</span>`}<span>で<span class="kc">${n}</span>回</span><span class="kt">${fun(ms)}</span>`; }).join("")}<span class="ksen"></span><span class="kn">合計</span><span></span><span></span><span class="kt"><b>${fun(kyoMs)}</b></span></span></span>` : `<span class="kyl"><span class="kyh">今日はまだです。</span><span>1回やってみましょう！</span></span>`}`
       + `<span class="kyr"><span class="kyh">通算では</span><span class="kysp"></span><span><span>挑戦時間は</span> <b>${fun(zenMs)}</b><span>になりました！</span></span><span class="kyb"></span><span><span>継続日数は</span> <b>${hibi}日</b><span>になりました！</span></span><span class="kysp"></span></span></span><span class="moku">${moku}</span>` : "";
     // 名言と同じ大きさ。たくさんのレベルをやって入りきらないときだけ、少しずつ小さくする
     const mei = k.parentElement;
