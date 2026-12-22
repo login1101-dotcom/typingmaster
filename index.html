@@ -16,6 +16,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8608202416365177"
     crossorigin="anonymous"></script>
   <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="expect" href="#pageEnd" blocking="render">   <!-- 最後まで読んでから画面に出す（途中の形が一瞬見えて、がくっとしないように） -->
   <link rel="stylesheet" href="common.css?v=48">
   <link rel="stylesheet" href="keyboard.css?v=101">
   <style>
@@ -25,6 +26,9 @@
     .game-three { gap: 16px; }
     .game-three .side-ad { flex: 0 1 330px; min-width: 150px; overflow: hidden; }
     .game-three .game-center { flex: 0 1 740px; min-width: 680px; }
+    /* 読み込みの途中で広告が動かないように（成長記録から「4. 記事」などを押したときの、がくっを防ぐ） */
+    .game-three > .side-ad:first-child:not(:has(~ .game-center)) { visibility:hidden; }
+    @media (min-width: 1101px) { .game-three:has(> .game-center):not(:has(> .game-center ~ .side-ad))::after { content:""; flex:0 1 330px; min-width:150px; } }
     .game-three .game-wrap { margin: 10px 0 40px; padding: 0; }
     @media (max-width: 768px) { .game-three .game-center { min-width: 0; width: 100%; } }
 
@@ -429,7 +433,7 @@
     @media (max-width: 1399px) { .starthint { white-space: normal; max-width: calc(50% - 137px); justify-content: flex-end; line-height: 17px; } }
     @media (max-width: 768px) { .starthint { display: none !important; } }
   </style>
-  <link rel="stylesheet" href="top.css?v=32">
+  <link rel="stylesheet" href="top.css?v=45">
 </head>
 <body>
 
@@ -621,12 +625,13 @@
 
   <script src="keyboard.js?v=43"></script>
   <script src="romaji.js?v=3"></script>
-  <script src="game.js?v=84"></script>
+  <script src="game.js?v=85"></script>
   <script src="start.js"></script>
 <script src="top.js?v=40"></script>
 <script src="adalign.js?v=2"></script>
 <script src="newbadge.js?v=71"></script>
 <script src="lang.js?v=26"></script>
 <script src="adclick.js?v=1"></script>
+<div id="pageEnd"></div>
 </body>
 </html>

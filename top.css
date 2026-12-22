@@ -156,3 +156,34 @@
   .pu table { font-size:13px; }
   .pu td, .pu th { padding:5px 3px; }
 }
+
+/* Top・練習・成長記録のボタンは、薄い線の手前まで均等に広げる（上・間・下のすきまを同じに） */
+@media (min-width: 769px) {
+  .pt .hd { margin-bottom:calc((31px + var(--yo)) / 5); }
+  .pt .hd:first-of-type { margin-top:calc((31px + var(--yo)) / 5); }
+
+  .waku, .card.rbox { --g:calc((36px + var(--yo, 0px)) / 5); }
+  .waku #startPanel:not([style*="none"]) { padding:var(--g) 10px; gap:var(--g); }
+  .waku #startPanel .levels { gap:var(--g) !important; }
+  .waku #startPanel.setmode .setpanel { height:calc(117px + var(--g) * 2); }
+  .waku #startPanel:not([style*="none"]) ~ .starthint, .waku #startPanel:not([style*="none"]) > .starthint,
+  .waku #startPanel:not([style*="none"]) ~ .endhint, .waku #startPanel:not([style*="none"]) > .endhint { bottom:var(--g); }
+  body .card.rbox:not(.fold) { padding:var(--g) 10px !important; gap:var(--g); }
+  body .card.rbox:not(.fold) .levels { gap:var(--g) !important; }
+  body .card.rbox:not(.fold) #levels { min-height:calc(117px + var(--g) * 2); }
+}
+
+/* まん中の薄い線を、Topと記事にも出して、全部のタブでそろえる（色と太さは練習のキーボードの上の線と同じ） */
+@media (min-width: 769px) {
+  .waku[data-tab="t"] { position:relative; }
+  .waku[data-tab="t"]::after { content:""; position:absolute; left:4px; right:4px; top:calc(278px + var(--yo)); border-top:1px solid #e2e8f0; }   /* 練習・腕試し・成長記録の線と同じ高さ */
+  .pt .mei { margin-top:calc((31px + var(--yo)) / 5 + 14px); height:263px; }   /* 名言は線の下に置く */
+  .pk .pane ol:first-of-type { position:relative; margin-top:calc(4px + max(var(--yo), 17px)) !important; }   /* 記事は「目的を持つ」の上に、ほかのタブと同じ高さで引く */
+  .pk section:first-of-type { padding-top:12px; }   /* 見出しと本文を少し下げる（そのぶん上の ol の空きを18へらして、線と下は動かさない） */
+  .pk .pane ol:first-of-type::before { content:""; position:absolute; left:-14px; right:-14px; top:-14px; border-top:1px solid #e2e8f0; }
+}
+
+/* 腕試しの「開始」は、練習の「開始」と同じ場所に */
+@media (min-width: 769px) {
+  .waku .pu .naka .go, .waku .pu .naka .lk { bottom:calc(15px + var(--yo) / 5); }
+}

@@ -14,9 +14,10 @@
     gtag('config', 'G-QCTM9NEWRK');
   </script>
   <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="expect" href="#pageEnd" blocking="render">   <!-- 最後まで読んでから画面に出す（途中の形が一瞬見えて、がくっとしないように） -->
   <link rel="stylesheet" href="common.css?v=48">
   <link rel="stylesheet" href="keyboard.css?v=101">
-  <link rel="stylesheet" href="top.css?v=32">
+  <link rel="stylesheet" href="top.css?v=45">
   <style>
     body { background:#f8fafc; }
     .wrap { max-width: 1000px; margin: 0 auto 40px; padding: 0 12px; }
@@ -99,10 +100,12 @@
     /* 結果を見ているときの青い帯は、どのレベルでも同じ長さ（上級の帯・下の3つのボタンの列と同じはば） */
     @media (min-width: 769px) { .rbox.fold .levels, .rbox.fold .levels .lvrow { width:704px; max-width:100%; } .rbox.fold .levels button.on { width:704px !important; max-width:100%; } .rbox.fold .levels button.on[data-lv="programming"] { font-size:18px; justify-content:center !important; } }
     @media (min-width: 769px) and (max-width: 1399px) { .rbox.fold .levels, .rbox.fold .levels .lvrow, .rbox.fold .levels button.on { width:654px !important; } }
-    .rbox .viewbtns { display:flex; gap:8px; justify-content:center; align-self:center; width:704px; max-width:100%; }
+    .rbox .viewbtns { display:flex; flex-wrap:nowrap; gap:8px; justify-content:center; align-self:center; width:704px; max-width:100%; }
     @media (max-width: 1399px) { .rbox .viewbtns { width:654px; } }
-    @media (max-width: 768px) { .rbox .viewbtns { width:100%; flex-wrap:wrap; } .rbox .vbtn { flex:0 0 240px !important; } }
-    .rbox .vbtn { box-sizing:border-box; flex:1 1 0; max-width:240px; height:39px; font-weight:900; font-size:18px; color:#111; border:2px solid #111; border-radius:8px; padding:0; background:#fff; cursor:pointer; font-family:inherit; line-height:normal; }   /* 高さ39・間8は、上のレベルのボタンと同じ */
+    @media (max-width: 768px) { .rbox .viewbtns { width:100%; } }
+    .rbox .vbtn { box-sizing:border-box; flex:1 1 0; min-width:0; max-width:none; height:39px; font-weight:900; font-size:18px; letter-spacing:-0.1em; white-space:nowrap; color:#111; border:2px solid #111; border-radius:8px; padding:0; background:#fff; cursor:pointer; font-family:inherit; line-height:normal; }   /* 4つ同じ幅。高さ39・文字18・すきま8は上の級と同じ。字間だけ詰めて、長い文字が切れないようにする */
+    @media (min-width: 769px) and (max-width: 1399px) { .rbox .vbtn { font-size:16px; } }   /* この幅では初級の文字も16 */
+    @media (max-width: 768px) { .rbox .vbtn { font-size:14px; letter-spacing:0; } }
     .rbox .vbtn:hover { background:#f1f5f9; }
     .rbox .vbtn.on { background:#2563eb; border-color:#2563eb; color:#fff; }   /* 選んだほうは青に白い文字（レベルのボタンと同じ青） */
     .rbox .viewbtns:has(.vbtn.on) .vbtn:not(.on) { border-color:#2563eb; color:#2563eb; }   /* もう一方は白に青い文字 */
@@ -194,6 +197,33 @@
     #viewData > .card.open > div { display:flex; flex-direction:column; justify-content:safe center; flex:1; min-height:0; overflow-y:auto; padding:4px 16px; }
     #viewData .card > div > * { flex:none; }
     #viewData .note { margin:4px 0; line-height:1.5; font-size:14px; }
+    #viewZure { overflow-x:auto; }
+    #viewZure .znote { margin:8px 10px; font-size:14px; font-weight:700; color:#64748b; }
+    #viewZure .zsum { margin:0 10px 8px; padding:8px 12px; height:220px; box-sizing:border-box; overflow:auto; border:2px solid #111; border-radius:10px; text-align:left; }
+    #viewZure .zmain { display:flex; gap:4px; margin:0 10px 4px; }
+    #viewZure .zmain button { flex:1; font-family:inherit; font-size:15px; font-weight:800; color:#64748b; background:#fff; border:2px solid #cbd5e1; border-radius:8px; padding:2px 10px; cursor:pointer; }
+    #viewZure .zmain button.on { color:#fff; background:#2563eb; border-color:#2563eb; }
+    #viewZure .zsum p.znote { margin:0 0 4px; text-align:center; font-size:14px; font-weight:700; color:#64748b; }
+    #viewZure table.zure tr:first-child td { position:sticky; top:-8px; z-index:1; }
+    #viewZure table.zure tr:first-child td:not(.red) { background:#fff; }
+    #viewZure .ztabs { display:flex; gap:6px; margin-bottom:4px; }
+    #viewZure .ztabs button { font-family:inherit; font-size:13px; font-weight:800; color:#64748b; background:#fff; border:2px solid #cbd5e1; border-radius:8px; padding:2px 10px; cursor:pointer; }
+    #viewZure .ztabs button.on { color:#fff; background:#2563eb; border-color:#2563eb; }
+    #viewZure .zsum p { margin:2px 0; font-size:15px; font-weight:400; color:#111; line-height:1.6; }
+    #viewZure .zsum p.zs-top { font-size:20px; font-weight:900; color:#b91c1c; }
+    #viewZure .zwords { display:flex; flex-wrap:wrap; gap:6px; margin:8px 10px; }
+    #viewZure .zwords button { font-family:inherit; font-weight:800; font-size:15px; color:#111; background:#fff; border:2px solid #111; border-radius:8px; padding:0 10px; line-height:20px; cursor:pointer; }
+    #viewZure .zwords button.clean { opacity:.4; }
+    #viewZure .zwords button.on { opacity:1; }
+    #viewZure .zwords button.on { background:#2563eb; border-color:#2563eb; color:#fff; }
+    #viewZure table.zure { border-collapse:collapse; margin:4px auto; }
+    #viewZure table.zure th, #viewZure table.zure td { width:30px; height:34px; padding:0; text-align:center; vertical-align:middle; font-family:ui-monospace, monospace; font-size:20px; font-weight:700; color:#111; }
+    #viewZure table.zure .lab { width:auto; min-width:36px; border:0; text-align:right; padding-right:6px; font-family:inherit; font-size:12px; font-weight:700; color:#64748b; }
+    #viewZure table.zure .g { border-bottom:1px solid #e6e6e6; }
+    #viewZure table.zure .ok { border:1px solid #111; background:#fff; }
+    #viewZure table.zure .ok.red { color:#b91c1c; background:#fecaca; }
+    #viewZure table.zure .g.x { color:#64748b; background:#e2e8f0; }
+    #viewZure .znote b.r { color:#b91c1c; }
     #viewData table.kt th, #viewData table.kt td { padding:0 4px; height:24px; line-height:23px; }
     #viewData .lines { margin:0 auto; width:100%; }
     /* 注意点の箱：開いたとき、保存ボタンまで1画面（1440×704）に入るように詰める */
@@ -205,6 +235,13 @@
     .card.notice .io { margin:6px 0 0 !important; }
     .card.notice #ioMsg { margin:4px 0 0; }
     .card.notice #ioMsg:empty { display:none; }
+    .card.notice h2 { position:relative; cursor:pointer; }
+    .card.notice h2::after { content:"見る ▼"; position:absolute; right:8px; top:50%; transform:translateY(-50%); font-size:14px; color:#2563eb; }
+    .card.notice.open h2::after { content:"閉じる ▲"; }
+    .card.notice h2:lang(en)::after { content:"Show ▼"; }
+    .card.notice.open h2:lang(en)::after { content:"Hide ▲"; }
+    .card.notice:not(.open) > :not(h2) { display:none !important; }
+    .card.notice:not(.open) h2 { margin:0 !important; }
     #viewData .lines li { padding:5px 0; line-height:1.6; }
     #viewData .morebtn { margin-top:5px; padding:1px 14px; }
     #viewData .chart svg, #viewData .card.chart svg { width:auto; max-width:100%; height:215px; margin:0 auto; }
@@ -435,6 +472,14 @@
     /* 結果を見ているときは「指を決めて…／単語を決めて…」のタブをかくして、下が画面に入るようにする */
     .sotowaku:has(.rbox.fold) .rthead { display:none; }
     .card.rbox.fold { border-top-left-radius:12px; margin-top:3px; }
+    /* 読み込みの途中で広告が動かないように（「3. 成長記録」を押したときの、がくっを防ぐ） */
+    .ads4-layout .side-ad:first-child:not(:has(~ .ads4-center)) { visibility:hidden; }   /* まん中がまだ読めていない間は、左の広告を出さない */
+    @media (min-width: 1101px) { .ads4-layout .three-col:has(> .ads4-center):not(:has(> .ads4-center ~ .side-ad))::after { content:""; flex:0 1 330px; min-width:150px; } }   /* 右の広告が読めるまで、場所だけとっておく */
+    @media (min-width: 769px) { .rbox:not(.fold) #levels { min-height:133px; } }   /* レベルのボタン3列の場所を先にとる（下の「確認する」が後から下がらないように） */
+    /* レベルを押しても、ずれないように */
+    @media (min-width: 769px) { .sotowaku .setu { height:35px; box-sizing:border-box; } }   /* 「最高到達点」が出ても行の高さを変えない */
+    .rbox:not(.fold) .levels button .lvn::after { content:"を"; visibility:hidden; }   /* 「を」の場所は先にとっておき、文字が横に動かないように */
+    .rbox:not(.fold) .levels button.on .lvn::after { visibility:visible; }
     @media (max-width: 768px) { .t5 a { flex:1 1 auto; font-size:14px; padding:6px 3px; } }
   </style>
 </head>
@@ -452,7 +497,7 @@
   <div class="ads4-layout"><div class="three-col">
       <div class="side-ad">
         <!-- 広告（上：Amazon、下：忍者AdMax） -->
-        <div data-koukoku style="text-align:left;margin-top:20px;border:1.5px solid #d1d5db;border-radius:8px;padding:14px;background:#fff;"><p style="font-size:12px;color:#666;margin:0 0 8px;text-align:center;">手首がつかれる人に</p><div style="font-weight:bold;color:#333;font-size:15px;margin-bottom:6px;">低反発リストレスト（サンワサプライ）</div><p style="font-size:13px;color:#555;line-height:1.6;margin:0 0 10px;">キーボードの手前に置くだけで、手首の負担がへります。ゆっくり沈む低反発で、長い練習でも疲れにくくなります。</p><div style="text-align:center;"><a href="https://www.amazon.co.jp/dp/B09S3MBNQ5?tag=studytools55-22" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;padding:8px 18px;border:1.5px solid #00796b;border-radius:6px;color:#00796b;font-weight:bold;text-decoration:none;font-size:14px;">Amazonで見る</a></div><p style="font-size:12px;color:#444;line-height:1.5;margin:10px 0 0;text-align:left;">Amazonのアソシエイトとして、タイピングマスターNEOは適格販売により収入を得ています。</p></div>
+        <div data-koukoku style="text-align:left;margin-top:37px;border:1.5px solid #d1d5db;border-radius:8px;padding:14px;background:#fff;"><p style="font-size:12px;color:#666;margin:0 0 8px;text-align:center;">手首がつかれる人に</p><div style="font-weight:bold;color:#333;font-size:15px;margin-bottom:6px;">低反発リストレスト（サンワサプライ）</div><p style="font-size:13px;color:#555;line-height:1.6;margin:0 0 10px;">キーボードの手前に置くだけで、手首の負担がへります。ゆっくり沈む低反発で、長い練習でも疲れにくくなります。</p><div style="text-align:center;"><a href="https://www.amazon.co.jp/dp/B09S3MBNQ5?tag=studytools55-22" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;padding:8px 18px;border:1.5px solid #00796b;border-radius:6px;color:#00796b;font-weight:bold;text-decoration:none;font-size:14px;">Amazonで見る</a></div><p style="font-size:12px;color:#444;line-height:1.5;margin:10px 0 0;text-align:left;">Amazonのアソシエイトとして、タイピングマスターNEOは適格販売により収入を得ています。</p></div>
         <div data-koukoku data-ninja style="text-align:left;margin-top:12px;border:1.5px solid #d1d5db;border-radius:8px;padding:14px;background:#fff;">
           <!-- 広い画面は忍者AdMax、せまい画面は下のAmazon（忍者の300x250が切れないように） -->
           <div class="ninja-box"><script>if (window.innerWidth >= 1340) document.write('<p class="ninja-label">スポンサーリンク</p><!-- admax --><script src="https://adm.shinobi.jp/s/a6dd7f0a9ce76b8a311d34b6fba3072a"><\/script><!-- admax -->');</script></div>
@@ -478,9 +523,10 @@
     </div>
     <div class="card topbar rbox">
       <div class="levels" id="levels"></div>
-      <div class="viewbtns"><button type="button" class="vbtn" data-view="sum">まとめで確認する</button><button type="button" class="vbtn" data-view="kb">キーボードで確認する</button><button type="button" class="vbtn" data-view="data">データで確認する</button></div>
+      <div class="viewbtns"><button type="button" class="vbtn" data-view="zure">ずれ表で確認する</button><button type="button" class="vbtn" data-view="kb">キーボードで確認する</button><button type="button" class="vbtn" data-view="sum">まとめで確認する</button><button type="button" class="vbtn" data-view="data">データで確認する</button></div>
     </div>
     <div class="vbox" id="viewSum" style="display:none"></div>
+    <div class="vbox" id="viewZure" style="display:none"></div>
     <div class="vbox" id="viewKb">
     <div class="card" id="kbCard">
       <div class="legend"><span id="lgName" hidden>まちがえた回数：</span><span class="koi">間違いが多いキーは色が濃くなっています</span><span id="lgLo">1回</span><span class="grad" id="grad"></span><span id="lgHi">10回以上</span></div>
@@ -537,14 +583,14 @@
 
     <div class="card empty" id="empty" style="display:none"></div>
 
-    <div class="card notice">
-      <h2>記録についての注意点</h2>
+    <div class="card notice open">
+      <h2 role="button" tabindex="0" aria-expanded="true">記録についての注意点</h2>
       <ul>
         <li>記録は、<b>このパソコンのブラウザの中だけ</b>に保存されます。サーバーには送っていません。</li>
         <li>ブラウザの「<b>閲覧履歴データを削除</b>」をすると、記録も消えます。消えた記録はもどせません。</li>
         <li><b>Safari</b> では、7日以上このサイトを開かないと、記録が消えることがあります。</li>
         <li>別のパソコン・別のブラウザ・シークレットウィンドウで遊んだ記録は、別々になります。</li>
-        <li>保存できるのは、<b>だいたい1万回分</b>までです（1日10回なら約3年）。<br>いっぱいになると、それより新しい記録は保存されません。</li>
+        <li>保存できるのは、<b>だいたい2,000回分</b>までです（1日10回なら約半年）。<br>いっぱいになると、それより新しい記録は保存されません。</li>
         <li>大事な記録は、下の「<b>記録をファイルに保存</b>」で、パソコンにファイルとして取っておけます。<br>消えてしまったときは「<b>ファイルから記録を戻す</b>」でもどせます。</li>
       </ul>
       <div class="io">
@@ -554,10 +600,19 @@
       </div>
       <p class="note" id="ioMsg"></p>
     </div>
+    <script>
+      (function () {   // 注意点の箱の開け閉め（上の「確認する」を選ぶ前は開き、選ぶと閉じる）
+        const box = document.querySelector(".card.notice"), h = box.querySelector("h2");
+        h.onclick = () => h.setAttribute("aria-expanded", box.classList.toggle("open"));
+        h.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.onclick(); } };
+      })();
+    </script>
     </div>
   </div>
 
   <script src="keyboard.js?v=43"></script>
+  <script src="romaji.js?v=3"></script>
+  <script src="zure.js?v=5"></script>
   <script>
   (function () {
     const LEVELS = [["syokyu", "初級1", "人差指のみ"], ["syokyu2", "初級2", "人中"], ["cyukyu1", "中級", "人中薬小少"], ["jyokyu1", "上級", "人中薬小"], ["nihongo", "日本語", "単語"], ["bunsho", "日本語", "文章"], ["eitango", "英語", "単語"], ["eibun", "英語", "文章"], ["programming", "プログラミング", ""], ["kigou", "記号", ""]];
@@ -806,7 +861,10 @@
 
     /* ---------- キーごとのくわしい数（新しい記録だけに入っている） ---------- */
     let mode = "one";          // "total"＝通算、"one"＝1回ずつ
-    let view = "";   // ""＝まだ選んでいない（箱が開いている）／"sum"＝まとめで確認／"kb"＝キーボードで確認／"data"＝データで確認
+    let view = "";   // ""＝まだ選んでいない（箱が開いている）／"sum"＝まとめで確認／"kb"＝キーボードで確認／"data"＝データで確認／"zure"＝ずれ表
+    let zurePick = "";
+    let zureTab = "table";     // 上の枠のタブ："sum"＝総括／"table"＝打った結果
+    let zureSum = "last";   // 総括の切りかえ："last"＝いちばん新しい回／"all"＝通算
     let selKey = null;         // キーボードで押したキー
     const keyRecs = () => list().filter(r => r.keys);
     function aggKeys(recs) {
@@ -1019,12 +1077,67 @@
     $("keyboardBox").addEventListener("click", e => { const k = e.target.closest(".key"); if (!k) return; selKey = selKey === k.dataset.key ? null : k.dataset.key; renderKeyDetail(); });
     // キーボードで確認／数値データで確認
     function renderView() {
+      const note = document.querySelector(".card.notice");
+      note.classList.toggle("open", !view); note.querySelector("h2").setAttribute("aria-expanded", !view);
       document.querySelectorAll(".viewbtns .vbtn").forEach(t => { const on = t.dataset.view === view; t.classList.toggle("on", on); t.textContent = t.textContent.replace(/確認(する|中)$/, on ? "確認中" : "確認する"); });   // 見ている間は「〜で確認中」
       fold(view !== "");
       $("viewSum").style.display = view === "sum" ? "" : "none";
       $("viewKb").style.display = view === "kb" ? "" : "none";
       $("viewData").style.display = view === "data" ? "" : "none";
+      $("viewZure").style.display = view === "zure" ? "" : "none";
       if (view === "data") renderData(); else closeData();   // ほかへ移ったら、項目の一覧にもどしておく
+      if (view === "zure") renderZure();
+    }
+    function renderZure() {
+      const box = $("viewZure");
+      const attempts = [];
+      list().forEach(r => (r.flow || []).forEach(a => { if (a && a.h && a.r && a.k) attempts.push(a); }));
+      if (!attempts.length) {
+        box.innerHTML = `<p class="znote">このレベルでは、打った順がまだありません。練習すると、ここにずれ表が出ます。まえの記録には、打った順が残っていません。</p>`;
+        return;
+      }
+      const groups = [];
+      const by = {};
+      attempts.forEach(a => {
+        const id = a.h + "\0" + a.r;
+        if (!by[id]) { by[id] = { h: a.h, r: a.r, ks: [] }; groups.push(by[id]); }
+        by[id].ks.push(a.k);
+      });
+      // まちがいの多い単語から並べる（数字はまちがえた回数。ノーミスは後ろに薄く）
+      groups.forEach(gr => { gr.n = zureModel(gr.r, gr.ks).rows.reduce((n, row) => n + row.gaps.reduce((m, x) => m + x.length, 0), 0); });
+      groups.sort((a, b) => b.n - a.n);
+      if (!by[zurePick]) zurePick = groups[0].h + "\0" + groups[0].r;
+      const g = by[zurePick];
+      // 総括：いちばん新しい回と、通算
+      const plays = list().filter(r => r.flow && r.flow.length);
+      const lines = rec => zureSoukatsu(rec).map((t, i) => i ? `<p>${t}</p>` : `<p class="zs-top">${t}</p>`).join("");
+      const total = { flow: [], miss: {} };
+      plays.forEach(r => {
+        total.flow.push(...r.flow);
+        Object.entries(r.miss || {}).forEach(([k, n]) => { total.miss[k] = (total.miss[k] || 0) + n; });
+      });
+      const sumTab = (id, text) => `<button type="button" data-sum="${id}"${zureSum === id ? ' class="on"' : ""}>${text}</button>`;
+      // 枠は高さを固定して中でスクロール。下の単語ボタンは動かない
+      const mainTab = (id, text) => `<button type="button" data-tab="${id}"${zureTab === id ? ' class="on"' : ""}>${text}</button>`;
+      const inner = zureTab === "sum"
+        ? `<div class="ztabs">${sumTab("last", "いちばん新しい回")}${sumTab("all", `通算（${plays.length}回）`)}</div>${lines(zureSum === "last" ? plays[plays.length - 1] : total)}`
+        : `<p class="znote"><b class="r">赤</b>＝一回で打てなかったキー　グレー＝間違えて押したキー</p><table data-main></table>`;
+      box.innerHTML = `<div class="zmain">${mainTab("table", "打った結果")}${mainTab("sum", "総括")}</div><div class="zsum">${inner}</div><div class="zwords"></div>`;
+      box.querySelectorAll(".zmain button").forEach(b => { b.onclick = () => { zureTab = b.dataset.tab; renderZure(); }; });
+      box.querySelectorAll(".ztabs button").forEach(b => { b.onclick = () => { zureSum = b.dataset.sum; renderZure(); }; });
+      const words = box.querySelector(".zwords");
+      groups.forEach(gr => {
+        const id = gr.h + "\0" + gr.r;
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = gr.n ? gr.h + " " + gr.n : gr.h;
+        b.className = (gr.n ? "" : "clean") + (id === zurePick ? " on" : "");
+        b.onclick = () => { zurePick = id; zureTab = "table"; renderZure(); };
+        words.appendChild(b);
+      });
+      if (zureTab === "table") {
+        zureFill(box.querySelector("table[data-main]"), g.r, g.ks);
+        const frame = box.querySelector(".zsum"); frame.scrollTop = frame.scrollHeight;   // 新しい回が見える所から
+      }
     }
     function closeData() { document.querySelectorAll("#viewData > .card.open").forEach(c => { c.classList.remove("open"); c.querySelector("h2").setAttribute("aria-expanded", false); }); }
     document.querySelectorAll("#viewData > .card").forEach(c => {   // データの項目の折りたたみ（最初は全部閉じている）
@@ -1056,7 +1169,7 @@
       </div>
       <div class="side-ad">
         <!-- 広告（上：Amazon、下：忍者AdMax） -->
-        <div data-koukoku style="text-align:left;margin-top:20px;border:1.5px solid #d1d5db;border-radius:8px;padding:14px;background:#fff;"><p style="font-size:12px;color:#666;margin:0 0 8px;text-align:center;">静かに練習したい人に</p><div style="font-weight:bold;color:#333;font-size:15px;margin-bottom:6px;">静音ワイヤレスキーボード（ロジクール K295）</div><p style="font-size:13px;color:#555;line-height:1.6;margin:0 0 10px;">打つ音がとても静かなキーボード。夜や家族のそばでも気にせず練習できます。日本語配列、テンキーつき。</p><div style="text-align:center;"><a href="https://www.amazon.co.jp/dp/B08K2CHMWK?tag=studytools55-22" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;padding:8px 18px;border:1.5px solid #00796b;border-radius:6px;color:#00796b;font-weight:bold;text-decoration:none;font-size:14px;">Amazonで見る</a></div><p style="font-size:12px;color:#444;line-height:1.5;margin:10px 0 0;text-align:left;">Amazonのアソシエイトとして、タイピングマスターNEOは適格販売により収入を得ています。</p></div>
+        <div data-koukoku style="text-align:left;margin-top:37px;border:1.5px solid #d1d5db;border-radius:8px;padding:14px;background:#fff;"><p style="font-size:12px;color:#666;margin:0 0 8px;text-align:center;">静かに練習したい人に</p><div style="font-weight:bold;color:#333;font-size:15px;margin-bottom:6px;">静音ワイヤレスキーボード（ロジクール K295）</div><p style="font-size:13px;color:#555;line-height:1.6;margin:0 0 10px;">打つ音がとても静かなキーボード。夜や家族のそばでも気にせず練習できます。日本語配列、テンキーつき。</p><div style="text-align:center;"><a href="https://www.amazon.co.jp/dp/B08K2CHMWK?tag=studytools55-22" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;padding:8px 18px;border:1.5px solid #00796b;border-radius:6px;color:#00796b;font-weight:bold;text-decoration:none;font-size:14px;">Amazonで見る</a></div><p style="font-size:12px;color:#444;line-height:1.5;margin:10px 0 0;text-align:left;">Amazonのアソシエイトとして、タイピングマスターNEOは適格販売により収入を得ています。</p></div>
         <div data-koukoku data-ninja style="text-align:left;margin-top:12px;border:1.5px solid #d1d5db;border-radius:8px;padding:14px;background:#fff;">
           <!-- 広い画面は忍者AdMax、せまい画面は下のAmazon（忍者の300x250が切れないように） -->
           <div class="ninja-box"><script>if (window.innerWidth >= 1340) document.write('<p class="ninja-label">スポンサーリンク</p><!-- admax --><script src="https://adm.shinobi.jp/s/e011ffd7e300b365b6b1a29ab369a208"><\/script><!-- admax -->');</script></div>
@@ -1068,5 +1181,6 @@
 <script src="newbadge.js?v=71"></script>
 <script src="lang.js?v=26"></script>
 <script src="adclick.js?v=1"></script>
+<div id="pageEnd"></div>
 </body>
 </html>

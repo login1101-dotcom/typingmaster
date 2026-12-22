@@ -153,6 +153,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     "を目指しています。": ".", "。": ".", "、": ", ", "「タッチタイピングのコツ！」の記事を見る": "Read the “Touch Typing Tips” articles",
     // 成長記録
     "最高到達点": "Best rank", "指を決めて練習した結果": "Finger practice", "単語を決めて練習した結果": "Word practice",
+    "ずれ表で確認する": "See typing trace", "ずれ表で確認中": "Viewing typing trace", "打った結果": "What you typed", "総括": "Review",
     "まとめで確認する": "See summary", "キーボードで確認する": "See keyboard", "データで確認する": "See data",
     "まとめで確認中": "Viewing summary", "キーボードで確認中": "Viewing keyboard", "データで確認中": "Viewing data",
     "どれだけ伸びたか": "how much you improved", "1回目の記録": "first record", "最新": "Latest", "最新は": "Latest:", "今日は": "Today:", "回": "×", "今のペース（1日": "At your pace (", "）なら あと": "/day):\u00a0", "挑戦しました！": "Done!", "これだけ挑戦しました！": "That's how much you practiced!", "今日はこれだけ挑戦しました！": "Today you practiced:", "合計": "Total", "通算では": "In total", "挑戦時間は": "Practice time:", "継続日数は": "Days practiced:", "になりました！": "!", "です！": "\u00a0left!", "基本習得": "Basic mastery", "平均達成時間（10時間）到達まで あと": "To the 10 h average:\u00a0", "中級者": "Intermediate", "いちばん上のレベルです": "You are at the top level", "今は": "Now:", "今のあなたは": "You are now:", "あと": "need", "の結果を表示しています": "is shown", "苦手なキーをなくすコツ #1 を読む ▶": "Tip #1 to fix weak keys ▶", "苦手なキー": "Weak keys",
@@ -180,7 +181,7 @@ html[lang=en] #viewData > .card.open > h2::after{content:"Hide ▲"}`;
     "閲覧履歴データを削除": "Clear browsing data", "」をすると、記録も消えます。消えた記録はもどせません。": "”, your records are deleted too and can't be recovered.",
     "では、7日以上このサイトを開かないと、記録が消えることがあります。": " may delete records if you don't open this site for 7+ days.",
     "別のパソコン・別のブラウザ・シークレットウィンドウで遊んだ記録は、別々になります。": "Records from other computers, browsers or private windows are kept separately.",
-    "保存できるのは、": "You can save ", "だいたい1万回分": "about 10,000 plays", "までです（1日10回なら約3年）。": " (about 3 years at 10 a day).",
+    "保存できるのは、": "You can save ", "だいたい2,000回分": "about 2,000 plays", "までです（1日10回なら約半年）。": " (about half a year at 10 a day).",
     "いっぱいになると、それより新しい記録は保存されません。": "When full, newer records are not saved.", "大事な記録は、下の「": "To keep important records, use “",
     "記録をファイルに保存": "Save records to file", "」で、パソコンにファイルとして取っておけます。": "” below to keep them as a file.",
     "消えてしまったときは「": "If they're lost, use “", "ファイルから記録を戻す": "Restore records from file", "」でもどせます。": "” to bring them back.",

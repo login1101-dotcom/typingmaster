@@ -64,6 +64,14 @@
      req＝そのキーを打つ番が来た回数、first＝1回で打てた、after＝まちがえてから打てた、timeout＝その番のまま時間切れ、
      wrong＝その番のときにまちがえて押したキーの内訳 */
   let keyStats = {}, pendKey = null, pendMiss = 0;
+  // ずれ表用。1回の遊びで、単語ごとに打った順を残す（h ひらがな、r ローマ字、k 押した順）
+  let flow = [], curWord = null;
+  function flowBegin(w) { curWord = { h: w.hira, r: w.roma, k: "" }; }
+  function flowKey(k) { if (curWord) curWord.k += k; }
+  function flowEnd() {
+    if (curWord && curWord.k) flow.push({ h: curWord.h, r: curWord.r, k: curWord.k });
+    curWord = null;
+  }
   const ks = k => keyStats[k] || (keyStats[k] = { req: 0, first: 0, after: 0, timeout: 0, wrong: {} });
 
   const $ = id => document.getElementById(id);
@@ -208,6 +216,7 @@
     if (wi >= order.length) { order = shuffle(words.map((_, i) => i)); wi = 0; }
     const w = words[order[wi++]];
     prev = matcher; matcher = new RomaMatcher(w.roma); typed = "";
+    flowBegin(w);
     $("hira").textContent = w.hira;
     const el = $("word"); el.className = "word"; void el.offsetWidth; el.className = "word enter";
     renderWord();
@@ -236,6 +245,7 @@
   function tochuTime() { if (state === "play" && matcher && !matcher.isDone()) typeMs += performance.now() - startAt; }
 
   function passBy() {
+    flowEnd();
     tochuTime();
     state = "show";
     $("word").className = "word pass";
@@ -254,6 +264,7 @@
   }
 
   function wordClear() {
+    flowEnd();
     cleared++; streak++;
     typeMs += performance.now() - startAt;
     wordRun++; maxWordRun = Math.max(maxWordRun, wordRun);
@@ -337,6 +348,7 @@
 
   /* ---------- 1回ごとの記録を、レベル別にためていく（「あなたの成長記録」で見る） ---------- */
   function saveRecord(clear) {
+    flowEnd();   // 打ちかけの単語も、打ったところまで残す
     if (okKeys + missKeys === 0) return;               // 1キーも打っていない回は残さない
     const all = JSON.parse(localStorage.getItem("neoRecords") || "{}");
     if (!all[level]) all[level] = [];
@@ -360,10 +372,11 @@
       ms: Math.round(performance.now() - gameStart),   // 始めてから終わるまでの時間（漫画の時間も入る）。トップの「練習時間」に使う
       miss: missMap,
       keys: keys,
-      practice: practice ? practice.join(",") : undefined
+      practice: practice ? practice.join(",") : undefined,
+      flow: flow.length ? flow : undefined
     });
     try { localStorage.setItem("neoLastPlayed", JSON.stringify({ lv: level, t: Date.now() })); } catch (e) {}   // 成長記録を開いたとき、最後に遊んだレベルを出すため
-    try { localStorage.setItem("neoRecords", JSON.stringify(all)); } catch (e) { /* いっぱいのときは保存しない（ゲームは止めない） */ }
+    try { localStorage.setItem("neoRecords", JSON.stringify(all)); flow = []; } catch (e) { /* いっぱいのときは保存しない（ゲームは止めない） */ }
   }
 
   function fmtTime(ms) {
@@ -487,7 +500,7 @@
     gameStart = performance.now(); mangaMs = 0; godMs = 0;
     kiroku("game_start", { level: level });
     okKeys = 0; missKeys = 0; missMap = {}; hitMap = {}; typeMs = 0; wordRun = 0; maxWordRun = 0; maxCombo = 0; timeouts = 0;
-    keyStats = {}; pendKey = null; pendMiss = 0;
+    keyStats = {}; pendKey = null; pendMiss = 0; flow = []; curWord = null;
     $("startPanel").style.display = "none"; $("endPanel").style.display = "none";
     resetSlots();
     showSettings(false);
@@ -519,6 +532,7 @@
     const key = e.key.toLowerCase();
     if (RomaMatcher.isExtraN(prev, matcher, key)) { prev = null; return; }
     prev = null;
+    flowKey(key);
     const target = matcher.nextKey();
     const tk = target ? cap(target) : null;
     if (tk && pendKey !== tk) { if (pendKey) ks(pendKey).req--; pendKey = tk; ks(tk).req++; }   // このキーの番が来た
